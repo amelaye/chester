@@ -87,19 +87,19 @@ local function chester_say(text, player_name, private)
 end
 
 -- Appel Groq avec contexte
-local function ask_groq(question, player_name)
+local function ask_groq(question, player_name, precomputed_context)
     if not http then return end
 
     chester_say("Un instant je réfléchis ...", player_name, false)
 
-    local context = chester_materials.get_context_for_question(question)
+    -- Utiliser le contexte pré-calculé ou le recalculer
+    local context = precomputed_context or chester_materials.get_context_for_question(question)
 
     local system = GROQ_SYSTEM_PROMPT
     if context then
-		system = system .. "\n\n" .. context
-		minetest.log("action", "[Chester] Contexte injecté pour: " .. question)
-		minetest.log("action", "[Chester] CONTEXTE = " .. context)  -- temporaire
-	else
+        system = system .. "\n\n" .. context
+        minetest.log("action", "[Chester] Contexte injecté pour: " .. question)
+    else
         minetest.log("action", "[Chester] Pas de contexte pour: " .. question)
     end
 
@@ -182,7 +182,7 @@ local function translate_and_search(question, player_name)
     local body = minetest.write_json({
         model = GROQ_MODEL,
         messages = {
-			{ role = "system", content = "Tu es un traducteur specialise dans le jeu Minetest. Voici les mods disponibles sur ce serveur : " .. mod_list .. ". Traduis la question en mots-cles anglais pour rechercher des items. Si possible retourne le nom exact du mod concerne. Reponds UNIQUEMENT avec les mots anglais separes par des espaces, rien d'autre." },
+			{ role = "system", content = "Tu es un traducteur specialise dans le jeu Minetest. Voici les mods disponibles sur ce serveur : " .. mod_list .. ". Pour la question posee, retourne UNIQUEMENT les noms de mods pertinents depuis cette liste, separes par des espaces. Rien d autre." },
             { role = "user", content = question }
         }
     })
@@ -208,12 +208,12 @@ local function translate_and_search(question, player_name)
         end
         -- Chercher les nodes avec la question traduite
         local context = chester_materials.get_context_for_question(translated)
-        if context then
-            ask_groq(question, player_name, context)
-        else
-            search_knowledge(question, player_name)
-        end
-    end)
+		if context then
+			ask_groq(question, player_name, context)  -- question originale + contexte traduit
+		else
+			search_knowledge(question, player_name)
+		end
+	end)
 end
 
 -- Traiter une question
