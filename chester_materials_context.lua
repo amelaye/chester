@@ -122,6 +122,7 @@ end
 
 -- Cherche les nodes dont la description ou le nom contient un mot-clé
 local function get_nodes_by_keyword(keyword)
+    if not keyword or keyword == "" then return {} end
     local results = {}
     local count = 0
     local max = 20
@@ -175,33 +176,15 @@ local function get_nodes_by_keyword(keyword)
     return results
 end
 
--- Retourne la liste des mods avec leurs descriptions depuis mod.conf
+-- Retourne la liste des mods disponibles
 function M.get_mod_descriptions()
     local mod_info = {}
-
     for _, mod_name in ipairs(minetest.get_modnames()) do
-        local mod_path = minetest.get_modpath(mod_name)
-        if mod_path then
-            local conf_path = mod_path .. "/mod.conf"
-            local f = io.open(conf_path, "r")
-            if f then
-                local content = f:read("*all")
-                f:close()
-                local title = content:match("title%s*=%s*(.-)[\n\r]")
-                local desc = content:match("description%s*=%s*(.-)[\n\r]")
-                local info = title or desc
-                if info then
-                    mod_info[mod_name] = info:match("^%s*(.-)%s*$")
-                else
-                    mod_info[mod_name] = mod_name
-                end
-            end
-        end
+        mod_info[mod_name] = mod_name
     end
     return mod_info
 end
 
--- Retourne la liste simple des mods
 function M.get_mod_list()
     local mods = {}
     local seen = {}
@@ -246,7 +229,7 @@ function M.get_context_for_question(question)
         "reine", "roi", "qui", "quand", "alors", "donc", "mais"
     }
 
-    local words = {}
+    local raw_words = {}
     for word in q:gmatch("[%w_]+") do
         if #word >= 5 then
             local skip = false
@@ -254,23 +237,33 @@ function M.get_context_for_question(question)
                 if word == ign then skip = true; break end
             end
             if not skip then
-                table.insert(words, word)
+                table.insert(raw_words, word)
             end
         end
     end
 
     -- Traduire les mots français en anglais
-    for i, word in ipairs(words) do
+    -- Gérer les traductions simples (string) et multiples (table)
+    local expanded_words = {}
+    for _, word in ipairs(raw_words) do
         if translations[word] then
-            words[i] = translations[word]
+            if type(translations[word]) == "table" then
+                for _, w in ipairs(translations[word]) do
+                    table.insert(expanded_words, w)
+                end
+            else
+                table.insert(expanded_words, translations[word])
+            end
+        else
+            table.insert(expanded_words, word)
         end
     end
 
-    -- Dédoublonner après traduction
+    -- Dédoublonner
     local seen_words = {}
     local unique_words = {}
-    for _, word in ipairs(words) do
-        if not seen_words[word] then
+    for _, word in ipairs(expanded_words) do
+        if word and word ~= "" and not seen_words[word] then
             seen_words[word] = true
             table.insert(unique_words, word)
         end
@@ -279,13 +272,26 @@ function M.get_context_for_question(question)
     local all_results = {}
     local seen = {}
     for _, word in ipairs(unique_words) do
-        local results = get_nodes_by_keyword(word)
-        for _, r in ipairs(results) do
-            if not seen[r] then
-                seen[r] = true
-                table.insert(all_results, r)
+        -- Si le mot est un nom de mod connu, scanner tout le mod
+        if minetest.get_modpath(word) then
+            local nodes = get_nodes_by_mod(word)
+            for _, r in ipairs(nodes) do
+                if not seen[r] then
+                    seen[r] = true
+                    table.insert(all_results, r)
+                end
+            end
+        else
+            -- Sinon chercher par mot-clé
+            local results = get_nodes_by_keyword(word)
+            for _, r in ipairs(results) do
+                if not seen[r] then
+                    seen[r] = true
+                    table.insert(all_results, r)
+                end
             end
         end
+        -- Biomes
         local biome_results = get_biomes_by_keyword(word)
         for _, r in ipairs(biome_results) do
             if not seen[r] then
