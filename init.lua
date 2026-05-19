@@ -57,6 +57,7 @@ end
 -- Charger le contexte des materiaux
 local mod_dir = minetest.get_modpath("chester")
 local chester_materials = dofile(mod_dir .. "/chester_materials_context.lua")
+local mod_list = chester_materials.get_mod_list()
 
 -- Messages de bienvenue
 local welcome_messages = {
@@ -181,7 +182,7 @@ local function translate_and_search(question, player_name)
     local body = minetest.write_json({
         model = GROQ_MODEL,
         messages = {
-			{ role = "system", content = "Tu es un traducteur specialise dans le jeu Minetest. Traduis en anglais les mots importants de la question. Pour les voitures utilise 'automobile' pas 'car'. Reponds UNIQUEMENT avec les mots anglais separes par des espaces, rien d'autre." },
+			{ role = "system", content = "Tu es un traducteur specialise dans le jeu Minetest. Voici les mods disponibles sur ce serveur : " .. mod_list .. ". Traduis la question en mots-cles anglais pour rechercher des items. Si possible retourne le nom exact du mod concerne. Reponds UNIQUEMENT avec les mots anglais separes par des espaces, rien d'autre." },
             { role = "user", content = question }
         }
     })

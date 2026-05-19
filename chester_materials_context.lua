@@ -168,6 +168,27 @@ local function get_nodes_by_keyword(keyword)
     return results
 end
 
+function M.get_mod_list()
+    local mods = {}
+    local seen = {}
+    for name in pairs(minetest.registered_nodes) do
+        local mod = name:match("^([%w_]+):")
+        if mod and not seen[mod] then
+            seen[mod] = true
+            table.insert(mods, mod)
+        end
+    end
+    for name in pairs(minetest.registered_tools) do
+        local mod = name:match("^([%w_]+):")
+        if mod and not seen[mod] then
+            seen[mod] = true
+            table.insert(mods, mod)
+        end
+    end
+    table.sort(mods)
+    return table.concat(mods, ", ")
+end
+
 -- Fonction principale : retourne le contexte ciblé selon la question
 function M.get_context_for_question(question)
     local q = question:lower()
