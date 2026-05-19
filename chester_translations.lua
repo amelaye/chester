@@ -246,8 +246,8 @@ return {
     ["seau"]          = "bucket",
     ["peche"]         = "fishing",
 
-    ["avion"] = {"airutils", "pa28", "supercub", "hidroplane", "ju52"}
-    ["ascenseur"] = {"celevator", "elevator"}
-    ["voiture"] = {"automobiles_pck", "vehicles"}
-    ["train"] = {"advtrains", "basic_trains"}
+    ["avion"] = {"airutils", "pa28", "supercub", "hidroplane", "ju52"},
+    ["ascenseur"] = {"celevator", "elevator"},
+    ["voiture"] = {"automobiles_pck", "vehicles"},
+    ["train"] = {"advtrains", "basic_trains"},
 }
