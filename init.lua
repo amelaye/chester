@@ -190,11 +190,11 @@ local function translate_and_search(question, player_name)
     local body = minetest.write_json({
         model = GROQ_MODEL,
         messages = {
-            { role = "system", content = "Tu es un assistant specialise dans le jeu Minetest. Voici les mods disponibles sur ce serveur avec leur description :\n" .. mod_context .. "\n\nPour la question posee, retourne UNIQUEMENT les noms de mods pertinents depuis cette liste, separes par des espaces. Choisis UNIQUEMENT parmi les mods listes. Rien d autre." },
+			{ role = "system", content = "Tu es un assistant specialise dans le jeu Minetest. Voici les mods disponibles sur ce serveur :\n" .. mod_context .. "\n\nPour la question posee, retourne UNIQUEMENT les noms de mods DIRECTEMENT lies au sujet. Maximum 5 mods. Sois strict et pertinent. Separe par des espaces. Rien d autre." },
             { role = "user", content = question }
         }
     })
-    local body_final = body:gsub("}$", ',"max_tokens":40}')
+    local body_final = body:gsub("}$", ',"max_tokens":60}')
 
     http.fetch({
         url = GROQ_URL,
