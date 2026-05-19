@@ -47,9 +47,9 @@ QUAND ON TE POSE UNE QUESTION SUR UN CRAFT OU UNE RECETTE :
 - Exemple : "avec du charbon et un baton" pas "ethereal:charcoal_lump + default:stick".
 
 QUAND ON TE POSE UNE QUESTION SUR "comment faire" UN VEHICULE, MACHINE OU OBJET COMPLEXE :
-- Liste d'abord les variantes disponibles sur ce serveur.
-- Exemple : "Il y a plusieurs types d ascenseurs : l ascenseur a cable et l ascenseur standard."
-- Puis indique qu on peut demander le craft de chacun separement.
+- Liste les mods disponibles sur ce serveur avec leur nom exact.
+- Exemple : "Il y a plusieurs mods d ascenseurs : celevator et elevator. Demande-moi le craft d un mod specifique !"
+- Utilise toujours les vrais noms de mods.
 ]]
 
 -- HTTP API
