@@ -1,4 +1,4 @@
--- chester_materials_context.lua v3
+-- chester_materials_context.lua v4
 -- Injection ciblée des nodes selon la question (inspiré de LLM-Connect Asset Picker)
 
 local M = {}
@@ -87,6 +87,11 @@ local function get_nodes_by_mod(mod_name)
     return results
 end
 
+-- Exposer get_nodes_by_mod publiquement
+function M.get_nodes_by_mod_public(mod_name)
+    return get_nodes_by_mod(mod_name)
+end
+
 -- Cherche les biomes correspondant à un mot-clé
 local function get_biomes_by_keyword(keyword)
     local results = {}
@@ -100,10 +105,10 @@ local function get_biomes_by_keyword(keyword)
         if desc:match(kw) or name:lower():match(kw) then
             local info = "BIOME " .. name
             if def.heat_point then
-                info = info .. " : température=" .. def.heat_point
+                info = info .. " : temperature=" .. def.heat_point
             end
             if def.humidity_point then
-                info = info .. " humidité=" .. def.humidity_point
+                info = info .. " humidite=" .. def.humidity_point
             end
             if def.node_top then
                 info = info .. " sol=" .. def.node_top
@@ -125,8 +130,8 @@ local function get_nodes_by_keyword(keyword)
     for name, def in pairs(minetest.registered_nodes) do
         if count >= max then break end
         local desc = clean_desc(def.description)
-	if desc:lower():match("%f[%w]" .. kw .. "%f[%W]") or name:lower():match("%f[%w]" .. kw .. "%f[%W]") then
-       -- if desc:lower():match(kw) or name:lower():match(kw) then
+        if desc:lower():match("%f[%w]" .. kw .. "%f[%W]") or
+           name:lower():match("%f[%w]" .. kw .. "%f[%W]") then
             if desc == "" then desc = name end
             table.insert(results, "NODE " .. name .. " : " .. desc)
             local craft = get_craft(name)
@@ -140,7 +145,8 @@ local function get_nodes_by_keyword(keyword)
     for name, def in pairs(minetest.registered_tools) do
         if count >= max then break end
         local desc = clean_desc(def.description)
-        if desc:lower():match(kw) or name:lower():match(kw) then
+        if desc:lower():match("%f[%w]" .. kw .. "%f[%W]") or
+           name:lower():match("%f[%w]" .. kw .. "%f[%W]") then
             if desc == "" then desc = name end
             table.insert(results, "TOOL " .. name .. " : " .. desc)
             local craft = get_craft(name)
@@ -154,7 +160,8 @@ local function get_nodes_by_keyword(keyword)
     for name, def in pairs(minetest.registered_craftitems) do
         if count >= max then break end
         local desc = clean_desc(def.description)
-        if desc:lower():match(kw) or name:lower():match(kw) then
+        if desc:lower():match("%f[%w]" .. kw .. "%f[%W]") or
+           name:lower():match("%f[%w]" .. kw .. "%f[%W]") then
             if desc == "" then desc = name end
             table.insert(results, "ITEM " .. name .. " : " .. desc)
             local craft = get_craft(name)
@@ -168,6 +175,31 @@ local function get_nodes_by_keyword(keyword)
     return results
 end
 
+-- Retourne la liste des mods avec leurs descriptions depuis mod.conf
+function M.get_mod_descriptions()
+    local mod_info = {}
+    local mods_path = minetest.get_modpath("chester"):match("(.+)/chester")
+
+    for _, mod_name in ipairs(minetest.get_modnames()) do
+        local conf_path = mods_path .. "/" .. mod_name .. "/mod.conf"
+        local f = io.open(conf_path, "r")
+        if f then
+            local content = f:read("*all")
+            f:close()
+            local title = content:match("title%s*=%s*(.-)[\n\r]")
+            local desc = content:match("description%s*=%s*(.-)[\n\r]")
+            local info = title or desc
+            if info then
+                mod_info[mod_name] = info:match("^%s*(.-)%s*$")
+            else
+                mod_info[mod_name] = mod_name
+            end
+        end
+    end
+    return mod_info
+end
+
+-- Retourne la liste simple des mods
 function M.get_mod_list()
     local mods = {}
     local seen = {}
@@ -252,7 +284,6 @@ function M.get_context_for_question(question)
                 table.insert(all_results, r)
             end
         end
-        -- Ajouter les biomes
         local biome_results = get_biomes_by_keyword(word)
         for _, r in ipairs(biome_results) do
             if not seen[r] then
@@ -267,7 +298,6 @@ function M.get_context_for_question(question)
             .. table.concat(all_results, "\n")
     end
 
-    -- Cas 3 : rien trouvé
     return nil
 end
 

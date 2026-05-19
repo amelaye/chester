@@ -1,6 +1,6 @@
--- Chester v14 - Bot d'aide avec PostgreSQL + Groq
+-- Chester v15 - Bot d'aide avec PostgreSQL + Groq
 -- API HTTP vers PostgreSQL pour recherche de connaissances
--- Fallback Groq avec contexte nodes/crafts du serveur
+-- Fallback Groq avec contexte nodes/crafts + mod.conf descriptions
 
 local storage = minetest.get_mod_storage()
 local CHESTER_COLOR = minetest.colorize("#A020F0", "[Chester]")
@@ -57,7 +57,15 @@ end
 -- Charger le contexte des materiaux
 local mod_dir = minetest.get_modpath("chester")
 local chester_materials = dofile(mod_dir .. "/chester_materials_context.lua")
-local mod_list = chester_materials.get_mod_list()
+
+-- Construire le contexte des mods depuis mod.conf
+local mod_descriptions = chester_materials.get_mod_descriptions()
+local mod_context_lines = {}
+for mod_name, desc in pairs(mod_descriptions) do
+    table.insert(mod_context_lines, mod_name .. " : " .. desc)
+end
+table.sort(mod_context_lines)
+local mod_context = table.concat(mod_context_lines, "\n")
 
 -- Messages de bienvenue
 local welcome_messages = {
@@ -86,13 +94,12 @@ local function chester_say(text, player_name, private)
     end
 end
 
--- Appel Groq avec contexte
+-- Appel Groq avec contexte pré-calculé optionnel
 local function ask_groq(question, player_name, precomputed_context)
     if not http then return end
 
     chester_say("Un instant je réfléchis ...", player_name, false)
 
-    -- Utiliser le contexte pré-calculé ou le recalculer
     local context = precomputed_context or chester_materials.get_context_for_question(question)
 
     local system = GROQ_SYSTEM_PROMPT
@@ -176,13 +183,14 @@ local function search_knowledge(question, player_name)
     end)
 end
 
+-- Traduction via Groq + recherche nodes
 local function translate_and_search(question, player_name)
     if not http then return end
 
     local body = minetest.write_json({
         model = GROQ_MODEL,
         messages = {
-			{ role = "system", content = "Tu es un assistant specialise dans le jeu Minetest. Voici la liste EXACTE des mods disponibles sur ce serveur : " .. mod_list .. ". Reponds UNIQUEMENT avec 1 a 3 noms de mods de cette liste qui correspondent le mieux a la question. Choisis UNIQUEMENT parmi les mods listes. Separe par des espaces. Rien d autre." },
+            { role = "system", content = "Tu es un assistant specialise dans le jeu Minetest. Voici les mods disponibles sur ce serveur avec leur description :\n" .. mod_context .. "\n\nPour la question posee, retourne UNIQUEMENT les noms de mods pertinents depuis cette liste, separes par des espaces. Choisis UNIQUEMENT parmi les mods listes. Rien d autre." },
             { role = "user", content = question }
         }
     })
@@ -196,24 +204,46 @@ local function translate_and_search(question, player_name)
             "Content-Type: application/json",
             "Authorization: Bearer " .. GROQ_API_KEY
         },
-        timeout = 5,
+        timeout = 10,
     }, function(result)
-        local translated = question -- fallback sur question originale
+        local translated = question
         if result.succeeded and result.code == 200 then
             local ok, data = pcall(minetest.parse_json, result.data)
             if ok and data and data.choices and data.choices[1] then
                 translated = data.choices[1].message.content
-                minetest.log("action", "[Chester] Traduction: " .. question .. " -> " .. translated)
+                minetest.log("action", "[Chester] Mods détectés: " .. question .. " -> " .. translated)
             end
         end
-        -- Chercher les nodes avec la question traduite
-        local context = chester_materials.get_context_for_question(translated)
-		if context then
-			ask_groq(question, player_name, context)  -- question originale + contexte traduit
-		else
-			search_knowledge(question, player_name)
-		end
-	end)
+
+        -- Construire le contexte depuis les mods détectés
+        local all_results = {}
+        local seen = {}
+        for mod_name in translated:gmatch("[%w_]+") do
+            local nodes = chester_materials.get_nodes_by_mod_public(mod_name)
+            if nodes then
+                for _, r in ipairs(nodes) do
+                    if not seen[r] then
+                        seen[r] = true
+                        table.insert(all_results, r)
+                    end
+                end
+            end
+        end
+
+        local context = nil
+        if #all_results > 0 then
+            context = "=== ITEMS DES MODS DETECTES ===\n" .. table.concat(all_results, "\n")
+        else
+            -- Fallback : chercher via mots-clés dans la question originale
+            context = chester_materials.get_context_for_question(question)
+        end
+
+        if context then
+            ask_groq(question, player_name, context)
+        else
+            search_knowledge(question, player_name)
+        end
+    end)
 end
 
 -- Traiter une question
@@ -434,4 +464,4 @@ if minetest.get_modpath("mobs") then
     })
 end
 
-minetest.log("action", "[Chester] v14 charge avec API PostgreSQL + Groq (" .. API_URL .. ")")
+minetest.log("action", "[Chester] v15 charge avec API PostgreSQL + Groq + mod.conf (" .. API_URL .. ")")
