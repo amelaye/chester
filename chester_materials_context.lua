@@ -87,6 +87,34 @@ local function get_nodes_by_mod(mod_name)
     return results
 end
 
+-- Cherche les biomes correspondant à un mot-clé
+local function get_biomes_by_keyword(keyword)
+    local results = {}
+    local count = 0
+    local max = 10
+    local kw = keyword:lower()
+
+    for name, def in pairs(minetest.registered_biomes) do
+        if count >= max then break end
+        local desc = (def.name or ""):lower()
+        if desc:match(kw) or name:lower():match(kw) then
+            local info = "BIOME " .. name
+            if def.heat_point then
+                info = info .. " : température=" .. def.heat_point
+            end
+            if def.humidity_point then
+                info = info .. " humidité=" .. def.humidity_point
+            end
+            if def.node_top then
+                info = info .. " sol=" .. def.node_top
+            end
+            table.insert(results, info)
+            count = count + 1
+        end
+    end
+    return results
+end
+
 -- Cherche les nodes dont la description ou le nom contient un mot-clé
 local function get_nodes_by_keyword(keyword)
     local results = {}
@@ -198,6 +226,14 @@ function M.get_context_for_question(question)
     for _, word in ipairs(unique_words) do
         local results = get_nodes_by_keyword(word)
         for _, r in ipairs(results) do
+            if not seen[r] then
+                seen[r] = true
+                table.insert(all_results, r)
+            end
+        end
+        -- Ajouter les biomes
+        local biome_results = get_biomes_by_keyword(word)
+        for _, r in ipairs(biome_results) do
             if not seen[r] then
                 seen[r] = true
                 table.insert(all_results, r)
