@@ -95,9 +95,10 @@ local function ask_groq(question, player_name)
 
     local system = GROQ_SYSTEM_PROMPT
     if context then
-        system = system .. "\n\n" .. context
-        minetest.log("action", "[Chester] Contexte injecté pour: " .. question)
-    else
+		system = system .. "\n\n" .. context
+		minetest.log("action", "[Chester] Contexte injecté pour: " .. question)
+		minetest.log("action", "[Chester] CONTEXTE = " .. context)  -- temporaire
+	else
         minetest.log("action", "[Chester] Pas de contexte pour: " .. question)
     end
 
