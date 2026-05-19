@@ -180,7 +180,7 @@ local function translate_and_search(question, player_name)
     local body = minetest.write_json({
         model = GROQ_MODEL,
         messages = {
-            { role = "system", content = "Tu es un traducteur. Traduis en anglais uniquement les mots importants de la question (noms d'objets, véhicules, matériaux). Réponds UNIQUEMENT avec les mots anglais séparés par des espaces, rien d'autre." },
+			{ role = "system", content = "Tu es un traducteur specialise dans le jeu Minetest. Traduis en anglais les mots importants de la question. Pour les voitures utilise 'automobile' pas 'car'. Reponds UNIQUEMENT avec les mots anglais separes par des espaces, rien d'autre." },
             { role = "user", content = question }
         }
     })
