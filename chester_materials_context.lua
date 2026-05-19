@@ -178,21 +178,23 @@ end
 -- Retourne la liste des mods avec leurs descriptions depuis mod.conf
 function M.get_mod_descriptions()
     local mod_info = {}
-    local mods_path = minetest.get_modpath("chester"):match("(.+)/chester")
 
     for _, mod_name in ipairs(minetest.get_modnames()) do
-        local conf_path = mods_path .. "/" .. mod_name .. "/mod.conf"
-        local f = io.open(conf_path, "r")
-        if f then
-            local content = f:read("*all")
-            f:close()
-            local title = content:match("title%s*=%s*(.-)[\n\r]")
-            local desc = content:match("description%s*=%s*(.-)[\n\r]")
-            local info = title or desc
-            if info then
-                mod_info[mod_name] = info:match("^%s*(.-)%s*$")
-            else
-                mod_info[mod_name] = mod_name
+        local mod_path = minetest.get_modpath(mod_name)
+        if mod_path then
+            local conf_path = mod_path .. "/mod.conf"
+            local f = io.open(conf_path, "r")
+            if f then
+                local content = f:read("*all")
+                f:close()
+                local title = content:match("title%s*=%s*(.-)[\n\r]")
+                local desc = content:match("description%s*=%s*(.-)[\n\r]")
+                local info = title or desc
+                if info then
+                    mod_info[mod_name] = info:match("^%s*(.-)%s*$")
+                else
+                    mod_info[mod_name] = mod_name
+                end
             end
         end
     end
