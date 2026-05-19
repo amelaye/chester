@@ -174,16 +174,49 @@ local function search_knowledge(question, player_name)
     end)
 end
 
+local function translate_and_search(question, player_name)
+    if not http then return end
+
+    local body = minetest.write_json({
+        model = GROQ_MODEL,
+        messages = {
+            { role = "system", content = "Tu es un traducteur. Traduis en anglais uniquement les mots importants de la question (noms d'objets, véhicules, matériaux). Réponds UNIQUEMENT avec les mots anglais séparés par des espaces, rien d'autre." },
+            { role = "user", content = question }
+        }
+    })
+    local body_final = body:gsub("}$", ',"max_tokens":20}')
+
+    http.fetch({
+        url = GROQ_URL,
+        method = "POST",
+        post_data = body_final,
+        extra_headers = {
+            "Content-Type: application/json",
+            "Authorization: Bearer " .. GROQ_API_KEY
+        },
+        timeout = 5,
+    }, function(result)
+        local translated = question -- fallback sur question originale
+        if result.succeeded and result.code == 200 then
+            local ok, data = pcall(minetest.parse_json, result.data)
+            if ok and data and data.choices and data.choices[1] then
+                translated = data.choices[1].message.content
+                minetest.log("action", "[Chester] Traduction: " .. question .. " -> " .. translated)
+            end
+        end
+        -- Chercher les nodes avec la question traduite
+        local context = chester_materials.get_context_for_question(translated)
+        if context then
+            ask_groq(question, player_name, context)
+        else
+            search_knowledge(question, player_name)
+        end
+    end)
+end
+
 -- Traiter une question
 local function process_question(question, player_name)
-    local context = chester_materials.get_context_for_question(question)
-    if context then
-        minetest.log("action", "[Chester] Contexte nodes trouvé pour: " .. question)
-        ask_groq(question, player_name)
-    else
-        minetest.log("action", "[Chester] Pas de nodes, passage API PHP pour: " .. question)
-        search_knowledge(question, player_name)
-    end
+    translate_and_search(question, player_name)
 end
 
 -- Liste des categories disponibles
