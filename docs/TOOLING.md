@@ -11,9 +11,9 @@ Tout s'exécute depuis la racine du dépôt. Aucun outil n'écrit hors du dépô
 | `.claude/skills/*/SKILL.md` | 6 skills : `luanti-api`, `headless-server`, `chester-testing`, `knowledge-base`, `llm-groq`, `release-deploy`. |
 | `.claude/agents/*.md` | 4 sous-agents : `luanti-developer`, `knowledge-writer`, `qa-tester`, `security-reviewer` (chacun précharge ses skills). |
 | `.claude/hooks/check_edit.py` | Contrôle après chaque Edit/Write : syntaxe Lua (LuaJIT + luacheck), Python, JSON, shell ; en-tête des fiches `knowledge/` ; frontmatter des agents/skills ; refuse toute écriture dans `.deps/` ou `.run/`. |
-| `docs/claude-settings.proposed.json` | Permissions et branchement du hook **proposés**, à relire puis copier dans `.claude/settings.json` (non installé automatiquement : c'est à l'utilisatrice de valider ses permissions). |
+| `.claude/settings.json` | Permissions du projet et branchement du hook `check_edit.py` (validés et installés par l'utilisatrice). |
 
-Permissions proposées : autorisé sans demande `make`, `luajit`, `luacheck`, `tools/*`, `make itest`,
+Permissions : autorisé sans demande `make`, `luajit`, `luacheck`, `tools/*`, `make itest`,
 `git status/diff/log/show`, lecture de `../Awards` ; confirmation pour `ssh`/`scp`/`rsync`, `git commit/push` et le
 vrai Groq ; interdit d'écrire dans `.deps/`, `.run/`, `../Awards`, `rm -rf`, `git reset --hard`, `git clean`.
 
