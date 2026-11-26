@@ -1,0 +1,31 @@
+# Chester — réglages (minetest.conf). Le mod doit figurer dans secure.http_mods pour appeler Groq.
+
+# Clé API Groq. Sans clé, Chester répond seulement avec sa base de connaissances (réponses de repli).
+chester_groq_api_key (Clé API Groq) string
+
+# Adresse de l'API compatible OpenAI (chat/completions).
+chester_groq_url (URL de l'API) string https://api.groq.com/openai/v1/chat/completions
+
+# Modèle utilisé pour rédiger les réponses.
+chester_groq_model (Modèle) string llama-3.3-70b-versatile
+
+# Délai maximal d'une requête au modèle, en secondes.
+chester_groq_timeout (Délai Groq) int 15 3 60
+
+# Longueur maximale de la réponse générée, en tokens.
+chester_max_tokens (Tokens maximum par réponse) int 300 50 1000
+
+# Longueur maximale d'une question envoyée au modèle, en caractères (au-delà, elle est tronquée).
+chester_max_question_length (Longueur maximale d'une question) int 300 50 1000
+
+# Longueur maximale d'une réponse publiée dans le chat, en caractères.
+chester_max_answer_length (Longueur maximale d'une réponse) int 500 100 2000
+
+# Délai minimal entre deux questions d'un même joueur, en secondes.
+chester_cooldown (Délai entre deux questions) int 2 0 60
+
+# Nombre maximal de questions par minute pour tout le serveur (protège le quota Groq).
+chester_max_questions_per_minute (Questions par minute, tout le serveur) int 30 1 600
+
+# Taille maximale du contexte (connaissances + recettes) envoyé au modèle, en caractères.
+chester_context_budget (Taille du contexte) int 6000 1000 20000

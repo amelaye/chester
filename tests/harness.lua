@@ -82,7 +82,8 @@ function T.env(opts)
 		chester_groq_url = "http://fake-groq/v1/chat/completions",
 		chester_groq_api_key = "test-key",
 	}
-	local env = Mock.new({ settings = settings, mobs = opts.mobs, http = opts.http, mods = opts.mods })
+	local env = Mock.new({ settings = settings, mobs = opts.mobs, http = opts.http, mods = opts.mods,
+		player_lang = opts.player_lang, translations = opts.translations })
 	env:node("default:torch", { description = "Torch" }, { "default:coal_lump", "group:stick" })
 	env:node("default:stone_with_iron", { description = "Iron Ore" })
 	env:node("default:wood", { description = "Apple Wood Planks" }, { "default:tree" })

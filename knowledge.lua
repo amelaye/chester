@@ -1,0 +1,140 @@
+-- Base de connaissances : charge knowledge/<catégorie>/*.md (format : skill knowledge-base), découpe chaque fiche en
+-- paragraphes et construit deux index : fiches (titre, mots:, intertitres) et paragraphes (intertitre, texte).
+-- Le score d'un paragraphe combine les deux, pour qu'une question en anglais (« rules ») trouve une fiche française
+-- par ses mots-clés bilingues.
+local search = chester.search
+
+local M = { fiches = {}, paragraphs = {} }
+
+local CATEGORY_LABEL = { lore = "Lore (fiction)", regles = "Règles", tutoriels = "Tutoriel", mods = "Mod" }
+
+local function parse(path, category)
+	local f = io.open(path, "r")
+	if not f then return nil end
+	local content = f:read("*a")
+	f:close()
+	local header, body = content:match("^%-%-%-\n(.-)\n%-%-%-\n(.*)$")
+	if not header then
+		core.log("warning", "[chester] fiche sans en-tête ignorée : " .. path)
+		return nil
+	end
+	local meta = {}
+	for line in header:gmatch("[^\n]+") do
+		local k, v = line:match("^(%w+):%s*(.-)%s*$")
+		if k then meta[k] = v end
+	end
+	local fiche = {
+		path = path, category = category, title = meta.titre or path:match("([^/]+)%.md$"),
+		words = meta.mots or "", mods = {}, fiction = meta.fiction == "oui" or category == "lore", paragraphs = {},
+	}
+	for m in (meta.mods or ""):gmatch("[%w_]+") do fiche.mods[#fiche.mods + 1] = m end
+	local heading, headings = "", {}
+	for block in (body .. "\n\n"):gmatch("(.-)\n%s*\n") do
+		block = block:gsub("^%s+", ""):gsub("%s+$", "")
+		local h = block:match("^##+%s*(.-)%s*$")
+		if h and not h:find("\n") then
+			heading = h
+			headings[#headings + 1] = h
+		elseif block ~= "" and not block:find("^Ce lore est une fiction") then
+			fiche.paragraphs[#fiche.paragraphs + 1] = { fiche = fiche, heading = heading, text = block:gsub("\n", " ") }
+		end
+	end
+	fiche.headings = table.concat(headings, " ")
+	return fiche
+end
+
+--- Charge toutes les fiches de `dir` (une sous-dossier par catégorie) et construit les index.
+function M.load(dir)
+	M.fiches, M.paragraphs = {}, {}
+	M.fiche_index, M.par_index = search.new(), search.new()
+	local categories = core.get_dir_list(dir, true) or {}
+	table.sort(categories)
+	for _, cat in ipairs(categories) do
+		local files = core.get_dir_list(dir .. "/" .. cat, false) or {}
+		table.sort(files)
+		for _, name in ipairs(files) do
+			if name:match("%.md$") then
+				local fiche = parse(dir .. "/" .. cat .. "/" .. name, cat)
+				if fiche and #fiche.paragraphs > 0 then
+					table.insert(M.fiches, fiche)
+					M.fiche_index:add(fiche, { { fiche.title, 2 }, { fiche.words, 1 }, { fiche.headings, 0.5 } })
+					for i, p in ipairs(fiche.paragraphs) do
+						p.rank = i
+						table.insert(M.paragraphs, p)
+						M.par_index:add(p, { { p.heading, 1.5 }, { p.text, 1 } })
+					end
+				end
+			end
+		end
+	end
+	M.fiche_index:finalize()
+	M.par_index:finalize()
+	core.log("action", ("[chester] base de connaissances : %d fiches, %d paragraphes"):format(#M.fiches,
+		#M.paragraphs))
+	return #M.fiches
+end
+
+--- Meilleurs paragraphes pour une question : { { paragraph = p, score = s }, … } (au plus opts.max, 2 par fiche).
+function M.find(question, opts)
+	opts = opts or {}
+	local max, per_fiche = opts.max or 5, opts.per_fiche or 3
+	if not M.par_index then return {} end
+	local par_results = M.par_index:search(M.par_index:query(question))
+	local fiche_results = M.fiche_index:search(M.fiche_index:query(question))
+	-- scores de fiches ramenés à l'échelle des paragraphes : la meilleure fiche vaut le meilleur paragraphe
+	local top_par = par_results[1] and par_results[1].score or 0
+	local top_fiche = fiche_results[1] and fiche_results[1].score or 0
+	local scale = (top_fiche > 0) and (math.max(top_par, top_fiche) / top_fiche) or 0
+	local fiche_scores = {}
+	for _, r in ipairs(fiche_results) do fiche_scores[r.doc.payload] = r.score * scale end
+	local scored = {}
+	for _, r in ipairs(par_results) do
+		local p = r.doc.payload
+		scored[p] = r.score + 0.5 * (fiche_scores[p.fiche] or 0)
+	end
+	-- une fiche trouvée par ses mots-clés seulement : ses premiers paragraphes la présentent
+	for fiche, s in pairs(fiche_scores) do
+		for i = 1, math.min(2, #fiche.paragraphs) do
+			local p = fiche.paragraphs[i]
+			scored[p] = math.max(scored[p] or 0, 0.9 * s)
+		end
+	end
+	local list = {}
+	for p, s in pairs(scored) do list[#list + 1] = { paragraph = p, score = s } end
+	table.sort(list, function(a, b)
+		if math.abs(a.score - b.score) > 1e-9 then return a.score > b.score end
+		local pa, pb = a.paragraph, b.paragraph
+		if pa.fiche.path ~= pb.fiche.path then return pa.fiche.path < pb.fiche.path end
+		return pa.rank < pb.rank
+	end)
+	local out, count = {}, {}
+	local best = list[1] and list[1].score or 0
+	if best < (opts.min_score or 1.0) then return out end
+	for _, e in ipairs(list) do
+		if #out >= max or e.score < best * (opts.relative or 0.35) then break end
+		local f = e.paragraph.fiche
+		if (count[f] or 0) < per_fiche then
+			count[f] = (count[f] or 0) + 1
+			out[#out + 1] = e
+		end
+	end
+	return out
+end
+
+--- Étiquette d'un paragraphe pour le contexte : « [Lore (fiction) — Village Beauvallon › Les constructions] ».
+function M.label(p)
+	local label = (CATEGORY_LABEL[p.fiche.category] or p.fiche.category) .. " — " .. p.fiche.title
+	if p.heading ~= "" then label = label .. " › " .. p.heading end
+	return "[" .. label .. "]"
+end
+
+--- Fiches de mods liées aux paragraphes trouvés (pour relier la question au registre).
+function M.linked_mods(found)
+	local mods = {}
+	for _, e in ipairs(found) do
+		for _, m in ipairs(e.paragraph.fiche.mods) do mods[m] = true end
+	end
+	return mods
+end
+
+return M

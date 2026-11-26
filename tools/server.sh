@@ -78,6 +78,8 @@ secure.http_mods = chester
 chester_groq_url = $groq_url
 chester_groq_api_key = $groq_key
 chester_dev.enabled = true
+# dev : pas de limite globale gênante pour make eval (production : 30 par minute)
+chester_max_questions_per_minute = 600
 EOF
 	umask 022
 }

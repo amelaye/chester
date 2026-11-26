@@ -38,8 +38,10 @@ Environnement : `env:node|tool|craftitem(nom, def, recette)`, `env:biome`, `env:
 `env.kicked`, `env.storage`. Assertions : `T.eq`, `T.ok`, `T.contains`, `T.not_contains`.
 `os.time()` est piloté par `env:step` (anti-spam testable).
 
-Quand la refonte expose l'API interne `chester.*`, tester les modules directement (index de connaissances,
-nettoyage de sortie, construction du prompt) plutôt que par le chat.
+Après `T.env()`, l'API interne `chester.*` est chargée : tester les modules directement (ex.
+`chester.context.build(q)`, `chester.registry.describe_item(id)`, `chester.lang.detect(q)`, `chester.text.*`) —
+voir `tests/test_search.lua`. Le mock exécute le premier pas du serveur après le chargement (`core.after(0, …)`).
+Mesure de bout en bout dans le vrai moteur : `make eval` (skill headless-server).
 
 ## Bugs connus
 `T.known_bug("Bxx description du comportement CORRECT", fn)` : signalé « connu » tant qu'il échoue ; **fait échouer

@@ -28,13 +28,15 @@ vrai Groq ; interdit d'écrire dans `.deps/`, `.run/`, `../Awards`, `rm -rf`, `g
 
 | Commande | Effet |
 |---|---|
-| `make check` | lint + tests simulés |
+| `make check` | lint + traductions (`i18n-check`) + fiches générées à jour (`knowledge-check`) + tests simulés |
 | `make lint` | `tools/lint.sh` : luacheck (`.luacheckrc`) ou, à défaut, syntaxe LuaJIT |
 | `make test` | `luajit tests/run.lua` (un fichier : `luajit tests/run.lua bugs`) |
 | `make itest` | `tests/integration/run.sh` : vrai serveur headless + faux Groq, monde jetable |
 | `make deps` | `tools/fetch_deps.sh` : prépare `.deps/` |
 | `make server-start` / `server-stop` / `server-restart` / `server-status` / `server-logs` | serveur de dev |
 | `make ask Q="…"` | question au serveur de dev sans client |
+| `make i18n` | `tools/i18n.py` : extrait les `S("…")`, met à jour `locale/template.txt` et ajoute les entrées manquantes aux `.tr` |
+| `make knowledge` | `tools/build_knowledge.py` : régénère les fiches générées depuis le wiki en cache |
 | `make eval` | `tools/eval_questions.py` : mesure la recherche sur `tests/questions.txt` (serveur de dev démarré) |
 | `make fake-groq` | faux Groq seul au premier plan |
 | `make dist` | `make check` puis `dist/chester-<version>.zip` (mod seul) |
@@ -49,6 +51,8 @@ vrai Groq ; interdit d'écrire dans `.deps/`, `.run/`, `../Awards`, `rm -rf`, `g
 | `server.sh` | Serveur de dev headless dans `.run/` : `start`, `stop`, `restart`, `status`, `logs [-f]`, `ask "…"`, `groq [N] [--full]`, `items [motif]`, `reset`. Variables : `CHESTER_GROQ=fake|real`, `CHESTER_PORT`, `CHESTER_LAN`, `CHESTER_PLAYER`, `CHESTER_ASK_TIMEOUT`. |
 | `chester_dev/` | Mod de dev (jamais livré, actif seulement si `chester_dev.enabled`) : exécute les messages de `<monde>/chester_inbox.txt` par les vrais callbacks et écrit le chat produit dans `chester_outbox.txt` ; écrit au démarrage `registered_items.txt` (objets réellement enregistrés). |
 | `fake_groq.py` | Faux Groq compatible OpenAI sur 127.0.0.1 : réponses déterministes, journal JSON Lines des requêtes (contexte injecté), mots magiques `FAKE_ERROR_500`, `FAKE_ERROR_429`, `FAKE_TIMEOUT`, `FAKE_INJECTION`, 401 si clé vide. |
+| `build_knowledge.py` | Wiki DokuWiki → `knowledge/{lore,regles,tutoriels}/*.md` (liste `PAGES` : catégorie, mots-clés FR+EN, mods liés). `--fetch` télécharge les pages dans `.cache/wiki/` (ignoré par git), `--check` vérifie que les fiches sont à jour. |
+| `i18n.py` | Traductions des messages fixes (`S()`), voir `make i18n` ; `--check` dans `make check`. |
 | `eval_questions.py` | Pose chaque question de `tests/questions.txt` au serveur de dev (un joueur par question), lit la dernière requête du faux Groq et vérifie que le contexte contient les éléments attendus et la consigne de langue. Score par section, requêtes Groq par question, taille moyenne du prompt ; `--only fr|en`, `--grep`, `-v`, `--json`, `--min-score`. Mesure, pas test bloquant. |
 | `groq_log.py` | Lecture du journal du faux Groq (`tools/server.sh groq`). |
 | `lint.sh`, `dist.sh` | Voir `make lint`, `make dist`. |
@@ -58,16 +62,18 @@ vrai Groq ; interdit d'écrire dans `.deps/`, `.run/`, `../Awards`, `rm -rf`, `g
 - **Simulés** (`tests/`) : `mock_core.lua` (mock minimal de l'API Luanti), `json.lua`, `harness.lua`
   (describe/it/known_bug, `T.env` = registre minimal + faux Groq + chargement de `init.lua`), `run.lua`.
   - `test_load.lua` : comportement de base à préserver pendant la refonte.
-  - `test_bugs.lua` : bugs connus B01–B12 de `docs/PLAN.md`, sous forme de comportement correct attendu.
+  - `test_bugs.lua` : non-régression des bugs B01–B19 de `docs/PLAN.md` (`T.known_bug` pour un bug encore ouvert).
+  - `test_search.lua` : normalisation, fautes, phonétique, bilingue, recettes, base de connaissances, langue.
   - `CHESTER_TEST_VERBOSE=1` affiche pourquoi chaque bug connu échoue encore.
 - **Intégration** (`tests/integration/`) : `run.sh` crée `tests/_tmp/itest/` (jeu, chester, `chester_itest`,
   mobs), lance le faux Groq (port 8098) puis le serveur (port 30998), attend la fin (garde-fou 180 s), puis vérifie
   le journal (`[chester_itest] …`, erreurs Lua) et les requêtes reçues par le faux Groq.
 
-## 5. État au 2026-11-26
+## 5. État au 2026-11-26 (v16)
 
-- `.deps/` : **copies** locales (46 Mo) de Luanti 5.15.1 (version de production), minetest_game et mobs_redo, prises
-  dans le dépôt Awards le 2026-11-26 ; indépendantes de celui-ci. LuaJIT 2.1 et luacheck présents.
-- `make eval` (code v15, faux Groq) : contexte pertinent 4/92 (4 %), 2 requêtes Groq par question, prompt moyen
-  5 146 caractères ; 7 questions ignorées (mods absents de `.deps/`).
-- `make check` : 13 réussis, 0 échec, 14 bugs connus. `make itest` : OK (2 bugs connus confirmés dans le moteur).
+- `.deps/` : copies locales de Luanti 5.15.1 (version de production), minetest_game, mobs_redo, et des mods bbq,
+  canned_food, hangglider, xcompat, airutils, supercub, biofuel (pour `make eval`) ; LuaJIT 2.1 et luacheck présents.
+- `make check` : lint OK, 27 messages traduits, 34 fiches à jour, 58 tests simulés réussis, 0 bug connu ouvert.
+- `make itest` (moteur 5.15.1) : OK — traductions chargées, noms français, une requête par question, sortie nettoyée.
+- `make eval` : contexte pertinent 96/99 (97 %), langue 99/99, 1 requête par question, prompt moyen 2 594 caractères
+  (v15 : 4 %, 2 requêtes, 5 146 caractères).

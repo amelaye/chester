@@ -1,0 +1,145 @@
+-- Recherche : normalisation, fautes, phonétique, bilingue, base de connaissances, détection de langue, nettoyage.
+local T = ...
+
+local function ctx(q) return (chester.context.build(q)) end
+
+T.describe("texte", function()
+	T.it("replie casse et accents, réduit lettres doublées et pluriels", function()
+		T.env()
+		local t = chester.text
+		T.eq(t.fold("ÉPÉE Château Œuf"), "epee chateau oeuf")
+		T.eq(t.normalize("verrouille"), t.normalize("verouille"))
+		T.eq(t.normalize("pioches"), "pioche")
+		T.eq(t.normalize("or"), "or")
+	end)
+
+	T.it("clé phonétique : bato/bateau, sot/seau, diamand/diamant, lis/lit", function()
+		T.env()
+		local t = chester.text
+		local function same(a, b) T.eq(t.phonetic(t.normalize(a)), t.phonetic(t.normalize(b)), a .. " / " .. b) end
+		same("bato", "bateau"); same("sot", "seau"); same("diamand", "diamant"); same("lis", "lit")
+	end)
+
+	T.it("distance d'édition avec transposition et seuil", function()
+		T.env()
+		local t = chester.text
+		T.eq(t.distance("pioshe", "pioche", 1), 1)
+		T.eq(t.distance("torhc", "torch", 1), 1)
+		T.eq(t.distance("abc", "xyz", 1), 2)
+	end)
+
+	T.it("nettoyage : question bornée sans couper l'UTF-8, réponse sur une ligne", function()
+		T.env()
+		local t = chester.text
+		local q = t.clean_question(("é"):rep(400), 301)
+		T.ok(#q <= 301 and q:sub(-2) == "é", "coupure propre")
+		T.eq(t.clean_answer("  /cmd \27(c@#f00)rouge\nligne  "), "cmd rouge ligne")
+		local long = t.clean_answer(("Une phrase. "):rep(100), 100)
+		T.ok(#long <= 100 and long:sub(-1) == ".", "coupure en fin de phrase : " .. long)
+	end)
+end)
+
+T.describe("registre", function()
+	T.it("fautes d'orthographe : « torhc », « pioshe en fer », « minnerai de fére »", function()
+		T.env({ setup = { function(e)
+			e:tool("default:pick_steel", { description = "Steel Pickaxe" })
+		end } })
+		T.contains(ctx("torhc"), "default:torch")
+		T.contains(ctx("c koi la recete de la pioshe en fer"), "default:pick_steel")
+		T.contains(ctx("minnerai de fére"), "default:stone_with_iron")
+	end)
+
+	T.it("phonétique : « bato » trouve le bateau", function()
+		T.env({ setup = { function(e) e:craftitem("boats:boat", { description = "Boat" }) end } })
+		T.contains(ctx("chester bato"), "boats:boat")
+	end)
+
+	T.it("« or » n'est pas corrigé en un autre mot et trouve l'or", function()
+		T.env({ setup = { function(e) e:node("default:stone_with_gold", { description = "Gold Ore" }) end } })
+		local c = ctx("or ?")
+		T.contains(c, "default:stone_with_gold")
+		T.not_contains(c, "default:torch")
+	end)
+
+	T.it("anglais et synonymes : « iron pickaxe » trouve « Steel Pickaxe »", function()
+		T.env({ setup = { function(e) e:tool("default:pick_steel", { description = "Steel Pickaxe" }) end } })
+		T.contains(ctx("how to craft iron pickaxe"), "default:pick_steel")
+	end)
+
+	T.it("noms français des mods traduits : « torche » trouve la torche par sa traduction", function()
+		T.env({ setup = { function(e)
+			e.translations.fr = { ["Strange Lamp"] = "Lampe étrange" }
+			e:node("weird:lamp", { description = "Strange Lamp" })
+		end } })
+		local c = ctx("lampe étrange")
+		T.contains(c, "weird:lamp")
+		T.contains(c, "Lampe étrange / Strange Lamp")
+	end)
+
+	T.it("recette lisible : forme de l'atelier et quantité produite", function()
+		local env = T.env()
+		env.core.crafts["default:torch"] = { { method = "normal", width = 1, output = "default:torch 4",
+			items = { "default:coal_lump", "group:stick" } } }
+		local line = chester.registry.describe_item("default:torch")
+		T.contains(line, "ligne 1 = Coal Lump")
+		T.contains(line, "ligne 2 = any stick")
+		T.contains(line, "donne 4")
+	end)
+
+	T.it("origine d'un objet miné", function()
+		T.env({ setup = { function(e)
+			e:craftitem("default:iron_lump", { description = "Iron Lump" })
+			e.core.registered_nodes["default:stone_with_iron"].drop = "default:iron_lump"
+		end } })
+		T.contains(chester.registry.describe_item("default:iron_lump"), "s'obtient en minant : Iron Ore")
+	end)
+
+	T.it("contexte déterministe (même question, même contexte)", function()
+		T.env()
+		T.eq(ctx("comment faire une torche"), ctx("comment faire une torche"))
+	end)
+end)
+
+T.describe("base de connaissances (fiches du dépôt)", function()
+	T.it("charge les fiches générées", function()
+		T.env()
+		T.ok(#chester.knowledge.fiches >= 20, #chester.knowledge.fiches .. " fiches")
+	end)
+
+	T.it("lore : « c quoi la capitale » trouve Beauvallon, marqué fiction", function()
+		T.env()
+		local c = ctx("c quoi la capitale")
+		T.contains(c, "Beauvallon")
+		T.contains(c, "fiction")
+	end)
+
+	T.it("anglais : « what are the rules » trouve les règles", function()
+		T.env()
+		T.contains(ctx("what are the rules"), "[Règles")
+	end)
+
+	T.it("le contexte reste dans le budget", function()
+		T.env()
+		T.ok(#ctx("comment construire une maison loin du spawn avec des trains") <= 6200)
+	end)
+end)
+
+T.describe("langue", function()
+	local cases = {
+		{ "comment on fé une torche", "fr" }, { "how do i make a torch", "en" }, { "torh recipe", "en" },
+		{ "le furnace ca se craft comment", "fr" }, { "ladder", "en" }, { "bois", "fr" }, { "épée", "fr" },
+		{ "boat recipie", "en" }, { "recette du chest", "fr" }, { "tnt", "fr" },
+	}
+	for _, c in ipairs(cases) do
+		T.it(("« %s » → %s"):format(c[1], c[2]), function()
+			T.env()
+			T.eq(chester.lang.detect(c[1]), c[2])
+		end)
+	end
+
+	T.it("égalité : langue du client du joueur", function()
+		local env = T.env({ player_lang = { bob = "en" } })
+		env:join("bob")
+		T.eq(chester.lang.detect("tnt", "bob"), "en")
+	end)
+end)

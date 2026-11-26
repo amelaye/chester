@@ -141,6 +141,43 @@ function Mock.new(opts)
 		env.players[name] = nil
 		return true
 	end
+	core.registered_aliases = {}
+	core.registered_on_leaveplayers = {}
+	function core.register_on_leaveplayer(f) table.insert(core.registered_on_leaveplayers, f) end
+	-- Dossiers réels du disque (la base de connaissances du dépôt est lue telle quelle).
+	function core.get_dir_list(path, dirs)
+		local out = {}
+		local p = io.popen('ls -1 "' .. path .. '" 2>/dev/null')
+		if not p then return out end
+		for name in p:lines() do
+			local full = path .. "/" .. name
+			local is_dir = os.execute('test -d "' .. full .. '"')
+			is_dir = (is_dir == 0 or is_dir == true)
+			if (dirs and is_dir) or (not dirs and not is_dir) then out[#out + 1] = name end
+		end
+		p:close()
+		return out
+	end
+	-- Traductions : S("texte @1", x) -> séquence de traduction comme le moteur ; get_translated_string résout avec
+	-- env.translations[langue][texte source] s'il existe, sinon renvoie le texte source.
+	env.translations = opts.translations or {}
+	function core.get_translator(domain)
+		return function(s, ...)
+			local args = { ... }
+			s = s:gsub("@(%d)", function(n) return tostring(args[tonumber(n)] or "") end)
+			return "\27(T@" .. domain .. ")" .. s .. "\27E"
+		end
+	end
+	function core.get_translated_string(lang, s)
+		local src = tostring(s):gsub("\27%([^)]*%)", ""):gsub("\27.", "")
+		local t = env.translations[lang]
+		return (t and t[src]) or src
+	end
+	env.player_lang = opts.player_lang or {}
+	function core.get_player_information(name)
+		if not env.players[name] then return nil end
+		return { lang_code = env.player_lang[name] or "" }
+	end
 	function core.formspec_escape(s) return (s:gsub("[%[%];,\\]", "\\%0")) end
 	function core.get_us_time() return math.floor(env.time * 1e6) end
 	return env
@@ -188,6 +225,7 @@ function Mock:load()
 	end
 	dofile(Mock.ROOT .. "/init.lua")
 	for _, f in ipairs(self.on_mods_loaded or {}) do f() end
+	self:step(0) -- premier pas du serveur : exécute les core.after(0, …)
 	return self
 end
 Mock.real_os_time = os.time

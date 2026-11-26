@@ -54,11 +54,13 @@ Le Super Cub est un petit avion à deux places. On assemble d'abord les ailes (l
    est fourni au modèle par le registre.
 
 ## Générer lore, règles et tutoriels
-`tools/build_knowledge.py` (à écrire, étape 1 de `docs/PLAN.md`) convertit les pages DokuWiki de
-`../Awards/.wiki_cache/` : retire la syntaxe (`====`, `{{image}}`, `[[lien|texte]]` → texte, `<adm>` → texte,
-`**gras**` → texte), découpe par section, déduit `mots:` des titres, écrit `knowledge/{lore,regles,tutoriels}/`.
+`tools/build_knowledge.py` (`make knowledge` ; `--fetch` pour télécharger les pages dans `.cache/wiki/`, `--check`
+pour vérifier) convertit les pages DokuWiki listées dans `PAGES` (catégorie, mots-clés FR+EN, mods liés), prises
+dans `.cache/wiki/` puis `../Awards/.wiki_cache/` : retire la syntaxe (`====`, `{{image}}`, `[[lien|texte]]` → texte, `<adm>` → texte,
+`**gras**` → texte), découpe par section, déduit `mots:` des titres + mots-clés de `PAGES`, écrit
+`knowledge/{lore,regles,tutoriels}/`. Ajouter une page du wiki = une entrée dans `PAGES`.
 Les fichiers générés portent `genere: oui` dans l'en-tête : ne pas les éditer à la main, corriger le script ou la
-page du wiki. Rafraîchir le cache du wiki : `../Awards/tools/fetch_wiki.sh` (dépôt Awards, lecture réseau seule).
+page du wiki. Après génération : `make check` (fiches à jour) puis `make eval` (pas de régression).
 
 ## Rédiger une fiche de mod (procédure)
 1. Vérifier que le mod est sur le serveur (`server_mods.txt`) et son vrai nom (`mod.conf`).

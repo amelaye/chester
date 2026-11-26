@@ -94,6 +94,9 @@ def ask(question, player, timeout):
     while time.time() < deadline:
         for line in read_from(outbox, out0):
             text = line.split("\t", 2)[-1]
+            if "trop de questions" in text:
+                sys.exit("limite globale de questions atteinte : chester_max_questions_per_minute trop bas "
+                         "(tools/server.sh le règle à 600 en dev ; make server-restart)")
             if "[Chester]" in text and "Un instant" not in text and "Attends un peu" not in text:
                 answer = text
         if answer:

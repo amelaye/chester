@@ -83,17 +83,18 @@ def check(ok, label):
     global fails
     print(("  OK " if ok else "  ÉCHEC ") + label + " (faux Groq)")
     fails += 0 if ok else 1
-check(len(reqs) > 0, f"{len(reqs)} requête(s) reçue(s)")
+check(len(reqs) == 4, f"{len(reqs)} requête(s) reçue(s) pour 4 questions transmises")
 check(all(r["valid_json"] for r in reqs), "corps JSON valides")
 check(all(r["auth"].startswith("Bearer itest") for r in reqs), "clé API transmise")
 torch = [r for r in reqs if any("torche" in (m.get("content") or "") for m in (r["messages"] or []) if m["role"] == "user")]
 sysmsg = lambda r: " ".join(m["content"] for m in r["messages"] if m["role"] == "system")
-check(any("===" in sysmsg(r) for r in torch), "question « torche » : un contexte du jeu est injecté")
-# Bug connu : get_nodes_by_mod prend 40 objets dans l'ordre de pairs() (non déterministe) -> la torche manque souvent.
-if any("default:torch" in sysmsg(r) for r in torch):
-    print("  (default:torch présent dans le contexte, par chance : sélection non déterministe — bug connu)")
-else:
-    print("  CONNU question « torche » : default:torch absent du contexte (40 objets pris au hasard)")
+check(len(torch) == 1, f"question « torche » : un seul appel Groq ({len(torch)})")
+check(any("<contexte>" in sysmsg(r) for r in torch), "question « torche » : contexte encadré injecté")
+check(any("default:torch" in sysmsg(r) for r in torch), "question « torche » : default:torch dans le contexte")
+check(all("chester_api.php" not in (r.get("path") or "") for r in reqs), "aucun appel à l'ancienne API PHP")
+eng = [r for r in reqs if any("torch?" in (m.get("content") or "") for m in (r["messages"] or []) if m["role"] == "user")]
+check(any("Answer in English" in sysmsg(r) for r in eng), "question en anglais : consigne de réponse en anglais")
+check(max((len(sysmsg(r)) for r in reqs), default=0) < 9000, "prompt système < 9 000 caractères")
 sys.exit(1 if fails else 0)
 EOF
 

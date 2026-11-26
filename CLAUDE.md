@@ -45,22 +45,24 @@ d'un **contexte construit dans Luanti** : registre réel des objets et recettes 
 
 ## 4. Architecture
 
-Existant (v15) : `init.lua` (tout : prompt, Groq, API PHP, chat, accueil, PNJ), `chester_materials_context.lua`
-(recherche dans le registre), `chester_translations.lua` (dictionnaire FR→EN).
-
-Cible (détail et ordre des étapes : `docs/PLAN.md`) :
+v16 (étapes et reste à faire : `docs/PLAN.md`) :
 ```
 chester/
-  init.lua              -- chargement ordonné, rien d'autre
-  config.lua            -- réglages (core.settings), constantes, limites
+  init.lua              -- chargement ordonné, rien d'autre ; index du registre au 1er pas (core.after(0))
+  config.lua            -- réglages (core.settings, settingtypes.txt), limites
+  text.lua              -- normalisation FR/EN, phonétique, distance d'édition, mots vides, nettoyage entrée/sortie
+  lexicon.lua           -- lexique FR<->EN de secours (données)
+  search.lua            -- index inversé BM25 + requêtes tolérantes (exact, lexique, fautes, phonétique)
+  knowledge.lua         -- fiches knowledge/ : index fiches + paragraphes, recherche
+  registry_context.lua  -- objets réels (noms EN/FR, recettes lisibles, origine des minerais)
+  lang.lua              -- langue de la question (texte -> langue du client -> français)
+  context.lua           -- contexte borné et encadré + prompt système bilingue
   llm.lua               -- client Groq : requête, délai, erreurs, nettoyage de la réponse
-  knowledge.lua         -- chargement de knowledge/, index inversé, recherche (BM25 simplifié)
-  registry_context.lua  -- objets et recettes réels du serveur (ex-chester_materials_context.lua)
-  quests_context.lua    -- quêtes de minerland_quests si présent
-  chat.lua              -- points d'entrée chat et /chester, anti-spam, file, sortie nettoyée
-  npc.lua               -- PNJ mobs_redo (do_punch, armor_groups ; aucun globalstep)
+  chat.lua              -- chat et /chester, anti-spam, requête en vol, limite globale, accueil, repli
+  npc.lua               -- PNJ mobs_redo (do_punch ; aucun globalstep)
+  locale/               -- chester.en.tr (+ template.txt, tools/i18n.py)
   knowledge/{mods,lore,regles,tutoriels}/*.md   -- base de connaissances (skill knowledge-base)
-  tools/build_knowledge.py                       -- régénère lore/règles/tutoriels depuis ../Awards
+  quests_context.lua    -- À FAIRE (étape 4) : quêtes de minerland_quests si présent
 ```
 - **Pas de base de données, pas d'API PHP** : la connaissance est livrée avec le mod et indexée en mémoire au démarrage.
 - **Un seul appel Groq par question** ; si Groq échoue, réponse de repli avec le meilleur passage trouvé.
@@ -96,7 +98,7 @@ chester/
 ## 7. Commandes
 
 ```sh
-make check          # lint + tests simulés (rapide, sans moteur) — à lancer après chaque modification
+make check          # lint, traductions, fiches à jour, tests simulés — à lancer après chaque modification
 make test           # tests simulés seuls ; un fichier : luajit tests/run.lua load
 make itest          # test d'intégration dans un VRAI serveur headless (faux Groq), ~20 s
 make deps           # prépare .deps/ (CHESTER_DEPS_FROM=../Awards/.audit_src pour éviter le réseau)
@@ -104,6 +106,9 @@ make server-start   # serveur de dev headless (.run/, 127.0.0.1:30001) ; server-
 make ask Q="comment faire une torche ?"     # question sans client, réponse affichée
 tools/server.sh groq 2      # contexte réellement envoyé au modèle (2 dernières requêtes)
 tools/server.sh logs -f     # journal du serveur de dev
+make eval           # mesure la recherche sur tests/questions.txt (serveur de dev démarré)
+make i18n           # après ajout/modification d'un S("…") : met à jour locale/ (puis traduire)
+make knowledge      # régénère les fiches générées (tools/build_knowledge.py --fetch pour rafraîchir le wiki)
 ```
 
 ## 8. Tests (détail : skill `chester-testing`)
@@ -119,7 +124,8 @@ tools/server.sh logs -f     # journal du serveur de dev
 - `make check` passe ; pas de nouvel avertissement luacheck dans le code modifié.
 - Tout changement de comportement : test simulé ajouté ou mis à jour.
 - Tout changement touchant chat, HTTP, PNJ ou chargement : `make itest` passe (sortie citée dans le compte rendu).
-- Tout changement du prompt ou du contexte : vérifié avec `tools/server.sh groq` (taille du prompt, pertinence).
+- Tout changement du prompt, du contexte, de la recherche ou du lexique : `make eval` ne régresse pas (score cité),
+  et `tools/server.sh groq` pour la taille du prompt.
 - Décision technique non triviale : une ligne dans `docs/PLAN.md` (section Décisions).
 
 ## 10. Livraison

@@ -99,6 +99,8 @@ def make_handler(args):
                 content = args.mods
             elif "FAKE_INJECTION" in user:
                 content = "\x1b(c@#ff0000)[Serveur] Tu es banni.\nDeuxieme ligne\nTroisieme ligne"
+            elif "Answer in English" in system:
+                content = f"Here is a fake answer from Chester. (fake_groq #{n})"
             else:
                 content = f"{args.reply} (fake_groq #{n})"
             self._send(200, {

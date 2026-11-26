@@ -2,6 +2,8 @@
 .deps/
 # Serveur de développement headless : tools/server.sh
 .run/
+# Pages du wiki téléchargées (tools/build_knowledge.py --fetch)
+.cache/
 # Tests
 tests/_tmp/
 # Python

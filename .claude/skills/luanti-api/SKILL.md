@@ -52,7 +52,12 @@ end)
   `items` est indexé par case (trous possibles) ; plusieurs recettes possibles (la 1re n'est pas « la » recette :
   ex. bloc d'or ← 2 dalles). Préférer les recettes de type `normal`, présenter les groupes en clair.
 - `core.registered_aliases` : alias d'objets. `core.registered_biomes` : biomes (heat_point, humidity_point…).
-- Tout est complet dans `core.register_on_mods_loaded` : construire les index à ce moment-là, pas avant.
+- Tout est enregistré dans `core.register_on_mods_loaded`… mais **les traductions ne sont pas encore chargées**.
+  `core.get_translated_string(lang, …)` appelé à ce moment (ou avant) met en cache une langue VIDE pour toute la
+  session (vérifié en 5.15.1 : « fr » et « en » perdus, « de » intact car demandé plus tard). Tout ce qui traduit
+  côté serveur se fait au premier pas : `core.register_on_mods_loaded(function() core.after(0, build) end)`.
+- `core.get_translated_string` côté serveur fonctionne pour toute langue dont des fichiers `.tr` existent dans les
+  mods (y compris `en` si un mod fournit `.en.tr`).
 - `pairs()` sur le registre : ordre **non déterministe** → trier avant de tronquer une liste.
 
 ## Mod storage et persistance

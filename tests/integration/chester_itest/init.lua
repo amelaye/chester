@@ -135,7 +135,7 @@ step("erreur Groq", function(next_step)
 	end)
 end)
 
--- 6. Bug connu : la réponse du modèle est publiée sans nettoyage (couleurs, sauts de ligne)
+-- 6. Réponse hostile du modèle (couleurs, sauts de ligne) : nettoyée avant publication (B08)
 step("injection", function(next_step)
 	local start = #captured + 1
 	say("itest_dave", "chester FAKE_INJECTION")
@@ -146,14 +146,42 @@ step("injection", function(next_step)
 	end, 20, function(m)
 		local raw = m and m.text or ""
 		local _, escapes = raw:gsub("\27", "")
-		-- chester_say ajoute lui-même 2 séquences (colorize du préfixe) : au-delà, elles viennent du modèle
-		known_bug(m ~= nil and (escapes > 2 or raw:find("\n", 1, true) ~= nil),
-			"réponse du modèle publiée sans nettoyage (séquences de couleur / sauts de ligne)")
+		-- le préfixe « [Chester] » coloré apporte lui-même 2 séquences : au-delà, elles viendraient du modèle
+		check(m ~= nil and escapes <= 2 and not raw:find("\n", 1, true),
+			"réponse hostile du modèle nettoyée (ni séquence de couleur ni saut de ligne)")
 		next_step()
 	end)
 end)
 
--- 7. PNJ : apparition dans un bloc chargé
+-- 7. Question en anglais : réponse en anglais (le faux Groq répond en anglais si le prompt le demande)
+step("anglais", function(next_step)
+	local start = #captured + 1
+	say("itest_erin", "chester how do I make a torch?")
+	wait_for(function()
+		for _, m in ipairs(chester_messages(start)) do
+			if plain(m.text):find("fake answer", 1, true) then return m end
+		end
+	end, 20, function(m)
+		check(m ~= nil, "question en anglais : réponse en anglais")
+		next_step()
+	end)
+end)
+
+-- 8. Ce que seul le vrai moteur prouve : traductions, registre, base de connaissances
+step("moteur", function(next_step)
+	local S = core.get_translator("chester")
+	check(core.get_translated_string("en", S("Bon retour parmi nous !")) == "Welcome back!",
+		"locale/chester.en.tr chargé par le moteur")
+	local label = chester.registry.label("default:torch")
+	check(label == "Torche / Torch", "nom français tiré des traductions de minetest_game : " .. label)
+	check(#chester.knowledge.fiches >= 30, #chester.knowledge.fiches .. " fiches de connaissances chargées")
+	check(#chester.registry.items > 100, #chester.registry.items .. " objets indexés")
+	local ctx = chester.context.build("c koi la recete de la pioshe en fer")
+	check(ctx:find("default:pick_steel", 1, true) ~= nil, "fautes : « pioshe en fer » trouve la pioche en acier")
+	next_step()
+end)
+
+-- 9. PNJ : apparition dans un bloc chargé
 step("PNJ", function(next_step)
 	if not core.get_modpath("mobs") then return next_step() end
 	local pos = { x = 0, y = 10, z = 0 }

@@ -4,16 +4,28 @@ ifeq ($(VERSION),)
 VERSION := dev
 endif
 
-.PHONY: help check lint test itest deps server-start server-stop server-restart server-status server-logs ask \
+.PHONY: help check lint i18n i18n-check knowledge knowledge-check test itest deps server-start server-stop server-restart server-status server-logs ask \
 	fake-groq eval dist clean
 
 help:            ## liste des commandes
 	@grep -E '^[a-z-]+:.*##' Makefile | sed 's/:.*## /	/'
 
-check: lint test ## tout ce qui tourne sans moteur : lint + tests simulés
+check: lint i18n-check knowledge-check test ## sans moteur : lint, traductions, fiches à jour, tests simulés
 
 lint:            ## luacheck (ou syntaxe LuaJIT si absent)
 	@./tools/lint.sh
+
+i18n:            ## extrait les S("…") et met à jour locale/ (template + entrées manquantes)
+	@python3 -I tools/i18n.py
+
+i18n-check:      ## traductions complètes et modèle à jour
+	@python3 -I tools/i18n.py --check
+
+knowledge:       ## régénère knowledge/{lore,regles,tutoriels} depuis le wiki (--fetch : tools/build_knowledge.py)
+	@python3 -I tools/build_knowledge.py
+
+knowledge-check: ## fiches générées à jour par rapport aux pages du wiki en cache
+	@python3 -I tools/build_knowledge.py --check
 
 test:            ## tests simulés (LuaJIT + mock de l'API) ; un seul fichier : luajit tests/run.lua load
 	@luajit tests/run.lua
