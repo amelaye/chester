@@ -1,0 +1,124 @@
+# Questions d'évaluation de Chester — tapées comme les joueurs (souvent des enfants) : fautes, abréviations,
+# franglais, anglais. Évaluation : tools/eval_questions.py (serveur de dev démarré, faux Groq).
+#
+# Format : langue | mods requis | attendu dans le contexte | question
+#   langue   fr ou en : langue dans laquelle Chester doit répondre
+#   mods     mods qui doivent être chargés (sinon la question est ignorée) ; « - » = aucun
+#   attendu  éléments qui doivent TOUS figurer dans le contexte envoyé au modèle, séparés par « , » ;
+#            « a / b » = l'un ou l'autre ; comparaison sans casse ni accents ; identifiant mod:item ou texte
+#   question le message tapé dans le chat, tel quel
+#
+# Les identifiants ont été vérifiés dans le registre du vrai serveur (tools/chester_dev → registered_items.txt)
+# ou, pour les mods absents de .deps/, dans ../Awards/docs/MOD_AUDIT.md. Les textes attendus viennent du wiki
+# (../Awards/.wiki_cache/). Ne rien inventer : un attendu faux rend la mesure fausse.
+
+# ── Recettes, français, fautes d'orthographe ───────────────────────────────────────────────────────────────────
+fr | default | default:torch | chester coment on fé une torche
+fr | default | default:torch | chester torche ???
+fr | default | default:torch | chester jai pa de torch komen jen fai
+fr | default | default:pick_wood | chester comment fair une pioche en bois
+fr | default | default:pick_stone | chester pioche en piere stp
+fr | default | default:pick_steel | chester c koi la recete de la pioshe en fer
+fr | default | default:pick_diamond | chester pioche diamand
+fr | default | default:sword_steel | chester comment on fait une épé en fer
+fr | default | default:sword_diamond | chester epee en diaman svp
+fr | default | default:axe_steel | chester hache en acié
+fr | default | default:shovel_stone | chester une pelle en pierre ca se fait comment
+fr | default | default:furnace | chester commant faire un four
+fr | default | default:furnace | chester fourneau recete
+fr | default | default:chest | chester coffre comment faire
+fr | default | default:chest | chester cofre
+fr | default | default:chest_locked | chester comment on fait un coffre verouillé
+fr | default | default:ladder_wood | chester echelle en bois ?
+fr | default | default:ladder_wood | chester comment monter une échèle
+fr | default | default:fence_wood | chester barrière en bois
+fr | default | default:sign_wall_wood | chester panneau pour ecrire dessu
+fr | default | default:bookshelf | chester bibliotheque recette
+fr | default | default:book | chester comment on fai un livre
+fr | default | default:paper | chester papier avec quoi
+fr | default | default:glass | chester comment avoir du verre
+fr | default | default:glass | chester vere
+fr | default | default:steel_ingot | chester lingo de fer comment on l'obtient
+fr | default | default:steelblock | chester bloc de fer
+fr | default | default:goldblock | chester bloc d'or recette
+fr | default | default:meselamp | chester lampe en mese
+fr | default | default:obsidian_glass | chester verre d'obsidiene
+fr | default | default:brick | chester brique comment on fait
+fr | default | default:stick | chester baton
+fr | default | default:wood | chester des planche
+fr | default | default:sandstone | chester gres
+fr | default | default:stonebrick | chester brique de pierre
+fr | doors | doors:door_wood | chester porte en bois
+fr | doors | doors:door_steel | chester port en fer qui ferme a clé
+fr | doors | doors:trapdoor | chester trape
+fr | beds | beds:bed | chester comment faire un lit pour dormir
+fr | beds | beds:bed | chester lis
+fr | boats | boats:boat | chester bato
+fr | carts | carts:rail | chester comment on fait des rails
+fr | carts | carts:cart | chester wagonet
+fr | carts | carts:powerrail | chester rail qui accelere
+fr | tnt | tnt:tnt | chester tnt
+fr | tnt | tnt:gunpowder | chester poudre a canon
+fr | bucket | bucket:bucket_empty | chester un sot pour l'eau
+fr | bucket | bucket:bucket_empty | chester seau
+fr | farming | farming:bread | chester pain comment on fait
+fr | farming | farming:flour | chester farine
+fr | farming | farming:hoe_steel | chester houe en fer pour labourer
+fr | vessels | vessels:glass_bottle | chester bouteille en verre
+fr | screwdriver | screwdriver:screwdriver | chester tournevis
+fr | binoculars | binoculars:binoculars | chester jumelle
+fr | fire | fire:flint_and_steel | chester briquet pour faire du feu
+fr | keys | keys:skeleton_key | chester clé
+fr | xpanes | xpanes:pane_flat | chester vitre
+fr | stairs | stairs:stair_wood | chester escalier en bois
+fr | mobs | mobs:lasso | chester lasso pour attraper les animaux
+fr | mobs | mobs:net | chester filet pour capturer
+fr | mobs | mobs:saddle | chester selle de cheval
+fr | mobs | mobs:shears | chester cisaille pour tondre les moutons
+
+# ── Recettes, mots très courts et accents (bugs B01, B02) ──────────────────────────────────────────────────────
+fr | default | default:stone_with_iron / default:iron_lump | chester ou est le fer
+fr | default | default:stone_with_gold / default:gold_lump | chester or ?
+fr | default | default:sword_steel | chester épée
+fr | default | default:wood | chester bois
+
+# ── Franglais ──────────────────────────────────────────────────────────────────────────────────────────────────
+fr | default | default:pick_diamond | chester comment craft une pickaxe en diamond
+fr | default | default:furnace | chester le furnace ca se craft comment
+fr | default | default:chest | chester recette du chest
+
+# ── Recipes, English (with typos) ──────────────────────────────────────────────────────────────────────────────
+en | default | default:torch | chester how do i make a torch
+en | default | default:torch | chester torh recipe
+en | default | default:pick_steel | chester how to craft iron pickaxe
+en | default | default:pick_diamond | chester diamon pickaxe pls
+en | default | default:furnace | chester how make furnace
+en | default | default:chest | chester chest recipe?
+en | default | default:ladder_wood | chester ladder
+en | default | default:glass | chester how do I get glass
+en | beds | beds:bed | chester how to make a bed
+en | boats | boats:boat | chester boat recipie
+en | carts | carts:rail | chester how do i craft rails
+en | doors | doors:door_wood | chester wooden door
+en | tnt | tnt:tnt | chester how make tnt
+
+# ── Mods du serveur (ignorés si le mod n'est pas dans .deps/ : CHESTER_EXTRA_MODS) ────────────────────────────
+fr | bbq | bbq:hamburger | chester comment faire un hamburgeur
+fr | bbq | bbq:kettle_grill | chester barbecu
+fr | canned_food | canned_food:apple_jam | chester confiture de pomme
+fr | supercub | supercub:wings | chester les ailes du supercub
+fr | airutils | airutils:wind | chester manche a air
+fr | hangglider | hangglider:hangglider | chester deltaplanne
+en | hangglider | hangglider:hangglider | chester hang glider recipe
+
+# ── Lore, règles, serveur (nécessitent la base de connaissances : étape 1) ─────────────────────────────────────
+fr | - | Putsch | chester c koi l'histoire du serveur
+fr | - | Beauvallon | chester c quoi la capitale
+fr | - | Armure Violette | chester c quoi l'armure violette
+fr | - | insultes | chester c quoi les regles
+fr | - | 500 | chester je peux construire ou ma maison
+fr | - | cabines de teleportation | chester comment on voyage loin du spawn
+fr | - | protegez / protection | chester comment proteger ma maison
+en | - | Putsch | chester what is the story of this server
+en | - | insultes | chester what are the rules
+en | - | 500 | chester where can i build my house
