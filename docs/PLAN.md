@@ -42,6 +42,9 @@ registre du vrai serveur ou l'audit Awards, textes attendus tirés du wiki.
 | 2026-11-26 | v15 (faux Groq) | 4/92 (4 %) — recettes FR 4/62, courts/accents 0/4, franglais 0/3, anglais 0/13, lore/règles 0/10 | 2,0 | 5 146 car. |
 | 2026-11-26 | v16 (faux Groq, + bbq, canned_food, hangglider, airutils, supercub) | **96/99 (97 %)** — recettes FR 61/62, courts/accents 4/4, franglais 3/3, anglais 13/13, mods du serveur 7/7, lore/règles 8/10 ; langue 99/99 | 1,0 | 2 594 car. |
 
+| 2026-11-27 | v16 + 58 fiches de mods (255 questions) | **249/255 (98 %)** — questions d'origine 96/99 (inchangé), fiches de mods 153/156 ; langue 255/255 | 1,0 | 3 631 car. |
+| 2026-11-27 | v16 + 87 fiches de mods dont jeu de base (316 questions) | **311/316 (98 %)** — jeu de base 61/61 ; langue 316/316 | 1,0 | 3 579 car. |
+
 Échecs restants v16 : « un sot pour l'eau » (trouve le seau d'eau, pas le seau vide) ; « c quoi les règles » /
 « what are the rules » (le contexte donne le sommaire et plusieurs règles, pas le paragraphe sur les insultes).
 
@@ -62,7 +65,12 @@ prompt < 9 000 caractères, lore/règles ≥ 80 %.
 2b. [x] **Bilingue** — `lang.lua` (détection texte → langue du client → français), consigne de langue et refus
    dans les deux langues, 27 messages fixes via `S()` + `locale/chester.en.tr`, `tools/i18n.py`, faux Groq anglais.
    Reste : quêtes dans la langue de la question (étape 4, reportée).
-3. [ ] **Fiches des mods prioritaires** (15–20, voir skill `knowledge-base`), puis le reste.
+3. [x] **Fiches des mods prioritaires** — 58 fiches (2026-11-27, agents knowledge-writer) : trains et transports
+   guidés (12), véhicules (13), technologie (10), créatures et monde (11), vie quotidienne et commerce (12) ; 156
+   questions de test ajoutées ; puis 29 fiches du jeu de base minetest_game (minerais et profondeurs, outils, four,
+   coffres, lit, mort, seau, wagonnets, portes et clés, feu, TNT, /sethome, inventaire et guide de fabrication…),
+   61 questions. Reste : mods non couverts (metrosigns, farebox, tsm_railcorridors, demoiselle,
+   minekart…) et points à confirmer par l'administratrice (section « À confirmer »).
 4. [ ] **Quêtes** — REPORTÉ (décision du 2026-11-26) : à reprendre quand `minerland_quests` sera installé sur le
    serveur (contexte tiré du mod s'il est présent ; `optional_depends` déjà déclaré).
 5. [x] **PNJ** — `npc.lua` : `do_punch`, un coup par seconde, aucun globalstep, compteurs nettoyés à la déconnexion.
@@ -97,3 +105,33 @@ Cocher quand le test correspondant est passé de `known_bug` à `it`. Les lignes
 | [x] B17 | README obsolète (v12, PostgreSQL, PHP) et conseille `secure.trusted_mods = chester` (inutile et dangereux). | `README.md` | — |
 | [x] B19 | Monolingue : le prompt impose « Tu reponds TOUJOURS en francais » ; une question en anglais reçoit une réponse en français ; messages fixes en dur, sans `S()` ni `locale/`. | `init.lua:19-20` | simulé |
 | [~] B18 | Divers (reste : le fichier `.old`) : `CHESTER_SPAWN` inutilisé, `last_response` jamais nettoyé (`on_leaveplayer`), `textures/chester_npc.png.old` livré, `minetest.*` au lieu de `core.*`. | `init.lua:6-8` | luacheck |
+
+## Réglages du serveur confirmés (administratrice)
+- 2026-11-27 — Brevet de pilote non obligatoire (roleplay, Luffy0805).
+- 2026-11-27 — Pas d'os à la mort : le joueur garde son inventaire.
+- 2026-11-27 — Météo (mod weather) désactivée : ni pluie ni neige.
+- 2026-11-27 — TNT désactivée : elle n'explose pas.
+
+## À confirmer (administratrice) — signalé par les fiches de mods du 2026-11-27
+- **Wiki à corriger (contradiction avec les réglages confirmés)** : la page commencer:start dit qu'on réapparaît
+  « sans le stuff » et regles:comportement qu'on peut tout perdre, alors que le joueur garde son inventaire. Corriger
+  le wiki puis `python3 tools/build_knowledge.py --fetch`.
+- **Type de carte (mapgen)** : les profondeurs des minerais supposent un mapgen autre que v6 (géodes et biomes
+  ethereal décrits par le wiki). En v6 elles seraient différentes.
+- **Réglages du jeu de base** (valeurs par défaut écrites) : `creative_mode`, `enable_bed_respawn`,
+  `enable_bed_night_skip`, `enable_lavacooling`, `enable_fire` (propagation), génération des donjons.
+- **Wiki à corriger** : le portail du Nether s'allume avec un **fragment** de mese (audit, quête), pas un cristal
+  (page biomes:nether) ; le panda mange du **bambou** (code), pas du papyrus, et le mod petz cité par la page
+  tutoriels:capture n'est pas sur le serveur ; l'œuf de dinosaure éclot après ~100 s près d'une torche (audit), pas
+  « directement » (tutoriels:dinosaures). Les fiches suivent l'audit ; les fiches générées reprennent le wiki.
+- **Réglages du serveur** (les fiches donnent les valeurs par défaut des mods) : zone protégée autour des rails,
+  stations travelnet par réseau, construction sur les rails d'autrui, rayon des blocs de protection, revenu en
+  Minegeld, solde de départ des distributeurs, réservoirs des véhicules, durée des anneaux, `only_peaceful_mobs`
+  (animaux agressifs), recettes modifiées de techage, combustible du digtron, sous-mods actifs de 3d_armor.
+- **Mods douteux** : moremachines dépend d'un mod homedecor disparu (se charge-t-il ?) ; locked_travelnet (bloc
+  peut-être incassable) ; deux wagons de basic_trains ont une recette impossible ; bbq remplace ce que lâchent les
+  herbes (graines d'avoine et de riz probablement introuvables) ; correctifs locaux sans source
+  (minerland_fix_techage, _powerg, _silicon, _draconis).
+- **Roleplay** : la « Ford T » est-elle le Roadster ? (Brevet de pilote : non obligatoire — confirmé le 2026-11-27.)
+- **Dépôt Awards** (lecture seule ici) : le commentaire de `quests/fundamentals/ch05_rings.lua` annonce 125 anneaux
+  pour le niveau 4, le code en demande 200.

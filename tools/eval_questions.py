@@ -141,7 +141,10 @@ def main():
             it.update(status="IGNORÉ", reason="mods absents : " + ", ".join(missing_mods))
             results.append(it)
             continue
-        answer, system, nreq = ask(it["question"], f"eval{run_id}_{k}", a.timeout)
+        q = it["question"]
+        if not q.lower().startswith(("chester", "/")):
+            q = "chester " + q   # comme tools/server.sh ask : le joueur s'adresse à Chester
+        answer, system, nreq = ask(q, f"eval{run_id}_{k}", a.timeout)
         ctx = norm(system)
         missing = [" / ".join(alts) for alts in it["expected"] if not any(norm(x) in ctx for x in alts)]
         lang_word = "english" if it["lang"] == "en" else "francais"

@@ -122,3 +122,232 @@ fr | - | protegez / protection | chester comment proteger ma maison
 en | - | Putsch | chester what is the story of this server
 en | - | insultes | chester what are the rules
 en | - | 500 | chester where can i build my house
+
+# ── Fiches de mods : trains, trams, travelnet, ascenseurs (rédigées le 2026-11-27) ─────────────────────────────
+fr | - | clic droit | chester comment on monte dan le trin
+fr | - | track_builder | chester pourquoi je peu pas poser de rail
+fr | - | Debarquer | chester les porte du train sont fermer je peu pa descendre
+en | - | clic droit | how do I get on a train
+fr | - | chaudiere | chester comment on fai une locomotiv a vapeur
+en | - | Steam Engine | how do i craft a steam engine
+en | - | Subway Passenger Wagon | how to make a subway wagon
+fr | - | draisine | chester c koi une draisine
+fr | - | Night Line | chester train de nui couchete
+en | - | Silberling | how do i make a silberling
+fr | - | TLR0600 | chester comment on fai le tramwai japonai
+en | - | etain | how do i craft the TLR0600 tram
+fr | - | Zugspitzbahn panoramique | chester c koi le zugspitzbahn
+en | - | aucune recette | can i craft the orient express
+fr | - | sans traverses | chester rail san travers pour le tram
+en | - | Horn Track | how to make a horn track
+fr | - | klaxonner | chester comment fair klaxonner le trin
+fr | - | arret | chester comment on prend le bu
+en | - | Linetrack | how do i ride the bus
+fr | - | aucune recette | chester on peu fabriker un bus
+fr | - | gabarit | chester comment on fabrik le gabari du tram
+en | - | Minitram Template | how do i make a minitram
+fr | - | aquarium | chester c koi le tramway aquarium
+fr | - | nom de reseau | chester ma travelnet marche pa elle trouve pas les autre station
+en | - | bloc de mese | how to craft travelnet box
+fr | - | Travelnet | chester comment on se teleporte avec une cabine
+fr | - | cadenas | chester comment faire une travelnet privé avec un cadena
+en | - | Keychain | how do i lock my travelnet
+fr | - | inactif | chester mon ascenceur marche pa il est inactif
+en | - | Elevator Motor | how do i build an elevator with a motor and shaft
+fr | - | gaine | chester comment on fait une gaine d'ascenseur
+fr | - | Subwayblock | chester comment on fai le panno du metro
+en | - | Line 1 | how to craft a subway line sign
+
+# ── Fiches de mods : avions, bateaux, voitures, vélo, carburant ────────────────────────────────────────────────
+fr | - | raffinerie | chester comen on fai de lesence pour la voiture
+fr | - | essence | chester comen on met de lesence dans lavion
+en | - | bidon | how to make a fuel can
+fr | - | outil de réparation | chester cmt on repar un avion
+en | - | PAPI | what is the papi
+fr | - | pas obligatoire | chester faut il un brevet pour piloté
+fr | - | ailes | chester comment fabriquer le super cub
+en | - | zone verte | how do i fly a plane
+fr | - | volets | chester cmt on fai le pa28
+en | - | volets | how do flaps work on the pa-28
+fr | - | douze | chester avion sans diamant
+en | - | Take the Control | can my friends ride in the ju52
+fr | - | flotteurs | chester comen on fai un idravion
+en | - | Super Cub | how do i make a seaplane
+fr | - | laine | chester cmt on utilise le deltaplanne
+fr | - | point de vie | chester jai ete abattu en deltaplane
+en | - | papier | how do i repair the hang glider
+fr | - | ancre | chester mon bateau bouge pas
+fr | - | Mese | chester comen on fai un bato a moteur
+en | - | ancre | how do i drive the motorboat
+fr | - | canne à pêche | chester on peu pecher avec le chalutié
+en | - | fishing_boat_share | how to share my fishing boat
+fr | - | 25 | chester jusqua kel profondeur va le sous marin
+fr | - | écoutille | chester cmt on plonge avec le notilus
+en | - | 100 | how deep can the submarine go
+fr | - | moteur de voiture | chester comen on fai une voiture
+fr | - | Catrelle | chester cmt on fai la 4l
+fr | - | Roadster | chester ou est la ford t
+en | - | Full tank | how do i refuel my car
+fr | - | caoutchouc | chester comen on fai un velo
+en | - | Maj | how do i get off the bike
+fr | - | Masda | chester une voiture sans essence
+en | - | houe | how do i make a tractor
+
+# ── Fiches de mods : technologie (techage, technic, mesecons, digilines, digtron…) ─────────────────────────────
+fr | - | TA1 | chester par ou on comence techage
+en | - | Construction Board | how do i start with techage
+fr | - | TA2 | c koi le ta2 machine a vapeur
+fr | - | 20 minutes | comment faire du charbon de bois techage
+en | - | creuset | what is the ta1 melting pot
+fr | - | creuset | cmt on fond le fer avec le creuset
+fr | - | turn left | comen marche le robo a panneau
+en | - | command | how do i program the signs bot
+fr | - | électricité Techage | mon robot revien dans sa boite
+fr | - | poste de commutation | cmt on fait de lelectrisiter avec technic
+en | - | Switching Station | how do i make a switching station network
+fr | - | carcasse | c koi la carcasse de machine
+fr | - | -100 | ou trouve le chrom
+fr | - | cuit au four | cmt on fait du fil de mesecon
+en | - | cuit au four | how do i make a mesecons wire
+fr | - | luacontroller | c koi un luacontroleur
+en | - | piston | how to make a piston
+fr | - | digiline_send | comment afiché un mesage sur un ecran digiline
+en | - | canal | how do i use a digilines lcd screen
+fr | - | écran tactile | c koi digistuf
+en | - | casser et le reposer | how does the digilines button work
+fr | - | monumental | est ce que jai le droit de faire un gros digtron
+en | - | 10×10 | how big can my digtron be
+fr | - | diamants | cmt on fait une foreuse digitron
+fr | - | coup de poing | comment marche le groupe electrogene
+en | - | biocarburant | how do i start the emergency generator
+fr | - | créatif | comment on fabrik un distributeur de popcorn
+en | - | Minegeld | how do i craft the cash register
+
+# ── Fiches de mods : dragons, dinosaures, anneaux, animaux, nether, grottes, armures ───────────────────────────
+fr | - | nid | chester comment fair eclore un euf de dragon
+en | - | wyverne | how to tame a wyvern
+fr | - | main vide | comment monter sur mon dragon
+fr | - | torche | coment on fai eclore un oeuf de dino
+en | - | fouet | how do i ride a dinosaur
+fr | - | pioche | ou trouver des fossils
+fr | - | argent | coment fabriké un anneau pour voler
+en | - | Activation | how do i use the activation ring
+fr | - | lave | a quoi sert lanneau infernal
+fr | - | mese | coment on fai un lingot de cristal
+en | - | ver | how do i fish
+fr | - | pomme | c koi la pomme doree
+fr | - | repas | coment aprivoiser une vache
+en | - | ruche | how to make a beehive
+fr | - | bambou | kesk mange le panda
+fr | - | pomme | comen aprivoisé une girafe
+en | - | ours | are bears dangerous
+fr | - | fragment | coment alumer le portail du neter
+en | - | obsidienne | how do i make a nether portal
+en | - | four | how to get nether ingot
+en | - | points de vie | can i eat nether fruit
+fr | - | noir | comment planter un arbre violet
+en | - | Cyst | what mobs live in the nether
+fr | - | explose | c koi un cyst
+fr | - | ver luisant | c koi les vers luisant
+fr | - | mousse | grottes geantes cristaux
+fr | - | onglet | coment metre une armur
+en | - | onglet | how do i wear armor
+fr | - | lave | kel armure protege de la lave
+
+# ── Fiches de mods : agriculture, cuisine, monnaie, boutiques, protection, déco ────────────────────────────────
+fr | - | bloc de protection | chester comment on protege sa maison des voleur
+fr | - | membres | jai mi un bloc de protecsion comment jajoute un copain
+en | - | membres | my friend cant build in my protected area
+fr | - | /protect | coment on fai un area pour son terain
+fr | - | /protect | c koi la comande pour proteger mon terrain
+en | - | /add_owner | how do i add my friend to my area
+fr | - | humide | mes plante pousse pas pk
+en | - | hautes herbes | where do i find wheat seeds
+fr | - | mortier | c koi les ustensil de cuisine pour fair une salade
+fr | - | Minegeld | chester comment on gagne des sous
+fr | - | billet de 5 | comen on fai la monai avec un billet de 5
+en | - | Minegeld | how do i get money
+fr | - | Smartshop | coment on vend des truc avec un smarshop
+en | - | prix | how do i set prices in my shop
+fr | - | rouge | pk ma boutik est rouge
+fr | - | compte en banque | ou je met mes sous a la banke
+fr | - | distributeur | c koi un distributeur atm
+en | - | terminal de virement | how do i send money to a friend
+fr | - | Kettle Grill | coment on fai un barbecu
+en | - | Hamburger Patty Raw | how do i make a burger
+fr | - | levure | ou on trouve de la levure pour la biere
+fr | - | Apple jam | coment on fai de la confiture
+en | - | Apple jam | how do i make apple jam
+fr | - | cave | c koi les bocaux dans la cave
+fr | - | Start Juicing | coment on fai du jus de pome
+en | - | Juice Press | how do i use the juice press
+fr | - | raisin | coment on fai du vin
+en | - | cidre | how do i make cider
+fr | - | établi | a quoi sert l etabli xdecor
+fr | - | marteau | comment on repare un outil abime
+en | - | marteau | how do i repair my tools
+fr | - | Homedecor | ou je trouve des meuble pour ma maison
+en | - | asseoir | how do i sit on a sofa
+
+# ── Fiches de mods : jeu de base minetest_game (rédigées le 2026-11-27 ; réglages du serveur confirmés) ────────
+fr | - | -1024 | chester ou on trouve du diamand
+en | - | -128 | at what depth is iron
+fr | - | pioche en pierre | quelle pioche pour miner le diamant
+fr | - | quatre torches | comment faire une torche
+fr | - | faim est desactivee | jai faim
+fr | - | durabilites | ma pioche c casser comment la reparer
+en | - | durabilites | how to repair a tool
+fr | - | combustible | comment marche le four
+en | - | seau de lave | furnace fuel
+fr | - | passe-partout | comment on fait un coffre que personne peut ouvrir
+en | - | coffre verrouille | how do i lock my chest
+fr | - | 5 a 25 minutes | mon arbre pousse pas
+en | - | pousse | how to grow a tree
+fr | - | 3 blocs | comment faire pousser du papirus
+fr | - | obsidienne | comment faire de lobsidienne
+en | - | source de lave | how to make obsidian
+fr | - | clic gauche | comment ecrire dans un livre
+en | - | livre vide | how to copy a book
+fr | - | forcer le passage | comment passer la nuit
+en | - | tous les joueurs | how do i skip the night
+fr | - | gardes ton inventaire | chester jai perdu mes affaire quand je suis mort
+en | - | gardes ton inventaire | i died where are my items
+fr | - | seau vide | comment prendre de leau avec un sceau
+en | - | seau de lave | how to pick up lava
+fr | - | chariot | comment on monte dans le wagonet
+en | - | rail de traction | how do powered rails work
+fr | - | barque | comment on conduit le bato
+en | - | barque | how to get in a boat
+fr | - | passe-partout | comment ouvrir la porte en acier de mon ami
+en | - | passe-partout | how do i make a key
+fr | - | briquet | comment alumer un feu
+en | - | bloc de charbon | how do i make a fire that never goes out
+fr | - | desactivee | comment faire exploser de la tnt
+en | - | desactivee | how to use tnt
+fr | - | ne pleut pas | est ce quil pleut
+en | - | ne pleut pas | does it rain on this server
+fr | - | tournevis | comment tourner un escalier
+en | - | tournevis | how to rotate a block
+fr | - | jumelles | a quoi servent les jumelles
+en | - | jumelles | how to zoom
+fr | - | kit de cartographie | comment avoir la minicarte
+en | - | kit de cartographie | how do i get the minimap
+fr | - | /sethome | comment faire sethome
+en | - | /home | how to teleport home
+fr | - | scie circulaire | comment faire des escalier
+en | - | panneaux de verre | how to make glass panes
+fr | - | colorant | comment faire de la laine rouge
+en | - | jaune et bleu | how to make green dye
+fr | - | bouteille de verre | a quoi sert une bouteille vide
+fr | - | filet | comment on attrape un papion
+en | - | filet a papillons | how do i catch fireflies
+fr | - | butin | ya des tresor dans les donjon
+en | - | butin | dungeon chest loot
+fr | - | privilege creative | comment passer en mode creatif
+en | - | privilege creative | can i have creative mode
+fr | - | /killme | je suis coincer dans un trou
+en | - | /spawn | how do i go back to spawn
+fr | - | guide de creation | ou est le guide de craft
+fr | - | points de passage | c koi un point de passage
+fr | - | guide de fabrication | comment voir les recette
+en | - | guide de fabrication | how do i see crafting recipes

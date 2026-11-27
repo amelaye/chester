@@ -1,0 +1,13 @@
+---
+titre: Power Generators : groupes électrogènes, moteurs et arbres de transmission
+mots: power generators, power_generators, power generator, generateur, generateurs, generator, generators, groupe electrogene, groupe electrogen, emergency generator, generateur de secours, electricite, electricity, courant, power, pg, pg eu, cable pg, pg electric cable, boite de jonction, junction box, compteur, compteur electrique, power meter, carburant, fuel, carburant liquide, liquid fuel, biocarburant, biofuel, fiole, phial, bouteille, bottle, bidon, can, moteur, engine, moteur a combustion, combustion engine, moteur electrique, electric engine, arbre de transmission, shaft, boite de vitesses, gearbox, demarreur, starter, manivelle, crank, alternateur, alternator, reservoir, fuel tank, graisse, grease, graisser, piston, cylindre, cylinder, vilebrequin, crankshaft, bougie, spark, chargeur, charger, telesiege, chair lift, roue motrice, sfence
+mods: power_generators, appliances, biofuel
+source: ../Awards/docs/audit/ch16_ch17.md (§ power_generators) ; ../Awards/.audit_src/power_generators/ (README.md, generators/, combustion_engine/, shaft/, electric/) ; ../Awards/docs/MOD_AUDIT.md (§ Biofuel) ; wiki tutoriels:telesieges
+---
+Power Generators ajoute des groupes électrogènes et des moteurs, avec son propre réseau électrique : câbles PG (PG Electric Cable), boîtes de jonction et compteur électrique (PG Electric Power Meter). Ses générateurs n'alimentent pas les réseaux de Technic ni de Techage : leur courant sert aux appareils compatibles. En revanche, ses moteurs électriques et son chargeur peuvent aussi se brancher sur le courant basse tension (LV) de Technic ou sur l'électricité de Techage.
+
+## Le groupe électrogène
+Le groupe électrogène (Emergency generator) se remplit de carburant liquide, comme les fioles, bouteilles ou bidons de biocarburant, et se démarre ou s'arrête d'un coup de poing. Il fournit 150 unités de courant PG (200 pour le modèle avec contrôleur). Il se fabrique avec des pièces de moteur faites à l'établi : piston, cylindre, vilebrequin, bougie…
+
+## Moteurs et arbres de transmission
+Le moteur à combustion (Combustion engine) fait tourner des arbres de transmission : pose le réservoir de carburant dessus et ouvre l'arrivée de carburant d'un coup de poing. On le lance avec le démarreur à manivelle posé sur la boîte de vitesses ; un coup de poing sur la boîte change de position (neutre, arbre, démarreur). L'alternateur transforme la rotation en électricité ; à l'inverse, les moteurs électriques font tourner les arbres. Moteurs et boîtes de vitesses peuvent être graissés. Ces arbres font aussi tourner la roue motrice des télésièges.

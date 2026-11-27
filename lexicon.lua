@@ -49,7 +49,8 @@ return {
 		banane = { "banana" }, citron = { "lemon" }, fraise = { "strawberry" }, citrouille = { "pumpkin" },
 		sucre = { "sugar" }, chocolat = { "chocolate" }, cafe = { "coffee" }, biere = { "beer" }, vin = { "wine" },
 		viande = { "meat" }, steak = { "steak", "meat" }, oeuf = { "egg" }, lait = { "milk" }, fromage = { "cheese" },
-		miel = { "honey" }, confiture = { "jam" }, barbecue = { "grill", "bbq" }, grill = { "grill" }, soupe = { "soup" }, gateau = { "cake" }, poisson = { "fish" },
+		miel = { "honey" }, confiture = { "jam" }, barbecue = { "grill", "bbq" }, grill = { "grill" },
+		soupe = { "soup" }, gateau = { "cake" }, poisson = { "fish" },
 		-- animaux
 		cochon = { "pig" }, vache = { "cow" }, mouton = { "sheep" }, poulet = { "chicken" }, poule = { "chicken" },
 		cheval = { "horse" }, loup = { "wolf" }, chien = { "dog" }, chat = { "cat" }, squelette = { "skeleton" },

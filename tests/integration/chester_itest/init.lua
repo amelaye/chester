@@ -17,7 +17,8 @@ local function check(ok, label)
 end
 
 -- Bug connu : `still_buggy` vrai = le bug est toujours là (attendu). Faux = corrigé → le signaler pour mise à jour.
-local function known_bug(still_buggy, label)
+-- Aucun bug connu ouvert pour l'instant : la fonction reste disponible (skill chester-testing).
+local function known_bug(still_buggy, label) -- luacheck: ignore 211
 	if still_buggy then log("CONNU", label) else log("CORRIGÉ", label .. " — retirer ce bug connu du test") end
 end
 

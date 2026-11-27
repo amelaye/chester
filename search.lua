@@ -49,15 +49,17 @@ end
 local Index = {}
 Index.__index = Index
 
-function M.new()
-	return setmetatable({ docs = {}, postings = {}, n = 0, total = 0, by_len = {}, phon = {} }, Index)
+--- Nouvel index. opts.keep = { mot = true } : mots vides à indexer et chercher quand même (text.CRAFT_WORDS…).
+function M.new(opts)
+	return setmetatable({ docs = {}, postings = {}, n = 0, total = 0, by_len = {}, phon = {},
+		keep = opts and opts.keep }, Index)
 end
 
 --- Ajoute un document : `fields` = liste de { texte, poids }. Renvoie l'enregistrement du document.
 function Index:add(payload, fields)
 	local tf, len = {}, 0
 	for _, f in ipairs(fields) do
-		for _, w in ipairs(text.terms(f[1] or "")) do
+		for _, w in ipairs(text.terms(f[1] or "", self.keep)) do
 			tf[w] = (tf[w] or 0) + f[2]
 			len = len + f[2]
 		end
@@ -124,9 +126,9 @@ end
 function Index:query(question)
 	local groups = {}
 	for _, raw in ipairs(text.tokens(question)) do
-		if not text.is_stop(raw) then
+		if not text.is_stop(raw, self.keep) then
 			local w = text.normalize(raw)
-			if not text.is_stop(w) then
+			if not text.is_stop(w, self.keep) then
 				local alts = {}
 				local function add(term, weight)
 					if self.postings[term] and (alts[term] or 0) < weight then alts[term] = weight end

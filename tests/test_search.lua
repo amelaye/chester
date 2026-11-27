@@ -20,6 +20,20 @@ T.describe("texte", function()
 		same("bato", "bateau"); same("sot", "seau"); same("diamand", "diamant"); same("lis", "lit")
 	end)
 
+	T.it("pluriel en x seulement pour -aux/-eux/-oux (« trex » n'est pas « tre » = « très »)", function()
+		T.env()
+		local t = chester.text
+		T.eq(t.normalize("trex"), "trex")
+		T.eq(t.normalize("chevaux"), "chevau")
+		T.eq(t.normalize("box"), "box")
+	end)
+
+	T.it("phonétique : « protej » / « protéger » (g devant e, i se prononce j)", function()
+		T.env()
+		local t = chester.text
+		T.eq(t.phonetic(t.normalize("protej")), t.phonetic(t.normalize(t.fold("protéger"))))
+	end)
+
 	T.it("distance d'édition avec transposition et seuil", function()
 		T.env()
 		local t = chester.text
@@ -101,9 +115,30 @@ T.describe("registre", function()
 end)
 
 T.describe("base de connaissances (fiches du dépôt)", function()
-	T.it("charge les fiches générées", function()
+	T.it("charge les fiches générées et les fiches de mods", function()
 		T.env()
-		T.ok(#chester.knowledge.fiches >= 20, #chester.knowledge.fiches .. " fiches")
+		T.ok(#chester.knowledge.fiches >= 80, #chester.knowledge.fiches .. " fiches")
+	end)
+
+	T.it("aucun paragraphe ne commence par un intertitre « ## » (intertitre collé reconnu)", function()
+		T.env()
+		for _, p in ipairs(chester.knowledge.paragraphs) do
+			T.ok(not p.text:find("^##"), p.fiche.path .. " : intertitre dans le texte : " .. p.text:sub(1, 40))
+		end
+	end)
+
+	T.it("« recette » compte dans la base de connaissances mais pas dans le registre", function()
+		local env = T.env()
+		T.contains(ctx("comment voir les recette"), "Unified Inventory")
+		local items = chester.registry.find("recette")
+		T.eq(#items, 0, "le mot « recette » seul ne sélectionne aucun objet")
+		T.ok(env, "env")
+	end)
+
+	T.it("fiches de mods : « trex » trouve les dinosaures, « par ou on comence techage » trouve techage", function()
+		T.env()
+		T.contains(ctx("chester trex"), "Paleotest")
+		T.contains(ctx("par ou on comence techage"), "Techage")
 	end)
 
 	T.it("lore : « c quoi la capitale » trouve Beauvallon, marqué fiction", function()

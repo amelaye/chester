@@ -171,7 +171,7 @@ function M.find(question, opts)
 	local results = M.index:search(groups, {
 		boost = function(doc)
 			local mod, item = doc.payload:match("^([^:]+):(.+)$")
-			local b = boost_mods[mod] and 1.5 or 1
+			local b = boost_mods[mod] and 1.2 or 1
 			if exact[chester.text.normalize(item)] then b = b * 1.5 end
 			return b
 		end,

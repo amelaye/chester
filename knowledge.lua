@@ -31,11 +31,15 @@ local function parse(path, category)
 	local heading, headings = "", {}
 	for block in (body .. "\n\n"):gmatch("(.-)\n%s*\n") do
 		block = block:gsub("^%s+", ""):gsub("%s+$", "")
-		local h = block:match("^##+%s*(.-)%s*$")
-		if h and not h:find("\n") then
+		-- intertitre seul, ou collé au paragraphe qui le suit (ligne vide oubliée après « ## … »)
+		local h, rest = block:match("^##+%s*([^\n]-)%s*\n(.*)$")
+		if not h then h = block:match("^##+%s*([^\n]-)%s*$") end
+		if h then
 			heading = h
 			headings[#headings + 1] = h
-		elseif block ~= "" and not block:find("^Ce lore est une fiction") then
+			block = rest and rest:gsub("^%s+", "") or ""
+		end
+		if block ~= "" and not block:find("^Ce lore est une fiction") then
 			fiche.paragraphs[#fiche.paragraphs + 1] = { fiche = fiche, heading = heading, text = block:gsub("\n", " ") }
 		end
 	end
@@ -46,7 +50,8 @@ end
 --- Charge toutes les fiches de `dir` (une sous-dossier par catégorie) et construit les index.
 function M.load(dir)
 	M.fiches, M.paragraphs = {}, {}
-	M.fiche_index, M.par_index = search.new(), search.new()
+	local keep = chester.text.CRAFT_WORDS
+	M.fiche_index, M.par_index = search.new({ keep = keep }), search.new({ keep = keep })
 	local categories = core.get_dir_list(dir, true) or {}
 	table.sort(categories)
 	for _, cat in ipairs(categories) do
@@ -129,10 +134,12 @@ function M.label(p)
 end
 
 --- Fiches de mods liées aux paragraphes trouvés (pour relier la question au registre).
-function M.linked_mods(found)
+--- Seuls les `max` meilleurs paragraphes comptent (2 par défaut) : une fiche vaguement liée ne doit pas faire passer
+--- les objets de son mod devant l'objet demandé (vu avec « barrière en bois » -> fiche des portes -> portillons).
+function M.linked_mods(found, max)
 	local mods = {}
-	for _, e in ipairs(found) do
-		for _, m in ipairs(e.paragraph.fiche.mods) do mods[m] = true end
+	for i = 1, math.min(max or 2, #found) do
+		for _, m in ipairs(found[i].paragraph.fiche.mods) do mods[m] = true end
 	end
 	return mods
 end

@@ -14,6 +14,7 @@ local json = require("tests.json")
 
 local Mock = {}
 Mock.__index = Mock
+Mock.dir_cache = {}
 
 local ROOT = (arg and arg[0] and arg[0]:match("^(.*)/tests/run%.lua$")) or "."
 Mock.ROOT = ROOT
@@ -145,17 +146,26 @@ function Mock.new(opts)
 	core.registered_on_leaveplayers = {}
 	function core.register_on_leaveplayer(f) table.insert(core.registered_on_leaveplayers, f) end
 	-- Dossiers réels du disque (la base de connaissances du dépôt est lue telle quelle).
+	-- Un seul processus par appel : « ls -1p » suffixe les dossiers par « / » (pas de « test -d » par fichier, qui
+	-- rendait les tests très lents dès que la base de connaissances grossit).
+	-- Résultat mémorisé pour toute la durée des tests (les dossiers lus ne changent pas pendant un lancement).
 	function core.get_dir_list(path, dirs)
+		local entries = Mock.dir_cache[path]
+		if not entries then
+			entries = {}
+			local p = io.popen('ls -1p "' .. path .. '" 2>/dev/null')
+			if p then
+				for name in p:lines() do entries[#entries + 1] = name end
+				p:close()
+			end
+			Mock.dir_cache[path] = entries
+		end
 		local out = {}
-		local p = io.popen('ls -1 "' .. path .. '" 2>/dev/null')
-		if not p then return out end
-		for name in p:lines() do
-			local full = path .. "/" .. name
-			local is_dir = os.execute('test -d "' .. full .. '"')
-			is_dir = (is_dir == 0 or is_dir == true)
+		for _, name in ipairs(entries) do
+			local is_dir = name:sub(-1) == "/"
+			if is_dir then name = name:sub(1, -2) end
 			if (dirs and is_dir) or (not dirs and not is_dir) then out[#out + 1] = name end
 		end
-		p:close()
 		return out
 	end
 	-- Traductions : S("texte @1", x) -> séquence de traduction comme le moteur ; get_translated_string résout avec

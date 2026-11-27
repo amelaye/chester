@@ -54,6 +54,7 @@ vrai Groq ; interdit d'écrire dans `.deps/`, `.run/`, `../Awards`, `rm -rf`, `g
 | `build_knowledge.py` | Wiki DokuWiki → `knowledge/{lore,regles,tutoriels}/*.md` (liste `PAGES` : catégorie, mots-clés FR+EN, mods liés). `--fetch` télécharge les pages dans `.cache/wiki/` (ignoré par git), `--check` vérifie que les fiches sont à jour. |
 | `i18n.py` | Traductions des messages fixes (`S()`), voir `make i18n` ; `--check` dans `make check`. |
 | `eval_questions.py` | Pose chaque question de `tests/questions.txt` au serveur de dev (un joueur par question), lit la dernière requête du faux Groq et vérifie que le contexte contient les éléments attendus et la consigne de langue. Score par section, requêtes Groq par question, taille moyenne du prompt ; `--only fr|en`, `--grep`, `-v`, `--json`, `--min-score`. Mesure, pas test bloquant. |
+| `kb_search.lua` | `luajit tools/kb_search.lua "question" …` : paragraphes de la base de connaissances retenus pour une question (hors moteur, sans serveur) ; sert à vérifier qu'une fiche est trouvée. |
 | `groq_log.py` | Lecture du journal du faux Groq (`tools/server.sh groq`). |
 | `lint.sh`, `dist.sh` | Voir `make lint`, `make dist`. |
 
@@ -73,7 +74,8 @@ vrai Groq ; interdit d'écrire dans `.deps/`, `.run/`, `../Awards`, `rm -rf`, `g
 
 - `.deps/` : copies locales de Luanti 5.15.1 (version de production), minetest_game, mobs_redo, et des mods bbq,
   canned_food, hangglider, xcompat, airutils, supercub, biofuel (pour `make eval`) ; LuaJIT 2.1 et luacheck présents.
-- `make check` : lint OK, 27 messages traduits, 34 fiches à jour, 58 tests simulés réussis, 0 bug connu ouvert.
+- `make check` : lint OK, 27 messages traduits, fiches générées à jour, 63 tests simulés réussis, 0 bug connu ouvert.
+- Base de connaissances : 121 fiches (34 générées depuis le wiki, 87 fiches de mods rédigées) — voir `knowledge/`.
 - `make itest` (moteur 5.15.1) : OK — traductions chargées, noms français, une requête par question, sortie nettoyée.
-- `make eval` : contexte pertinent 96/99 (97 %), langue 99/99, 1 requête par question, prompt moyen 2 594 caractères
-  (v15 : 4 %, 2 requêtes, 5 146 caractères).
+- `make eval` (316 questions) : contexte pertinent 311/316 (98 %), langue 316/316, 1 requête par question, prompt
+  moyen 3 579 caractères (v15 sur 92 questions : 4 %, 2 requêtes, 5 146 caractères).

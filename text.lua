@@ -47,7 +47,8 @@ M.squeeze = squeeze
 --- Forme normalisée d'un mot replié : lettres doublées réduites, pluriel simple retiré.
 function M.normalize(w)
 	w = squeeze(w)
-	if #w > 3 and (w:sub(-1) == "s" or w:sub(-1) == "x") then w = w:sub(1, -2) end
+	-- pluriel : « s » final, ou « x » des pluriels en -aux / -eux / -oux (pas « trex », « box »…)
+	if #w > 3 and (w:sub(-1) == "s" or w:match("[aeo]ux$")) then w = w:sub(1, -2) end
 	return w
 end
 
@@ -55,7 +56,7 @@ end
 --- et « sot », « diamant » et « diamand » ont la même clé.
 function M.phonetic(w)
 	w = w:gsub("ph", "f"):gsub("sh", "ch"):gsub("eau", "o"):gsub("au", "o"):gsub("qu", "k"):gsub("ck", "k")
-	w = w:gsub("c([aou])", "k%1"):gsub("ai", "e"):gsub("ei", "e"):gsub("y", "i")
+	w = w:gsub("c([aou])", "k%1"):gsub("g([ei])", "j%1"):gsub("ai", "e"):gsub("ei", "e"):gsub("y", "i")
 	w = w:gsub("e[rz]$", "e"):gsub("et$", "e")
 	if #w > 2 then w = w:gsub("[estdx]$", "") end
 	return squeeze(w)
@@ -110,18 +111,30 @@ local STOP = {}
 for w in STOP_LIST:gmatch("%S+") do STOP[w] = true; STOP[M.normalize(w)] = true end
 M.STOP = STOP
 
-function M.is_stop(w) return STOP[w] == true end
+--- Mot vide ? `keep` (facultatif) : mots vides à conserver quand même (ex. « recette » pour la base de connaissances).
+function M.is_stop(w, keep)
+	return STOP[w] == true and not (keep and keep[w])
+end
 
---- Termes indexables d'un texte : mots repliés, sans mots vides, normalisés.
-function M.terms(s)
+--- Termes indexables d'un texte : mots repliés, sans mots vides (sauf `keep`), normalisés.
+function M.terms(s, keep)
 	local out = {}
 	for _, w in ipairs(M.tokens(s)) do
-		if not STOP[w] then
+		if not M.is_stop(w, keep) then
 			local n = M.normalize(w)
-			if not STOP[n] and #n > 0 then out[#out + 1] = n end
+			if not M.is_stop(n, keep) and #n > 0 then out[#out + 1] = n end
 		end
 	end
 	return out
+end
+
+-- Vocabulaire de la fabrication : bruit pour le registre (toutes les recettes répondraient), mais vrai sujet pour la
+-- base de connaissances (« comment voir les recettes » -> guide de fabrication).
+M.CRAFT_WORDS = {}
+for w in ("recette recete recettes recipe recipes recipie recipy craft crafter crafte crafting fabriquer fabrique")
+		:gmatch("%S+") do
+	M.CRAFT_WORDS[w] = true
+	M.CRAFT_WORDS[M.normalize(w)] = true
 end
 
 --- Coupe une chaîne UTF-8 à `n` octets au plus sans casser de caractère.

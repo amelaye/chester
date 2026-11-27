@@ -1,0 +1,13 @@
+---
+titre: Signs Bot, le petit robot à panneaux (Techage)
+mots: signs bot, signs_bot, sign bot, sing bot, signsbot, robot, robo, robots, bot, petit robot, mon premier robot, robot a panneaux, panneau, panneaux, sign, signs, signs bot box, robot box, boite du robot, boitier du robot, box, demarrer le robot, start, on, panneau commande, sign command, turn left, turn right, tourner a gauche, tourner a droite, take item, add item, prendre, deposer, coffre, chest, signs bot chest, turn off, capteur, sensor, bot sensor, crop sensor, node sensor, actionneur, actuator, sensor connection tool, outil de connexion, programmer, programmation, program, coder, automatiser, automatisation, automation, recolter, recolte, harvest, farming, champ, field, couper arbre, aspen, pine, tremble, pin, puce wlan, wlan chip, ta4 wlan chip, techage, ta3, ta4, electricite, electricity, charger, charge
+mods: signs_bot, techage
+source: ../Awards/docs/audit/ch18.md ; ../Awards/.audit_src/techage_modpack/signs_bot/ (manual_EN.md, basis.lua, signs.lua, cmd_farming.lua, cmd_trees.lua) ; ../Awards/minerland_quests/quests/technology/ch18_techage.lua
+---
+Le Signs Bot est un petit robot qui obéit aux panneaux posés sur son chemin : il peut récolter, poser ou creuser des blocs et transporter des objets. Avec Techage, il se fabrique avec une puce WLAN TA4, qui sort de l'usine d'électronique TA3 : c'est donc un robot du TA3. Pose le boîtier du robot (Signs Bot Box) et démarre-le avec le bouton « On » de son menu ; s'il rentre aussitôt dans sa boîte, il faut d'abord le charger en électricité Techage.
+
+## Le guider avec des panneaux
+Le robot avance tout droit jusqu'à un panneau ou un obstacle (il franchit les marches d'un bloc). Les panneaux à flèche « turn left » et « turn right » le font tourner ; un panneau abordé de dos ou de côté est ignoré. Les panneaux « take item » et « add item », posés sur des coffres, lui font prendre ou déposer des objets : c'est son travail classique, d'un coffre à l'autre. La commande turn_off le renvoie dans sa boîte d'où qu'il soit. Son inventaire (6 piles de panneaux, 8 d'objets) ne s'ouvre que quand il est éteint.
+
+## Programmer et automatiser
+Le panneau « command » permet d'écrire ses propres commandes : sa page d'aide les liste toutes, avec un bouton pour les copier. Des panneaux prêts à l'emploi existent aussi : « farming » récolte et ressème un champ de 3×3 (panneau posé devant le champ), « aspen » coupe un tronc de tremble ou de pin (panneau devant l'arbre, coffre à droite du panneau). Des capteurs (robot qui passe, bloc, culture mûre, coffre plein ou vide) envoient un signal au boîtier du robot pour l'allumer ou l'éteindre ; on les relie avec l'outil de connexion (Sensor Connection Tool).
