@@ -30,6 +30,18 @@ Plus d'API PHP ni de PostgreSQL. Groq reste le rédacteur des réponses (un seul
   demandée trop tôt (découvert par `make itest` : noms français et `chester.en.tr` perdus).
 - 2026-11-26 — Limite globale de questions (30/min par défaut, `chester_max_questions_per_minute`) pour protéger le
   quota Groq ; une seule requête en vol par joueur.
+- 2026-11-29 — Fiches de synthèse : champ `poids:` (0,5 à 2) qui multiplie le score des paragraphes d'une fiche ;
+  « Les règles en bref » (poids 1,4) passe devant les longues pages du wiki pour « c quoi les règles ».
+- 2026-11-29 — Verbes à particule anglais faits de deux mots vides regroupés à la lecture (« get on » → board,
+  « get off » → alight) : sinon « how do I get on a train » se réduit à « train ».
+- 2026-11-29 — Seuil relatif du registre 0,45 → 0,40 (le seau vide à 0,42 du seau d'eau) : 316/316, prompt +12 car.
+- 2026-11-29 — Identifiant exact « mod:objet » tapé par le joueur et présent dans le registre (alias compris, même
+  caché de l'inventaire créatif) : placé en tête des objets, quel que soit le score ; identifiant inconnu : ignoré.
+- 2026-11-29 — Fiche complète : quand les mots-clés de la fiche en tête couvrent tous les mots de la question (un
+  manquant toléré dès 3 mots), les fiches qui n'en couvrent qu'une partie perdent leur bonus de fiche et doivent
+  atteindre 60 % du meilleur score ; la fiche en tête fournit 4 paragraphes. Bonus de fiche des paragraphes porté de
+  0,5 à 1,0. (« profondeur des dimants » ramenait le Nautilus et la mine publique ; un critère par écart de score
+  écartait à tort l'agriculture ou l'établi X-Decor.)
 - 2026-11-26 — Outillage : tests simulés (mock LuaJIT) + intégration dans un vrai serveur headless avec faux Groq ;
   serveur de dev headless piloté sans client (`tools/server.sh ask`). Moteur de référence : 5.15.1 (production).
 
@@ -44,9 +56,11 @@ registre du vrai serveur ou l'audit Awards, textes attendus tirés du wiki.
 
 | 2026-11-27 | v16 + 58 fiches de mods (255 questions) | **249/255 (98 %)** — questions d'origine 96/99 (inchangé), fiches de mods 153/156 ; langue 255/255 | 1,0 | 3 631 car. |
 | 2026-11-27 | v16 + 87 fiches de mods dont jeu de base (316 questions) | **311/316 (98 %)** — jeu de base 61/61 ; langue 316/316 | 1,0 | 3 579 car. |
+| 2026-11-29 | v16 + règles en bref, `poids:`, « get on », seuil registre 0,40 | **316/316 (100 %)** ; langue 316/316 | 1,0 | 3 602 car. |
+| 2026-11-29 | + fiches metrosigns, farebox, tsm_railcorridors (325 questions) | **325/325 (100 %)** ; langue 325/325 | 1,0 | 3 611 car. |
 
-Échecs restants v16 : « un sot pour l'eau » (trouve le seau d'eau, pas le seau vide) ; « c quoi les règles » /
-« what are the rules » (le contexte donne le sommaire et plusieurs règles, pas le paragraphe sur les insultes).
+Échecs restants : aucun au 2026-11-29 (les 5 derniers — seau vide, règles FR/EN, monter dans un train, virement
+d'argent — corrigés par les décisions du 2026-11-29).
 
 Réserve : avec le faux Groq, la requête de « détection des mods » du code v15 reçoit toujours « default » ; avec le
 vrai Groq, v15 ferait un peu mieux sur portes, lits, rails… (mais reste limité par B03). La nouvelle conception ne
@@ -69,8 +83,9 @@ prompt < 9 000 caractères, lore/règles ≥ 80 %.
    guidés (12), véhicules (13), technologie (10), créatures et monde (11), vie quotidienne et commerce (12) ; 156
    questions de test ajoutées ; puis 29 fiches du jeu de base minetest_game (minerais et profondeurs, outils, four,
    coffres, lit, mort, seau, wagonnets, portes et clés, feu, TNT, /sethome, inventaire et guide de fabrication…),
-   61 questions. Reste : mods non couverts (metrosigns, farebox, tsm_railcorridors, demoiselle,
-   minekart…) et points à confirmer par l'administratrice (section « À confirmer »).
+   61 questions. 2026-11-29 : metrosigns, farebox, tsm_railcorridors (6 questions). Reste : demoiselle et minekart
+   (aucune source dans Awards : « non audité » — ajouter leurs sources au manifeste d'audit d'abord) et points à
+   confirmer par l'administratrice (section « À confirmer » : réglages de metrosigns et tsm_railcorridors aussi).
 4. [ ] **Quêtes** — REPORTÉ (décision du 2026-11-26) : à reprendre quand `minerland_quests` sera installé sur le
    serveur (contexte tiré du mod s'il est présent ; `optional_depends` déjà déclaré).
 5. [x] **PNJ** — `npc.lua` : `do_punch`, un coup par seconde, aucun globalstep, compteurs nettoyés à la déconnexion.
@@ -111,13 +126,12 @@ Cocher quand le test correspondant est passé de `known_bug` à `it`. Les lignes
 - 2026-11-27 — Pas d'os à la mort : le joueur garde son inventaire.
 - 2026-11-27 — Météo (mod weather) désactivée : ni pluie ni neige.
 - 2026-11-27 — TNT désactivée : elle n'explose pas.
+- 2026-11-29 — Carte en mapgen v7 : les profondeurs des minerais de minetest_game (tous mapgens sauf v6) valent.
 
 ## À confirmer (administratrice) — signalé par les fiches de mods du 2026-11-27
 - **Wiki à corriger (contradiction avec les réglages confirmés)** : la page commencer:start dit qu'on réapparaît
   « sans le stuff » et regles:comportement qu'on peut tout perdre, alors que le joueur garde son inventaire. Corriger
   le wiki puis `python3 tools/build_knowledge.py --fetch`.
-- **Type de carte (mapgen)** : les profondeurs des minerais supposent un mapgen autre que v6 (géodes et biomes
-  ethereal décrits par le wiki). En v6 elles seraient différentes.
 - **Réglages du jeu de base** (valeurs par défaut écrites) : `creative_mode`, `enable_bed_respawn`,
   `enable_bed_night_skip`, `enable_lavacooling`, `enable_fire` (propagation), génération des donjons.
 - **Wiki à corriger** : le portail du Nether s'allume avec un **fragment** de mese (audit, quête), pas un cristal
@@ -128,6 +142,8 @@ Cocher quand le test correspondant est passé de `known_bug` à `it`. Les lignes
   stations travelnet par réseau, construction sur les rails d'autrui, rayon des blocs de protection, revenu en
   Minegeld, solde de départ des distributeurs, réservoirs des véhicules, durée des anneaux, `only_peaceful_mobs`
   (animaux agressifs), recettes modifiées de techage, combustible du digtron, sous-mods actifs de 3d_armor.
+  Ajout 2026-11-29 : `metrosigns_create_all` (tous les styles de ville ou Londres seul) ; profondeur et fréquence
+  des galeries de tsm_railcorridors (fiche : valeurs par défaut, sous Y = -30).
 - **Mods douteux** : moremachines dépend d'un mod homedecor disparu (se charge-t-il ?) ; locked_travelnet (bloc
   peut-être incassable) ; deux wagons de basic_trains ont une recette impossible ; bbq remplace ce que lâchent les
   herbes (graines d'avoine et de riz probablement introuvables) ; correctifs locaux sans source

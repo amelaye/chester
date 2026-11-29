@@ -34,6 +34,9 @@ Le Super Cub est un petit avion à deux places. On assemble d'abord les ailes (l
   est bilingue ; seuls 32 dépôts de mods sur 112 ont une traduction française, donc les noms anglais des objets du
   mod y figurent), sans accents ni majuscules requis (l'index normalise), y compris les fautes courantes. `mods:` : noms `mod.conf` concernés
   (servent à relier la fiche au registre). `source:` : d'où vient chaque information.
+- `poids:` (facultatif, 0,5 à 2, défaut 1) : multiplie le score des paragraphes de la fiche. Réservé aux fiches de
+  synthèse qui doivent passer devant les pages détaillées pour une question générale (ex. `regles/essentiel.md`,
+  poids 1,4). Ne pas s'en servir pour « corriger » une fiche mal trouvée : enrichir plutôt `mots:` et les intertitres.
 - Corps : paragraphes courts (≤ 600 caractères) séparés par une ligne vide ; un titre `##` par sous-sujet. Chaque
   paragraphe doit se comprendre seul (l'index découpe par paragraphe et n'en injecte que 3 à 5).
 - Longueur : une fiche de mod tient en 1 à 4 paragraphes. Mieux vaut court et juste que complet et approximatif.
@@ -60,7 +63,8 @@ dans `.cache/wiki/` puis `../Awards/.wiki_cache/` : retire la syntaxe (`====`, `
 `**gras**` → texte), découpe par section, déduit `mots:` des titres + mots-clés de `PAGES`, écrit
 `knowledge/{lore,regles,tutoriels}/`. Ajouter une page du wiki = une entrée dans `PAGES`.
 Les fichiers générés portent `genere: oui` dans l'en-tête : ne pas les éditer à la main, corriger le script ou la
-page du wiki. Après génération : `make check` (fiches à jour) puis `make eval` (pas de régression).
+page du wiki. Une fiche sans `genere: oui` dans ces dossiers (ex. `regles/essentiel.md`, résumé des règles) est
+rédigée à la main : le script ne la touche pas. Après génération : `make check` (fiches à jour) puis `make eval` (pas de régression).
 
 ## Rédiger une fiche de mod (procédure)
 1. Vérifier que le mod est sur le serveur (`server_mods.txt`) et son vrai nom (`mod.conf`).

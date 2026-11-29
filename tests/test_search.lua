@@ -34,6 +34,14 @@ T.describe("texte", function()
 		T.eq(t.phonetic(t.normalize("protej")), t.phonetic(t.normalize(t.fold("protéger"))))
 	end)
 
+	T.it("verbes à particule : « get on » devient « board », « get » seul reste un mot vide", function()
+		T.env()
+		local t = chester.text
+		T.eq(table.concat(t.tokens("how do I get on a train"), " "), "how do i board a train")
+		T.eq(table.concat(t.tokens("get off"), " "), "alight")
+		T.eq(table.concat(t.tokens("get iron"), " "), "get iron")
+	end)
+
 	T.it("distance d'édition avec transposition et seuil", function()
 		T.env()
 		local t = chester.text
@@ -108,6 +116,19 @@ T.describe("registre", function()
 		T.contains(chester.registry.describe_item("default:iron_lump"), "s'obtient en minant : Iron Ore")
 	end)
 
+	T.it("identifiant exact « mod:objet » (ou alias) : toujours en tête, même caché ou noyé parmi d'autres", function()
+		local env = T.env({ setup = { function(e)
+			e:node("default:stone_with_iron_dense", { description = "Dense Iron Ore Stone" })
+			e:node("hidden:thing", { description = "Iron Stone Thing", groups = { not_in_creative_inventory = 1 } })
+		end } })
+		env.core.registered_aliases["old:ore"] = "default:stone_with_iron"
+		T.eq(chester.registry.find("c quoi default:stone_with_iron")[1].name, "default:stone_with_iron")
+		T.eq(chester.registry.find("et old:ore ?")[1].name, "default:stone_with_iron")
+		T.eq(chester.registry.find("hidden:thing")[1].name, "hidden:thing")
+		T.eq(#chester.registry.find("rien:du_tout"), 0, "identifiant inconnu : rien d'inventé")
+		T.contains(ctx("qu'est-ce que default:torch"), "default:torch")
+	end)
+
 	T.it("contexte déterministe (même question, même contexte)", function()
 		T.env()
 		T.eq(ctx("comment faire une torche"), ctx("comment faire une torche"))
@@ -151,6 +172,31 @@ T.describe("base de connaissances (fiches du dépôt)", function()
 	T.it("anglais : « what are the rules » trouve les règles", function()
 		T.env()
 		T.contains(ctx("what are the rules"), "[Règles")
+	end)
+
+	T.it("questions générales sur les règles : la fiche de synthèse (poids:) passe devant, avec les insultes", function()
+		T.env()
+		for _, q in ipairs({ "c quoi les regles", "what are the rules" }) do
+			local found = chester.knowledge.find(q)
+			T.eq(found[1].paragraph.fiche.title, "Les règles en bref", q)
+			T.contains(ctx(q), "insultes")
+		end
+	end)
+
+	T.it("« how do I get on a train » trouve la montée à bord, « send money to a friend » les virements", function()
+		T.env()
+		T.contains(ctx("how do I get on a train"), "clic droit sur une voiture de voyageurs")
+		T.contains(ctx("how do i send money to a friend"), "terminal de virement")
+	end)
+
+	T.it("fiche complète : « profondeur des dimants » ne ramène ni le Nautilus ni la mine publique", function()
+		T.env()
+		local found = chester.knowledge.find("à quelle profondeur on trouve les dimants ?")
+		T.ok(#found > 0, "rien trouvé")
+		for _, e in ipairs(found) do
+			T.eq(e.paragraph.fiche.title, "Minerais et profondeurs (default)", chester.knowledge.label(e.paragraph))
+		end
+		T.contains(ctx("à quelle profondeur on trouve les dimants ?"), "-1024")
 	end)
 
 	T.it("le contexte reste dans le budget", function()

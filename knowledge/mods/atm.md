@@ -10,6 +10,6 @@ Les distributeurs (ATM) gardent ton argent sur un compte en banque : tu y dépos
 
 Le distributeur gris (ATM) ne traite qu'un billet à la fois, le vert (ATM model 2) des paquets de 10 billets, le jaune (ATM model 3) des centaines ; chaque modèle sait aussi faire ce que font les plus simples. Ils se fabriquent avec de l'acier, du verre, du fil de mesecon et un billet (de 1, 5 ou 10 Minegeld) ; les modèles 2 et 3 demandent en plus des cristaux de mese.
 
-## Virements
+## Virements : envoyer de l'argent à un autre joueur
 
 Le terminal de virement (Wire Transfer Terminal : acier, verre, cristaux de mese et mesecon) envoie de l'argent (une somme en nombre entier) de ton compte vers celui d'un autre joueur, à condition qu'il ait déjà un compte en banque. Il montre aussi les virements reçus ; tu peux effacer cet historique quand il ne te sert plus.

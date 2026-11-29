@@ -111,4 +111,21 @@ core.register_on_mods_loaded(function()
 	core.log("action", ("[chester_dev] %d objets listés dans registered_items.txt"):format(#names))
 end)
 
+-- « /chester_find <question> » : scores bruts de la recherche (registre sans seuil, puis base de connaissances),
+-- pour comprendre pourquoi un objet ou un paragraphe n'entre pas dans le contexte (tools/server.sh ask).
+core.register_chatcommand("chester_find", {
+	params = "<question>",
+	description = "dev : scores de recherche de chester",
+	func = function(_, param)
+		local lines = {}
+		for _, r in ipairs(chester.registry.find(param, { max = 12, min_score = 0, relative = 0 })) do
+			lines[#lines + 1] = ("registre %6.2f %s"):format(r.score, r.name)
+		end
+		for _, e in ipairs(chester.knowledge.find(param, { max = 8, relative = 0 })) do
+			lines[#lines + 1] = ("fiches   %6.2f %s"):format(e.score, chester.knowledge.label(e.paragraph))
+		end
+		return true, #lines > 0 and table.concat(lines, "\n") or "(rien)"
+	end,
+})
+
 core.log("action", "[chester_dev] actif : " .. INBOX .. " -> " .. OUTBOX)

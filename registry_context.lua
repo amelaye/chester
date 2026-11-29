@@ -176,11 +176,20 @@ function M.find(question, opts)
 			return b
 		end,
 	})
-	local out, best = {}, results[1] and results[1].score or 0
+	local out, seen = {}, {}
+	local best = results[1] and results[1].score or 0
+	-- identifiants exacts « mod:objet » tapés par le joueur (alias compris) : en tête, quel que soit le score
+	for id in question:lower():gmatch("[%w_]+:[%w_]+") do
+		id = resolve(id)
+		if core.registered_items[id] and not seen[id] and #out < (opts.max or 6) then
+			seen[id] = true
+			out[#out + 1] = { name = id, score = math.max(best, 1) }
+		end
+	end
 	if best < (opts.min_score or 0.5) then return out end
 	for _, r in ipairs(results) do
-		if #out >= (opts.max or 6) or r.score < best * (opts.relative or 0.45) then break end
-		out[#out + 1] = { name = r.doc.payload, score = r.score }
+		if #out >= (opts.max or 6) or r.score < best * (opts.relative or 0.4) then break end
+		if not seen[r.doc.payload] then out[#out + 1] = { name = r.doc.payload, score = r.score } end
 	end
 	return out
 end

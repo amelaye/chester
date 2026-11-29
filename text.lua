@@ -26,10 +26,17 @@ function M.fold(s)
 	return (s:lower())
 end
 
---- Mots bruts (repliés), dans l'ordre, sans filtrage.
+-- Verbes à particule anglais faits de deux mots vides : sans eux, « how do I get on a train » se réduit à « train ».
+local PHRASAL = { get = { on = "board", onto = "board", off = "alight" } }
+
+--- Mots bruts (repliés), dans l'ordre, sans filtrage (verbes à particule regroupés en un mot).
 function M.tokens(s)
-	local out = {}
-	for w in M.fold(M.strip_escapes(s)):gmatch("[a-z0-9]+") do out[#out + 1] = w end
+	local out, prev = {}, nil
+	for w in M.fold(M.strip_escapes(s)):gmatch("[a-z0-9]+") do
+		local merged = prev and PHRASAL[prev] and PHRASAL[prev][w]
+		if merged then out[#out] = merged else out[#out + 1] = w end
+		prev = not merged and w or nil
+	end
 	return out
 end
 

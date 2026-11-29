@@ -72,6 +72,8 @@ return {
 		poussoir = { "pusher" }, trieur = { "sorter" }, corde = { "rope" }, echafaudage = { "scaffold", "scaffolding" },
 		-- serveur, lore, règles (pour les questions en anglais sur les fiches françaises)
 		maison = { "house", "home" }, construire = { "build", "building" }, construction = { "building", "build" },
+		plein = { "refuel", "tank" }, envoyer = { "send" }, ami = { "friend" }, pote = { "friend" }, copain = { "friend" }, thune = { "money" },
+		fric = { "money" }, virement = { "transfer" }, monter = { "board" },
 		regle = { "rule", "rules" }, reglement = { "rules" }, histoire = { "story", "history" },
 		reine = { "queen" }, roi = { "king" }, princesse = { "princess" }, royaume = { "kingdom" },
 		capitale = { "capital" }, village = { "village", "town" }, ville = { "town", "city" },
@@ -86,5 +88,6 @@ return {
 		pick = { "pickaxe" }, minecart = { "cart" }, rails = { "rail" }, stairs = { "stair" }, light = { "lamp" },
 		lamp = { "light" }, cobblestone = { "cobble" }, planks = { "wood" }, plank = { "wood" }, log = { "tree" },
 		trunk = { "tree" }, home = { "house" }, house = { "home" }, glider = { "hangglider" },
+		refuel = { "fuel", "tank" }, refill = { "fuel", "tank" },
 	},
 }

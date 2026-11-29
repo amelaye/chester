@@ -26,6 +26,8 @@ local function parse(path, category)
 	local fiche = {
 		path = path, category = category, title = meta.titre or path:match("([^/]+)%.md$"),
 		words = meta.mots or "", mods = {}, fiction = meta.fiction == "oui" or category == "lore", paragraphs = {},
+		-- « poids: » : une fiche de synthèse (règles en bref…) passe devant les pages détaillées qu'elle résume
+		weight = math.min(math.max(tonumber(meta.poids) or 1, 0.5), 2),
 	}
 	for m in (meta.mods or ""):gmatch("[%w_]+") do fiche.mods[#fiche.mods + 1] = m end
 	local heading, headings = "", {}
@@ -79,7 +81,7 @@ function M.load(dir)
 	return #M.fiches
 end
 
---- Meilleurs paragraphes pour une question : { { paragraph = p, score = s }, … } (au plus opts.max, 2 par fiche).
+--- Meilleurs paragraphes pour une question : { { paragraph = p, score = s }, … } (au plus opts.max, 3 par fiche).
 function M.find(question, opts)
 	opts = opts or {}
 	local max, per_fiche = opts.max or 5, opts.per_fiche or 3
@@ -92,10 +94,24 @@ function M.find(question, opts)
 	local scale = (top_fiche > 0) and (math.max(top_par, top_fiche) / top_fiche) or 0
 	local fiche_scores = {}
 	for _, r in ipairs(fiche_results) do fiche_scores[r.doc.payload] = r.score * scale end
+	-- fiche complète : ses mots-clés couvrent tous les mots de la question (au moins 2 ; un manquant toléré dès 3). Les autres fiches qui n'en
+	-- couvrent qu'une partie perdent leur bonus de fiche et doivent atteindre 60 % du meilleur score ; la fiche
+	-- complète en tête fournit un paragraphe de plus. « profondeur des dimants » : la fiche des minerais a les deux
+	-- mots, celle du sous-marin Nautilus seulement « profondeur » -> le Nautilus n'est plus ramené.
+	local fiche_query = M.fiche_index:query(question)
+	local complete = {}
+	for _, r in ipairs(fiche_results) do
+		local need = #fiche_query >= 3 and #fiche_query - 1 or #fiche_query -- un mot manquant toléré dès 3 mots
+		if #fiche_query >= 2 and r.matched >= need then complete[r.doc.payload] = true end
+	end
+	local top = fiche_results[1] and fiche_results[1].doc.payload
+	local strict = top and complete[top]
+	local function partial(fiche) return strict and not complete[fiche] end
 	local scored = {}
 	for _, r in ipairs(par_results) do
 		local p = r.doc.payload
-		scored[p] = r.score + 0.5 * (fiche_scores[p.fiche] or 0)
+		local bonus = partial(p.fiche) and 0 or (fiche_scores[p.fiche] or 0)
+		scored[p] = r.score + bonus
 	end
 	-- une fiche trouvée par ses mots-clés seulement : ses premiers paragraphes la présentent
 	for fiche, s in pairs(fiche_scores) do
@@ -105,7 +121,7 @@ function M.find(question, opts)
 		end
 	end
 	local list = {}
-	for p, s in pairs(scored) do list[#list + 1] = { paragraph = p, score = s } end
+	for p, s in pairs(scored) do list[#list + 1] = { paragraph = p, score = s * p.fiche.weight } end
 	table.sort(list, function(a, b)
 		if math.abs(a.score - b.score) > 1e-9 then return a.score > b.score end
 		local pa, pb = a.paragraph, b.paragraph
@@ -115,10 +131,14 @@ function M.find(question, opts)
 	local out, count = {}, {}
 	local best = list[1] and list[1].score or 0
 	if best < (opts.min_score or 1.0) then return out end
+	local relative = opts.relative or 0.35
 	for _, e in ipairs(list) do
-		if #out >= max or e.score < best * (opts.relative or 0.35) then break end
+		if #out >= max or e.score < best * relative then break end
 		local f = e.paragraph.fiche
-		if (count[f] or 0) < per_fiche then
+		if partial(f) and e.score < best * math.max(relative, 0.6) then
+			e = nil -- fiche partielle trop faible face à une fiche complète
+		end
+		if e and (count[f] or 0) < ((strict and f == top) and per_fiche + 1 or per_fiche) then
 			count[f] = (count[f] or 0) + 1
 			out[#out + 1] = e
 		end

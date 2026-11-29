@@ -75,6 +75,9 @@ fr | mobs | mobs:lasso | chester lasso pour attraper les animaux
 fr | mobs | mobs:net | chester filet pour capturer
 fr | mobs | mobs:saddle | chester selle de cheval
 fr | mobs | mobs:shears | chester cisaille pour tondre les moutons
+fr | - | default:torch | chester qu'est-ce que default:torch
+fr | - | default:stone_with_iron | chester c quoi default:stone_with_iron
+en | farming | farming:hoe_steel | chester what is farming:hoe_steel
 
 # ── Recettes, mots très courts et accents (bugs B01, B02) ──────────────────────────────────────────────────────
 fr | default | default:stone_with_iron / default:iron_lump | chester ou est le fer
@@ -157,6 +160,15 @@ en | - | Elevator Motor | how do i build an elevator with a motor and shaft
 fr | - | gaine | chester comment on fait une gaine d'ascenseur
 fr | - | Subwayblock | chester comment on fai le panno du metro
 en | - | Line 1 | how to craft a subway line sign
+fr | - | portillon | chester comment on paye au portilon de la gare ?
+en | - | Faregate | chester how do I make a faregate for my station?
+fr | - | galeries | chester ou trouver des galleries de mine abandonées ?
+en | - | coffre | chester where can I find abandoned mine treasure chests?
+fr | - | imprimante à panneaux | chester comment faire des panneaux de metro ?
+en | - | cartouches | chester how to get ink cartridges for the sign writer?
+en | - | terminal de virement | chester how do i send money to my friend?
+fr | - | terminal de virement | chester comment envoyer de l'argent a un pote
+fr | - | insultes | chester on a le droit d'insulter ?
 
 # ── Fiches de mods : avions, bateaux, voitures, vélo, carburant ────────────────────────────────────────────────
 fr | - | raffinerie | chester comen on fai de lesence pour la voiture
