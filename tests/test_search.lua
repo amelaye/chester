@@ -129,6 +129,20 @@ T.describe("registre", function()
 		T.contains(ctx("qu'est-ce que default:torch"), "default:torch")
 	end)
 
+	T.it("mods cachés (friandises, paleocave) : ni objet, ni recette, ni identifiant exact", function()
+		local env = T.env({ setup = { function(e)
+			e:craftitem("friandises:caramel", { description = "Caramel" })
+			e:node("paleocave:secret_stone", { description = "Secret Cave Stone" })
+			e:craftitem("default:candy_box", { description = "Candy Box" })
+		end } })
+		env.core.crafts["default:candy_box"] = { { method = "normal", width = 1, output = "default:candy_box",
+			items = { "friandises:caramel" } } }
+		T.not_contains(ctx("caramel"), "friandises:caramel")
+		T.not_contains(ctx("secret cave stone"), "paleocave:")
+		T.eq(#chester.registry.find("friandises:caramel"), 0)
+		T.not_contains(chester.registry.describe_item("default:candy_box"), "Caramel")
+	end)
+
 	T.it("contexte déterministe (même question, même contexte)", function()
 		T.env()
 		T.eq(ctx("comment faire une torche"), ctx("comment faire une torche"))
@@ -228,6 +242,7 @@ T.describe("langue", function()
 		{ "comment on fé une torche", "fr" }, { "how do i make a torch", "en" }, { "torh recipe", "en" },
 		{ "le furnace ca se craft comment", "fr" }, { "ladder", "en" }, { "bois", "fr" }, { "épée", "fr" },
 		{ "boat recipie", "en" }, { "recette du chest", "fr" }, { "tnt", "fr" },
+		{ "c quoi default:stone_with_iron", "fr" }, { "what is farming:hoe_steel", "en" },
 	}
 	for _, c in ipairs(cases) do
 		T.it(("« %s » → %s"):format(c[1], c[2]), function()

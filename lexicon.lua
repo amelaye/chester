@@ -72,8 +72,11 @@ return {
 		poussoir = { "pusher" }, trieur = { "sorter" }, corde = { "rope" }, echafaudage = { "scaffold", "scaffolding" },
 		-- serveur, lore, règles (pour les questions en anglais sur les fiches françaises)
 		maison = { "house", "home" }, construire = { "build", "building" }, construction = { "building", "build" },
-		plein = { "refuel", "tank" }, envoyer = { "send" }, ami = { "friend" }, pote = { "friend" }, copain = { "friend" }, thune = { "money" },
+		reparer = { "repair", "fix" }, reparation = { "repair" },
+		plein = { "refuel", "tank" }, envoyer = { "send" }, ami = { "friend" }, pote = { "friend" },
+		copain = { "friend" }, thune = { "money" },
 		fric = { "money" }, virement = { "transfer" }, monter = { "board" },
+		souterrain = { "underground" }, londres = { "london" },
 		regle = { "rule", "rules" }, reglement = { "rules" }, histoire = { "story", "history" },
 		reine = { "queen" }, roi = { "king" }, princesse = { "princess" }, royaume = { "kingdom" },
 		capitale = { "capital" }, village = { "village", "town" }, ville = { "town", "city" },

@@ -8,7 +8,15 @@ local function num(key, default, min, max)
 	return v
 end
 
+-- Mods cachés : leurs objets n'entrent jamais dans le contexte (surprises du serveur, décision du 2026-11-29).
+local function set_of(list)
+	local out = {}
+	for m in list:gmatch("[%w_]+") do out[m] = true end
+	return out
+end
+
 return {
+	hidden_mods = set_of(s:get("chester_hidden_mods") or "friandises,paleocave"),
 	groq_url = s:get("chester_groq_url") or "https://api.groq.com/openai/v1/chat/completions",
 	groq_model = s:get("chester_groq_model") or "llama-3.3-70b-versatile",
 	groq_api_key = s:get("chester_groq_api_key") or "",

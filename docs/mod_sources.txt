@@ -1,0 +1,57 @@
+# Sources publiques des mods du serveur absents de l'audit d'Awards (« sans source »), pour rédiger leurs fiches.
+# Format : dossier_serveur  auteur/paquet_ContentDB   (tools/fetch_mod_sources.py -> .cache/mods_src/<dossier>/)
+# Dernière version publiée sur ContentDB : elle peut différer un peu de la version installée sur le serveur.
+# Résolu le 2026-11-29 par nom exact ; à compléter à la main pour les dossiers listés en fin de fichier.
+3d_armor_flyswim         sirrobzeroone/3d_armor_flyswim
+abriglass                mt-mods/abriglass
+abripanes                mt-mods/abripanes
+ambience                 TenPlus1/ambience
+armor_toggle             Luffy0805/armor_toggle
+artdeco                  TumeniNodes/artdeco
+atl_path                 Atlante/atl_path
+bakedclay                TenPlus1/bakedclay
+beautiflowers            1faco/beautiflowers
+c_doors                  TumeniNodes/c_doors
+chat_translator          Droog71/chat_translator
+christmas                Extex/christmas
+christmas_decor          GreenXenith/christmas_decor
+church                   SFENCE/church
+colored_concrete         Niklp/colored_concrete
+death_compass            FaceDeer/death_compass
+demoiselle               apercy/demoiselle
+edit_skin                Mr. Rar/edit_skin
+emote                    sofar/emote
+everness                 SaKeL/everness
+glass_stained            v-rob/glass_stained
+gloopblocks              mt-mods/gloopblocks
+hazmat_suit              Emojiminetest/hazmat_suit
+hbdrunk                  UnchainedDevelopment/hbdrunk
+headlamp                 OgelGames/headlamp
+home_workshop_modpack    mt-mods/home_workshop_modpack
+ilights                  mt-mods/ilights
+illumination             mt-mods/illumination
+laptop                   GamingAssociation39/laptop
+letters                  Amaz/letters
+luabots                  Krunegan/luabots
+ma_pops_furniture        GamingAssociation39/ma_pops_furniture
+mailbox                  Emojiminetest/mailbox
+morelights               random_geek/morelights
+mydeck                   Don/mydeck
+pkarcs                   TumeniNodes/pkarcs
+plantlife_modpack        mt-mods/plantlife_modpack
+public_death_messages    Thresher/public_death_messages
+rangedweapons            Lars/rangedweapons
+scifi_nodes              D00Med/scifi_nodes
+symmetool                Nigel/symmetool
+tape_measure             OgelGames/tape_measure
+teleport-request         Traxie21/tpr
+terraform                x2048/terraform
+toolranks                Krock/toolranks
+ts_workshop              Thomas-S/ts_workshop
+windmill                 Sokomine/windmill
+
+# Introuvables sur ContentDB sous ce nom (origine à préciser par l'administratrice) :
+#   DCM, billboard, clubbing, fireworkz, gemalde, industrial_signs, pvp_areas
+# minekart : « MineKart » sur ContentDB est un jeu, pas ce mod ; mod local (audit) — pas de source publique.
+# Mods locaux sans source publique : beowulf, radar_atc, moredecorations, minerland_fix_*.
+# Mods cachés (jamais de fiche) : friandises, paleocave.

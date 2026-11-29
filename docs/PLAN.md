@@ -35,6 +35,19 @@ Plus d'API PHP ni de PostgreSQL. Groq reste le rédacteur des réponses (un seul
 - 2026-11-29 — Verbes à particule anglais faits de deux mots vides regroupés à la lecture (« get on » → board,
   « get off » → alight) : sinon « how do I get on a train » se réduit à « train ».
 - 2026-11-29 — Seuil relatif du registre 0,45 → 0,40 (le seau vide à 0,42 du seau d'eau) : 316/316, prompt +12 car.
+- 2026-11-29 — Chester est installé avant Awards et minerland_quests : aucune fiche ne parle de quête.
+- 2026-11-29 — Mods sans source dans l'audit : sources publiques ContentDB (docs/mod_sources.txt,
+  tools/fetch_mod_sources.py, .cache/mods_src/) — dernière version publiée, peut différer un peu du serveur.
+  Introuvables : DCM, billboard, clubbing, fireworkz, gemalde, industrial_signs, pvp_areas ; locaux : minekart,
+  beowulf, radar_atc, moredecorations. `unified_inventory` : fourni par techage_modpack (administratrice, 2026-11-29).
+- 2026-11-29 — Mods cachés (`chester_hidden_mods`, défaut friandises,paleocave) : surprises du serveur décrites
+  dans un livre à part ; leurs objets, recettes et ingrédients n'entrent jamais dans le contexte.
+- 2026-11-29 — Pas de fiche pour les bibliothèques, mods techniques et d'administration (biome_lib, modlib, futil,
+  worldedit, xban2, monitoring, minerland_fix_*…) : un joueur débutant n'a pas à les connaître (administratrice).
+- 2026-11-29 — Langue : les identifiants « mod:objet » sont ignorés par la détection (« c quoi default:stone_with_iron »
+  était vu comme anglais).
+- 2026-11-29 — Performance : empreinte de lettres avant la distance d'édition, id de document pour le tri, résultats
+  faibles écartés avant le tri, bonus du registre mis en cache : ~4 ms par question (20 ms avant) sur 5 000 objets.
 - 2026-11-29 — Lieux : fiches générées depuis la rubrique « Constructions à thèmes » de la barre latérale du wiki
   (Beauvallon, Mini-Toulouse, Nouvelle Rome, San Andrayas, Sakura Country, Tatawine) et les sous-pages de chaque lieu
   (bâtiments de Beauvallon…), catégorie knowledge/lieux/ (pas fiction). Les pages village:* quittent le lore.
@@ -134,6 +147,10 @@ Cocher quand le test correspondant est passé de `known_bug` à `it`. Les lignes
 - 2026-11-27 — Pas d'os à la mort : le joueur garde son inventaire.
 - 2026-11-27 — Météo (mod weather) désactivée : ni pluie ni neige.
 - 2026-11-27 — TNT désactivée : elle n'explose pas.
+- 2026-11-29 — Privilèges `tp` et `tp_tpc` accordés par défaut aux joueurs (/tpr).
+- 2026-11-29 — Poudre à canon disponible malgré la TNT désactivée (munitions de rangedweapons).
+- 2026-11-29 — church et everness : tous les sous-mods activés ; plantlife : sans importance pour Chester.
+- 2026-11-29 — Boussole de la mort : l'administratrice ne la connaît pas ; ses os viennent de la terre (bonemeal).
 - 2026-11-29 — Carte en mapgen v7 : les profondeurs des minerais de minetest_game (tous mapgens sauf v6) valent.
 
 ## À confirmer (administratrice) — signalé par les fiches de mods du 2026-11-27
@@ -156,6 +173,12 @@ Cocher quand le test correspondant est passé de `known_bug` à `it`. Les lignes
   peut-être incassable) ; deux wagons de basic_trains ont une recette impossible ; bbq remplace ce que lâchent les
   herbes (graines d'avoine et de riz probablement introuvables) ; correctifs locaux sans source
   (minerland_fix_techage, _powerg, _silicon, _draconis).
+- **Fiches du 2026-11-29 (24 mods audités)** : variante de scaffolding installée (fiche : Infinatum) ; effet de
+  minerland_fix_npc et minerland_fix_darkage (non audités) ; `mobs_npc_peaceful_igor` ; food se charge-t-il en 5.15
+  (API dépréciée) ? ; altitudes d'other_worlds (5000/6000/7000 par défaut) ; longueur des laisses (8 par défaut) ;
+  géodes d'améthyste sous -128 (code) alors que le wiki dit « plus de -5000 ».
+- **Fiches ContentDB du 2026-11-29 (36 mods)** : valeurs par défaut citées (toolranks, headlamp, hbdrunk, recharge
+  de la chaussette de Noël) ; home_workshop : tous les sous-mods activés (« je crois », administratrice).
 - **Roleplay** : la « Ford T » est-elle le Roadster ? (Brevet de pilote : non obligatoire — confirmé le 2026-11-27.)
 - **Dépôt Awards** (lecture seule ici) : le commentaire de `quests/fundamentals/ch05_rings.lua` annonce 125 anneaux
   pour le niveau 4, le code en demande 200.

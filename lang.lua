@@ -22,7 +22,8 @@ local NEUTRAL = { tnt = true, ok = true, mese = true, lol = true, chester = true
 --- Scores (français, anglais) d'un texte.
 function M.scores(question)
 	local fr, en = 0, 0
-	if tostring(question):find("[\195][\160-\191]") then fr = fr + 2 end   -- lettres accentuées (à … ÿ)
+	question = tostring(question):gsub("[%w_]+:[%w_]+", " ")   -- identifiants « mod:objet » : anglais, pas la langue
+	if question:find("[\195][\160-\191]") then fr = fr + 2 end   -- lettres accentuées (à … ÿ)
 	for _, w in ipairs(text.tokens(question)) do
 		if NEUTRAL[w] then -- luacheck: ignore 542
 		elseif FR[w] then fr = fr + 1 elseif EN[w] then en = en + 1

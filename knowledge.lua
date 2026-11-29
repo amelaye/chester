@@ -65,7 +65,11 @@ function M.load(dir)
 		for _, name in ipairs(files) do
 			if name:match("%.md$") then
 				local fiche = parse(dir .. "/" .. cat .. "/" .. name, cat)
-				if fiche and #fiche.paragraphs > 0 then
+				local secret = false
+				for _, m in ipairs(fiche and fiche.mods or {}) do
+					if chester.config.hidden_mods[m] then secret = true end   -- surprise : jamais dévoilée
+				end
+				if fiche and #fiche.paragraphs > 0 and not secret then
 					table.insert(M.fiches, fiche)
 					M.fiche_index:add(fiche, { { fiche.title, 2 }, { fiche.words, 1 }, { fiche.headings, 0.5 } })
 					for i, p in ipairs(fiche.paragraphs) do
@@ -97,14 +101,16 @@ function M.find(question, opts)
 	local scale = (top_fiche > 0) and (math.max(top_par, top_fiche) / top_fiche) or 0
 	local fiche_scores = {}
 	for _, r in ipairs(fiche_results) do fiche_scores[r.doc.payload] = r.score * scale end
-	-- fiche complète : ses mots-clés couvrent tous les mots de la question (au moins 2 ; un manquant toléré dès 3). Les autres fiches qui n'en
-	-- couvrent qu'une partie perdent leur bonus de fiche et doivent atteindre 60 % du meilleur score ; la fiche
-	-- complète en tête fournit un paragraphe de plus. « profondeur des dimants » : la fiche des minerais a les deux
-	-- mots, celle du sous-marin Nautilus seulement « profondeur » -> le Nautilus n'est plus ramené.
+	-- fiche complète : ses mots-clés couvrent tous les mots de la question (au moins 2 ; un manquant toléré dès 3).
+	-- Les autres fiches qui n'en couvrent qu'une partie perdent leur bonus de fiche et doivent atteindre 60 % du
+	-- meilleur score ; la fiche complète en tête fournit un paragraphe de plus. « profondeur des dimants » : la fiche
+	-- des minerais a les deux mots, celle du sous-marin Nautilus seulement « profondeur » -> le Nautilus n'est plus
+	-- ramené.
 	local fiche_query = M.fiche_index:query(question)
 	local complete = {}
 	for _, r in ipairs(fiche_results) do
-		local need = #fiche_query >= 3 and #fiche_query - 1 or #fiche_query -- un mot manquant toléré dès 3 mots
+		-- un mot manquant toléré dès 3 mots
+		local need = #fiche_query >= 3 and #fiche_query - 1 or #fiche_query
 		if #fiche_query >= 2 and r.matched >= need then complete[r.doc.payload] = true end
 	end
 	local top = fiche_results[1] and fiche_results[1].doc.payload

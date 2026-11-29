@@ -378,3 +378,91 @@ en | - | San Andrayas | chester where is the western town?
 fr | - | Village Romain | chester c koi la nouvelle rome
 fr | - | GARE CENTRALE | chester ou est la gare centrale
 en | - | Beauvallon | chester what is the capital?
+
+# ── Fiches de mods audités (2026-11-29) : animaux, nourriture, décoration, rues, monde ─────────────────────────────
+fr | - | Pour monter à cheval, il faut une selle | chester comment aprivoiser un cheval
+en | - | Pour monter à cheval, il faut une selle | chester how do I ride a horse
+fr | - | La laisse (Lead) sert à emmener un animal | chester comment utiliser la laise
+en | - | Pendant que tu tiens un animal en laisse | chester how to tie an animal to a fence
+fr | - | Le marchand vend ses marchandises contre des lingots d'or | chester comment acheter au marchand pnj
+en | - | trois sortes de personnages non joueurs | chester how to buy from the trader
+fr | - | Le paillis se fabrique avec un tronc | chester comment faire de l engrai
+en | - | Le mod Bonemeal ajoute trois engrais | chester how to make bone meal
+fr | - | Le mod More trees ajoute beaucoup d'arbres | chester quels arbres ajoute moretree
+en | - | Le mod More trees ajoute beaucoup d'arbres | chester where do coconuts come from
+fr | - | Les géodes d'améthyste sont des boules creuses | chester ou trouver des ametistes
+en | - | Les géodes d'améthyste sont des boules creuses | chester where are amethyst geodes
+fr | - | Des coffres au trésor sont cachés dans le monde | chester ou trouver des coffres au tresor
+en | - | Le coffre (Loot Chest) et le tonneau (Barrel) | chester where to find loot chests
+fr | - | Des épaves de bateaux reposent au fond de la mer | chester ou sont les epaves de bateau
+en | - | Cherche les épaves sous l'eau | chester where to find shipwrecks
+fr | - | Le mod Other Worlds place des astéroïdes | chester comment aller sur les asteroides
+en | - | Le mod Other Worlds place des astéroïdes | chester what is at high altitude in the sky
+fr | - | Les soupes (de tomate, de poulet) | chester comment faire une soupe de tomate
+en | - | Les jus (de pomme, d'orange, de cactus) | chester how to make apple juice
+fr | - | La pizzeria permet de préparer de vraies pizzas | chester comment faire une piza
+en | - | Pose la pâte, puis frappe-la avec le rouleau | chester how to make pizza
+fr | - | Pose le gaufrier et ouvre-le d'un clic droit | chester comment faire une gauffre
+en | - | Le gaufrier se fabrique avec des lingots d'étain | chester waffle maker recipe
+fr | - | Les échafaudages t'évitent d'empiler de la terre | chester comment faire un echafodage
+en | - | Les échafaudages t'évitent d'empiler de la terre | chester how to build scaffolding
+fr | - | elles sortent toutes de la machine à sculpter | chester comment faire des colones sculptees
+en | - | Mets un bloc dans la case d'entrée | chester how to use the shaper machine
+fr | - | Les portes cachées ressemblent à un mur | chester porte secrette cachee
+en | - | Le pack MyDoors ajoute plus de cinquante portes | chester how to make a hidden door
+fr | - | Quatre blocs de marbre donnent deux dalles de marbre | chester c quoi le marbre darcage
+en | - | de nouvelles couches de pierre dans le sous-sol | chester where to find marble
+fr | - | Factory Bridges sert à décorer tes usines | chester comment faire une passerelle en acier
+en | - | Trois lingots en ligne donnent dix dalles d'acier | chester steel railing recipe
+fr | - | L'aire de battage (Threshing floor) sépare le blé | chester comment batre le ble pour avoir de la paille
+en | - | Avec l'enclume (lingots d'acier) et le marteau en acier | chester how to repair tools with anvil
+fr | - | Les tiroirs (Drawers) rangent une grande quantité | chester comment marche les tiroirs
+en | - | Les améliorations augmentent la capacité d'un tiroir | chester how to upgrade a drawer
+fr | - | l'asphalte, qui s'obtient en faisant cuire du gravier | chester comment faire de l asfalte
+en | - | Les marquages au sol et les panneaux routiers | chester how to make road markings
+fr | - | La plaque de rue verte | chester comment ecrire le nom de ma rue sur un panneau
+en | - | La plaque de rue verte | chester street name sign recipe
+fr | - | Le LTC-4000E est un contrôleur de feux tricolores | chester comment marche le controleur de feux tricolore
+en | - | Le LTC-4000E est un contrôleur de feux tricolores | chester traffic light controller
+fr | - | les voitures du métro de Londres S7 | chester le metro de londre s7
+en | - | les voitures du métro de Londres S7 | chester london underground train
+fr | - | récifs de coraux | chester ou trouver des coreaux
+en | - | Un poisson tropical posé sur du varech séché fait un sushi | chester how to make sushi
+
+# ── Fiches de mods sans audit, sources ContentDB (2026-11-29) ────────────────────────────────────────────────────
+fr | - | Clear Glass | chester comment faire du verre colore
+fr | - | Art déco | chester c'est quoi les blocs artdeco
+fr | - | Dirt Path | chester comment faire un chemin avec la pelle
+fr | - | Glazed Terracotta | chester comment faire de l'argile cuite
+fr | - | Beauty | chester quelles fleurs donne beautiflowers
+fr | - | porte centrée | chester comment faire une porte centree
+fr | - | Christmas Stocking | chester a quoi sert la chaussette de noel
+fr | - | bougies | chester comment allumer une bougie d'eglise
+fr | - | seize couleurs | chester comment on fait du beton colore
+fr | - | Death Compass | chester c quoi la boussolle de la mort
+fr | - | Santos-Dumont | chester comment piloter la demoiselle
+fr | - | /skin | chester comment changer mon skin
+fr | - | /sit | chester comment s'assoir par terre
+fr | - | Crystal Forest | chester c'est quoi everness
+fr | - | Stained Glass | chester comment faire un vitrail a motif
+fr | - | Wet Cement | chester comment faire du ciment
+fr | - | Hazmat Suit | chester comment se proteger des radiations
+fr | - | barre d'ivresse | chester pourquoi je titube apres le vin
+fr | - | Headlamp | chester comment avoir une lampe frontale
+fr | - | vending machine | chester comment marche le distributeur de soda
+fr | - | Tetris | chester est-ce qu'il y a des ordinateurs qui marchent
+fr | - | Letter Cutter | chester comment ecrire des lettres sur un mur
+fr | - | Robot Base | chester comment programmer un robot
+fr | - | Ma and Pop | chester ou trouver un frigo et un micro-ondes
+fr | - | Send your goods | chester comment marche la boite aux lettres
+fr | - | Light Bulb | chester comment fabriquer une lampe
+fr | - | Deck Machine | chester comment faire une terrasse en bois
+fr | - | Arc | chester comment faire un arc en pierre
+fr | - | tarte crue | chester comment faire une tarte aux myrtille
+fr | - | /gunskills | chester comment recharger un pistolet
+fr | - | sliding door | chester blocs de science fiction
+fr | - | Symmetool Mirror | chester construire symetrique
+fr | - | Tape Measure | chester comment mesurer une distance
+fr | - | /tpy | chester comment me teleporter vers un ami
+fr | - | 500 blocs | chester mes outils gagnent des niveaux
+fr | - | Axis for mounting windmills | chester comment faire un moulin a vent

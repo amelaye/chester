@@ -29,3 +29,7 @@ chester_max_questions_per_minute (Questions par minute, tout le serveur) int 30 
 
 # Taille maximale du contexte (connaissances + recettes) envoyé au modèle, en caractères.
 chester_context_budget (Taille du contexte) int 6000 1000 20000
+
+# Mods cachés (noms mod.conf séparés par des virgules) : Chester ne cite jamais leurs objets ni leurs recettes.
+# Pour les surprises du serveur, décrites ailleurs.
+chester_hidden_mods (Mods cachés) string friandises,paleocave

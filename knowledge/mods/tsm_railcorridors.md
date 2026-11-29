@@ -8,6 +8,6 @@ Le mod Rail Corridors crée, sous terre, d'anciennes galeries de mine abandonné
 
 ## Ce qu'on y trouve
 
-Les rails des galeries sont souvent abîmés ou incomplets, mais tu peux les creuser et les emporter : la quête « Les rails oubliés » demande justement de récupérer ces vieux rails (ceux que tu poses toi-même ne comptent pas).
+Les rails des galeries sont souvent abîmés ou incomplets, mais tu peux les creuser et les emporter pour tes propres voies.
 
 Dans les anciennes galeries de mine, un coffre au trésor se cache de temps en temps le long des couloirs : pain, graines de blé ou de coton, pousses d'arbres, torches, rails, parfois une pioche, des lingots, des cristaux de mese ou des diamants. On y croise aussi, rarement, un wagonnet posé sur les rails. Les galeries peuvent bifurquer, monter ou descendre : prends des torches pour t'y retrouver.

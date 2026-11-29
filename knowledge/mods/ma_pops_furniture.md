@@ -1,0 +1,11 @@
+---
+titre: Les meubles de Ma and Pop (ma_pops_furniture)
+mots: meuble, meubles, meuble de maison, furniture, ma pops, ma and pop, chaise, chair, tabouret, stool, repose-pied, footstool, canape, sofa, rideau, rideaux, curtains, store, blinds, comptoir, counter, plan de travail, placard, upper cabinets, evier, sink, robinet, faucet, lave-vaisselle, dishwasher, frigo, refrigerateur, congelateur, fridge, freezer, glace, ice, glace a l eau, popsicle, four, oven, micro-ondes, microwave, grille-pain, toaster, toast, pain grille, tranche de pain, slice of bread, cafetiere, coffee maker, tasse de cafe, coffee cup, barbecue, grill, planche a decouper, cutting board, couteau, knife, toilettes, toilet, douche, shower, papier toilette, poubelle, trash can, miroir, mirror, lampe, floor lamp, ceiling lamp, ventilateur, fan, climatiseur, ac, cheminee, fireplace, television, tv, magnetoscope, vcr, chaine hifi, stereo, musique, console, joybox, cartouche, cartridge, sonnette, doorbell, detecteur de fumee, smoke detector, trampoline, haie, hedge, bain d oiseaux, birdbath, chemin de pierre, stone path, s asseoir, sit
+mods: ma_pops_furniture, default, farming, bucket
+source: ContentDB GamingAssociation39/ma_pops_furniture « Crafting Update » (publié le 2025-10-28, dernière version publiée, peut différer du serveur) : README.md, fridge.lua, microwave.lua, toaster.lua, functions.lua, outside.lua, crafts.lua
+---
+Le mod Ma and Pop's Furniture ajoute beaucoup de meubles pour la maison. Cuisine : comptoirs (avec tiroirs ou évier), placards hauts, robinet, lave-vaisselle, frigos de couleur, four, micro-ondes, grille-pain, cafetière, barbecue. Salon et chambres : chaises, tabourets, canapés, rideaux, stores, lampes, ventilateur, climatiseur, cheminée, télévision, chaîne hi-fi, console joyBoX. Salle de bain : toilettes, douche, lavabo, miroir. Dehors : haies, trampoline, bain d'oiseaux, chemin de pierre, lampe d'extérieur. On s'assoit sur les chaises et canapés d'un clic droit.
+
+## Les appareils qui fonctionnent
+
+Le frigo sert aussi de congélateur : il transforme l'eau d'un seau en glace, et d'autres surprises. Le micro-ondes cuit la viande crue (et fait fondre la glace). Le grille-pain fait griller une tranche de pain en toast. Le trampoline fait rebondir et amortit les chutes.

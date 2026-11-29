@@ -3,8 +3,9 @@
 # Avertissements non bloquants, erreurs bloquantes.
 # La liste des fichiers vient de find (qui ne suit PAS les liens symboliques) : tests/_tmp/ et .run/ contiennent des
 # liens vers la racine du dépôt, qu'un parcours récursif suivrait en boucle.
+# .cache/ contient des sources de mods tiers téléchargées (tools/fetch_mod_sources.py) : jamais analysées.
 cd "$(dirname "$0")/.." || exit 1
-files=$(find . \( -path ./.deps -o -path ./.run -o -path ./tests/_tmp -o -path ./dist -o -path ./.git \) -prune \
+files=$(find . \( -path ./.deps -o -path ./.cache -o -path ./.run -o -path ./tests/_tmp -o -path ./dist -o -path ./.git \) -prune \
 	-o -name '*.lua' -type f -print | sort)
 status=0
 if command -v luacheck >/dev/null 2>&1; then

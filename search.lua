@@ -64,7 +64,7 @@ function Index:add(payload, fields)
 			len = len + f[2]
 		end
 	end
-	local doc = { payload = payload, len = math.max(len, 1) }
+	local doc = { payload = payload, len = math.max(len, 1), id = #self.docs + 1 }   -- id : ordre d'ajout (tri)
 	self.docs[#self.docs + 1] = doc
 	self.n = self.n + 1
 	self.total = self.total + doc.len
@@ -97,11 +97,38 @@ end
 
 function Index:has(term) return self.postings[term] ~= nil end
 
+-- Empreinte d'un mot : ensemble des lettres présentes (bits). Une faute (substitution, ajout, suppression,
+-- inversion) change au plus 2 bits : si les empreintes diffèrent de plus de 2 × max bits, la distance d'édition
+-- dépasse forcément max et on évite de la calculer (filtre sans perte ; ~10 fois moins de calculs de distance).
+-- Les empreintes du vocabulaire sont gardées (SIG) ; celles des mots des joueurs ne sont jamais mises en cache.
+local bit = rawget(_G, "bit")
+local SIG = {}
+
+local function signature(w)
+	local s = 0
+	for i = 1, #w do s = bit.bor(s, bit.lshift(1, w:byte(i) % 31)) end
+	return s
+end
+
+local function too_far(ws, cand, max)
+	if not bit then return false end
+	local cs = SIG[cand]
+	if not cs then cs = signature(cand); SIG[cand] = cs end
+	local x, n = bit.bxor(ws, cs), 0
+	while x ~= 0 do
+		x = bit.band(x, x - 1)
+		n = n + 1
+		if n > 2 * max then return true end
+	end
+	return false
+end
+
 local function fuzzy_candidates(vocab_by_len, w, max)
 	local out = {}
+	local ws = bit and signature(w)
 	for l = #w - max, #w + max do
 		for _, cand in ipairs(vocab_by_len[l] or {}) do
-			if text.distance(w, cand, max) <= max then out[#out + 1] = cand end
+			if not too_far(ws, cand, max) and text.distance(w, cand, max) <= max then out[#out + 1] = cand end
 		end
 	end
 	return out
@@ -166,7 +193,7 @@ end
 
 --- Classement BM25. Pour chaque mot de la question, seule la meilleure variante compte (pas de double comptage
 --- de « fer » via « iron » ET « steel »). Renvoie { { doc = …, score = …, matched = n }, … } trié.
---- opts.boost(doc) -> multiplicateur facultatif.
+--- opts.boost(doc) -> multiplicateur facultatif ; opts.min_ratio : voir plus bas.
 function Index:search(groups, opts)
 	opts = opts or {}
 	local scores, matched = {}, {}
@@ -186,17 +213,24 @@ function Index:search(groups, opts)
 			matched[doc] = (matched[doc] or 0) + 1
 		end
 	end
-	local out = {}
+	local out, top = {}, 0
 	for doc, s in pairs(scores) do
 		if opts.boost then s = s * opts.boost(doc) end
+		if s > top then top = s end
 		out[#out + 1] = { doc = doc, score = s, matched = matched[doc] }
 	end
+	-- opts.min_ratio : résultats sous min_ratio × meilleur score écartés AVANT le tri (milliers d'objets possibles)
+	if (opts.min_ratio or 0) > 0 then
+		local kept = {}
+		for _, r in ipairs(out) do
+			if r.score >= top * opts.min_ratio then kept[#kept + 1] = r end
+		end
+		out = kept
+	end
 	-- tri déterministe : score, puis ordre d'ajout
-	local order = {}
-	for i, d in ipairs(self.docs) do order[d] = i end
 	table.sort(out, function(a, b)
 		if math.abs(a.score - b.score) > 1e-9 then return a.score > b.score end
-		return order[a.doc] < order[b.doc]
+		return a.doc.id < b.doc.id
 	end)
 	return out
 end

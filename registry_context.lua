@@ -37,6 +37,12 @@ function M.label(name)
 	return fr and (fr .. " / " .. en) or en
 end
 
+--- Objet d'un mod caché (chester_hidden_mods) : jamais indexé, jamais cité.
+function M.is_secret(name)
+	local mod = name:match("^([^:]+):")
+	return mod ~= nil and chester.config.hidden_mods[mod] == true
+end
+
 local function resolve(name)
 	local alias = core.registered_aliases and core.registered_aliases[name]
 	return alias or name
@@ -99,11 +105,12 @@ function M.recipes(name, max)
 	local base = name:match(":(.+)$") or name
 	local direct, reverse = {}, {}
 	for _, r in ipairs(list) do
-		local is_reverse = false
+		local is_reverse, secret = false, false
 		for _, it in pairs(r.items or {}) do
+			if type(it) == "string" and M.is_secret(resolve((it:match("^(%S+)")))) then secret = true end
 			if type(it) == "string" and it:find(base, 1, true) and not it:find("^group:") then is_reverse = true end
 		end
-		local f = format_recipe(r)
+		local f = not secret and format_recipe(r)
 		if f then table.insert(is_reverse and reverse or direct, f) end
 	end
 	if #direct == 0 then direct = reverse end
@@ -135,7 +142,9 @@ function M.build()
 	for name, def in pairs(core.registered_items) do
 		if name ~= "" and name:find(":", 1, true) and name ~= "air" and name ~= "ignore" then
 			local hidden = def.groups and (def.groups.not_in_creative_inventory or 0) > 0
-			if not hidden or core.get_all_craft_recipes(name) then names[#names + 1] = name end
+			if not M.is_secret(name) and (not hidden or core.get_all_craft_recipes(name)) then
+				names[#names + 1] = name
+			end
 		end
 	end
 	table.sort(names)
@@ -147,7 +156,7 @@ function M.build()
 		M.items[#M.items + 1] = name
 		for _, d in ipairs(drop_names(def.drop)) do
 			d = resolve(d)
-			if d ~= name then
+			if d ~= name and not M.is_secret(d) then
 				M.drops_from[d] = M.drops_from[d] or {}
 				table.insert(M.drops_from[d], name)
 			end
@@ -168,11 +177,16 @@ function M.find(question, opts)
 	for _, g in ipairs(groups) do
 		for term, w in pairs(g.alts) do if w >= 0.9 then exact[term] = true end end
 	end
+	local relative = opts.relative or 0.4
 	local results = M.index:search(groups, {
+		min_ratio = relative,
 		boost = function(doc)
-			local mod, item = doc.payload:match("^([^:]+):(.+)$")
-			local b = boost_mods[mod] and 1.2 or 1
-			if exact[chester.text.normalize(item)] then b = b * 1.5 end
+			if not doc.mod then   -- calculé une fois par objet, pas à chaque question
+				local mod, item = doc.payload:match("^([^:]+):(.+)$")
+				doc.mod, doc.item_norm = mod, chester.text.normalize(item)
+			end
+			local b = boost_mods[doc.mod] and 1.2 or 1
+			if exact[doc.item_norm] then b = b * 1.5 end
 			return b
 		end,
 	})
@@ -181,14 +195,14 @@ function M.find(question, opts)
 	-- identifiants exacts « mod:objet » tapés par le joueur (alias compris) : en tête, quel que soit le score
 	for id in question:lower():gmatch("[%w_]+:[%w_]+") do
 		id = resolve(id)
-		if core.registered_items[id] and not seen[id] and #out < (opts.max or 6) then
+		if core.registered_items[id] and not M.is_secret(id) and not seen[id] and #out < (opts.max or 6) then
 			seen[id] = true
 			out[#out + 1] = { name = id, score = math.max(best, 1) }
 		end
 	end
 	if best < (opts.min_score or 0.5) then return out end
 	for _, r in ipairs(results) do
-		if #out >= (opts.max or 6) or r.score < best * (opts.relative or 0.4) then break end
+		if #out >= (opts.max or 6) or r.score < best * relative then break end
 		if not seen[r.doc.payload] then out[#out + 1] = { name = r.doc.payload, score = r.score } end
 	end
 	return out

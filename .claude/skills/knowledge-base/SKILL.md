@@ -46,7 +46,13 @@ Le Super Cub est un petit avion à deux places. On assemble d'abord les ailes (l
 ## Règles de rédaction
 1. **Aucune invention.** Chaque fait est sourcé : `../Awards/docs/MOD_AUDIT.md` et `docs/audit/*.md` (sources
    vérifiées des mods), `../Awards/.wiki_cache/*.txt` (wiki officiel), quêtes `../Awards/minerland_quests/quests/`,
-   ou le registre du serveur. En cas de doute : ne pas l'écrire.
+   ou le registre du serveur. Mods absents de l'audit : sources publiques ContentDB listées dans
+   `docs/mod_sources.txt`, téléchargées par `python3 tools/fetch_mod_sources.py` dans `.cache/mods_src/<dossier>/`
+   (dernière version publiée : citer `source: ContentDB <auteur>/<paquet> <version>` et rester prudent sur les
+   détails qui changent d'une version à l'autre). En cas de doute : ne pas l'écrire.
+1b. **Jamais de quête** (minerland_quests, awards) dans le texte : Chester est installé avant eux (2026-11-29).
+   **Jamais** les mods cachés (`chester_hidden_mods` : friandises, paleocave). Pas de fiche pour les bibliothèques,
+   mods techniques ou d'administration (un débutant n'en a pas besoin).
 2. Écrit **pour les joueurs**, en français naturel, tutoiement possible, sans jargon de développeur : pas de
    `fichier:ligne`, pas de « callback », pas d'identifiant `mod:item` dans le corps (les noms d'objets en clair :
    « les ailes du Super Cub », « un lingot d'acier »).
