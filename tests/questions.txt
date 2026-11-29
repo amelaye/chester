@@ -363,3 +363,18 @@ fr | - | guide de creation | ou est le guide de craft
 fr | - | points de passage | c koi un point de passage
 fr | - | guide de fabrication | comment voir les recette
 en | - | guide de fabrication | how do i see crafting recipes
+
+# ── Joueurs (pages utilisateurs du wiki, bannis exclus — décision du 2026-11-29) ───────────────────────────────
+fr | - | Ministre de l'Aviation | chester qui est luffy ?
+fr | - | Nord de la carte | chester c koi le comté yyz
+en | - | Eolink | chester who built laputa?
+fr | - | cactus | chester c qui monsieur cactu
+fr | - | Maître des cieux | chester c'est qui turrican
+
+# ── Lieux emblématiques (rubrique « Constructions à thèmes » du wiki et sous-pages) ────────────────────────────
+fr | - | Mini-Toulouse | chester c quoi mini toulouse
+fr | - | Sakura Country | chester ya un village japonais ?
+en | - | San Andrayas | chester where is the western town?
+fr | - | Village Romain | chester c koi la nouvelle rome
+fr | - | GARE CENTRALE | chester ou est la gare centrale
+en | - | Beauvallon | chester what is the capital?

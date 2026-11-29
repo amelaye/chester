@@ -26,7 +26,7 @@ La Nouvelle Princesse commença alors à construire sans répit, et sans même a
 
 Cependant, ces dieux ont été furieux de la manière dont elle a eu de conquérir son Territoire.
 
-Ils commencèrent alors par une invasion de chats :
+Ils commencèrent alors par une invasion de chats.
 
 Ignorant ces provocations, elle poursuivit ses travaux. Mais une nuit, elle fut réveillée par des cris, provenant de l'extérieur. Sa surprise fût de taille : des monstres, des zombies, des fantômes, avaient envahi son futur jardin !!!
 

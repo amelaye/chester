@@ -10,8 +10,6 @@ Mod Luanti (anciennement Minetest) ajoutant des ascenseurs réalistes et entièr
 
 Pour info Luffy0805 a fait un tutoriel visuel à l'académie pour vous permettre de mieux comprendre l'installation des ascenseurs.
 
-----
-
 ## 1. Éléments du mod
 
 Éléments principaux
@@ -45,8 +43,6 @@ Amortisseurs de fosse
 Modules d'intégration
 
 Élément : Nom interne : Prérequis ; Module Digilines E/S : celevator:digilines_io : Mod digilines ; Module Mesecons entrée : celevator:mesecons_input : Mod mesecons ; Module Mesecons sortie : celevator:mesecons_output : Mod mesecons ; Laptop (surveillance) : Via mod laptop : Mod laptop
-
-----
 
 ## 2. Recettes de craft
 
@@ -156,8 +152,6 @@ Module Mesecons entrée / sortie — nécessite le mod mesecons :
 
 Entrée : [ fil mesecons ] [ bande acier ] [ bande acier ] Sortie : [ bande acier ] [ bande acier ] [ fil mesecons ] (rangées 1 et 2 vides, circuit IC au centre)
 
-----
-
 ## 3. Construire un ascenseur — guide complet
 
 Étape 1 — Creuser la gaine
@@ -212,8 +206,6 @@ Refermez le panneau en frappant à nouveau le contrôleur.
 
 Via l'interface du contrôleur, associez les composants posés dans la gaine : boutons d'appel, lanternes, indicateurs de position. Chaque composant doit être lié à l'ID de la cabine correspondante.
 
-----
-
 ## 4. Le contrôleur
 
 Le contrôleur est l'élément central du système. Il dispose de :
@@ -236,8 +228,6 @@ Rechargement du firmware
 
 La commande /celevator_reloadcontroller (privs server) recharge le firmware du contrôleur depuis le disque sans redémarrer le serveur — utile pour le développement ou le débogage.
 
-----
-
 ## 5. Modes de fonctionnement avancés
 
 Dispatching de groupe
@@ -257,8 +247,6 @@ Une cabine en mode swing alterne entre le service du groupe et le service indivi
 Intégration mView
 
 Si le mod laptop est installé, le logiciel mView de surveillance à distance est disponible. Il permet de monitorer l'état de toutes les cabines depuis n'importe où dans le monde.
-
-----
 
 ## 6. Intégrations optionnelles
 
@@ -280,15 +268,11 @@ basic_materials
 
 Si installé, les recettes utilisent des composants plus réalistes : barres acier, bandes acier, circuit intégré, moteur, fil de cuivre, feuille plastique, silicium.
 
-----
-
 ## 7. Commandes de chat
 
 Commande : Paramètres : Description ; /carcall : Envoie un appel interne à la cabine spécifiée ; /upcall : Envoie un appel de palier montée ; /downcall : Envoie un appel de palier descente ; /elevstatus : Affiche l'état actuel de la cabine (position, vitesse, mode) ; /celevator_reloadcontroller : aucun : Recharge le firmware (privs server requis)
 
 L'ID cabine est un numéro attribué automatiquement à la pose du contrôleur. Il est visible dans l'interface du contrôleur et dans l'infotext du bloc.
-
-----
 
 ## 8. Conseils et problèmes courants
 

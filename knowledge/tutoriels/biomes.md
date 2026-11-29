@@ -7,8 +7,6 @@ genere: oui
 
 Les biomes sont les différents environnements que vous trouverez dans le jeu. Certains sont basiques (prés, neige, permafrost ...), et d'autres sont importés grâce à des modules (forets de champignons, caverealms, Nether ...).
 
-: : :
-
 Donc avant de construire votre première maison, n'hésitez pas à visiter au delà du Spawn, voire de la ville de Beauvallon pour découvrir ces univers. Ces biomes ont plusieurs formes :
 
 terrains plats ; montagnes ; collines ; caves

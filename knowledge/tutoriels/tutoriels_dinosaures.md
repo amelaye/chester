@@ -8,8 +8,6 @@ genere: oui
 
 Ajoute des créatures préhistoriques dans le monde : dinosaures, reptiles volants, mammifères de l'ère glaciaire et créatures aquatiques. Le mod inclut un système complet de résurrection d'espèces à partir de fossiles, ainsi que des outils de gestion des animaux.
 
-----
-
 ## 1. Créatures
 
 Le mod ajoute 20 créatures réparties en quatre catégories.
@@ -32,8 +30,6 @@ Créature : Régime : Mode de naissance ; Dire Wolf : Carnivore : Seringue ; Ela
 
 Le mode de naissance indique l'objet produit par le Cultivateur d'ADN à partir du bon ADN. Voir la section Ressusciter une créature pour le détail complet.
 
-----
-
 ## 2. Fossiles et ressources
 
 Les fossiles sont les matières premières du mod. On les trouve en fouillant certains blocs du monde.
@@ -53,8 +49,6 @@ Fossiles collectables
 Objet : Nom interne : Contient ; Fossile : paleotest:fossil : ADN de dinosaures et reptiles ; Fossile végétal : paleotest:plant_fossil : Graines et spores fossiles ; Ossements anciens : paleotest:ancient_bones : ADN de mammifères ; Graines de cycas fossilisées : paleotest:fossilized_cycad_seeds : Graines de cycas vivantes ; Spores de prêle fossilisées : paleotest:fossilized_horsetail_spores : Spores de prêle vivantes ; Bouture de métaséquoia pétrifiée : paleotest:metasequoia_sapling_petrified : Bouture de métaséquoia vivante
 
 Ces objets sont ensuite traités dans l'Analyseur de fossiles pour en extraire l'ADN, ou dans le Cultivateur d'ADN pour les fossiles végétaux.
-
-----
 
 ## 3. Machines
 
@@ -90,8 +84,6 @@ Nourrisseur : Accepte ; Nourrisseur carnivore (paleotest:feeder_carnivore) : Via
 
 Les nourrisseurs détectent automatiquement les items de nourriture présents dans le jeu au chargement — ils sont donc compatibles avec la plupart des mods alimentaires sans configuration particulière.
 
-----
-
 ## 4. Outils et objets
 
 Fouet (paleotest:whip)
@@ -110,15 +102,11 @@ Poteau à griffer (paleotest:scratching_post)
 
 Structure de deux blocs de hauteur destinée aux créatures carnivores. S'installe sur n'importe quelle surface.
 
-----
-
 ## 5. Nourriture
 
 Les créatures tuées lâchent de la viande crue selon leur type. Toutes les viandes crues se cuisent au four en 5 secondes.
 
 Viande crue : Faim restaurée : Viande cuite : Faim restaurée ; Viande de dinosaure crue : 2 : Viande de dinosaure cuite : 8 ; Viande de reptile crue : 2 : Viande de reptile cuite : 8 ; Viande de mammifère crue : 2 : Viande de mammifère cuite : 8 ; Viande de poisson crue : 2 : Viande de poisson cuite : 8
-
-----
 
 ## 6. Flore préhistorique
 
@@ -140,8 +128,6 @@ Blocs de métaséquoia disponibles :
 
 Tronc (paleotest:metasequoia_tree) ; Feuilles (paleotest:metasequoia_leaves) — drop bouture avec 1/20 de chance ; Planches (paleotest:metasequoia_wood) — 4 planches par tronc ; Clôture, barrière, escalier, dalle — variantes standard de construction
 
-----
-
 ## 7. Blocs et constructions
 
 Clôture électrifiée (paleotest:electric_fence_wires)
@@ -159,8 +145,6 @@ Bloc naturellement généré dans la roche, source principale de fossiles. Voir 
 Pergélisol suspect (paleotest:suspicious_permafrost)
 
 Variante du pergélisol contenant des ossements anciens. Source d'ADN de mammifères.
-
-----
 
 ## 8. Recettes de craft
 
@@ -204,8 +188,6 @@ Planches de métaséquoia (paleotest:metasequoia_wood ×4)
 
 [ tronc métaséquoia ]
 
-----
-
 ## 9. Ressusciter une créature — guide complet
 
 Voici le processus complet, de la fouille du monde jusqu'à l'apparition de la créature.
@@ -228,8 +210,6 @@ Un œuf (dinosaures et reptiles terrestres/volants) ; Un sac embryonnaire (créa
 
 Œuf : posez-le au sol par clic droit. La créature éclot directement. ; Sac embryonnaire : posez-le dans l'eau. La créature naît dans le liquide. ; Seringue : utilisez-la (clic droit) pour faire apparaître la créature à votre position.
 
-----
-
 ## 10. Gérer ses animaux
 
 Nourrir les créatures
@@ -249,8 +229,6 @@ Le fouet permet d'interagir avec les animaux domestiqués. La balle de poursuite
 Consulter le guide
 
 Le Guide de terrain préhistorique donne des informations sur les créatures. À conserver dans son inventaire lors de l'exploration.
-
-----
 
 ## 11. Conseils et notes
 

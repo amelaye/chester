@@ -8,8 +8,6 @@ genere: oui
 
 Mod permettant de construire un télésiège fonctionnel dans Luanti (anciennement Minetest). Les cabines circulent automatiquement le long d'un câble en acier alimenté par une roue motrice.
 
-----
-
 ## 1. Vue d'ensemble
 
 Un télésiège se compose de trois parties distinctes :
@@ -17,8 +15,6 @@ Un télésiège se compose de trois parties distinctes :
 [Station basse] [Pylônes intermédiaires] [Station haute] Roue motrice ——câble—— Bras de pylône ——câble—— Bras de pylône (alimente) (guide le câble) (guide le câble)
 
 La roue motrice est le seul élément actif : elle reçoit de l'énergie mécanique via un arbre (shaft) et met le câble en mouvement. ; Les pylônes sont passifs : ils soutiennent et guident le câble d'une extrémité à l'autre. ; Les câbles relient tout le circuit. Une cabine posée sur le câble se déplace automatiquement de la roue motrice vers les extrémités, puis revient. ; Les cabines (sièges) se posent à la main sur le câble et peuvent transporter un joueur.
-
-----
 
 ## 2. Éléments du mod
 
@@ -39,8 +35,6 @@ Pièce : Rôle ; chair_lift:wheel_part : Demi-roue, composant pour les assemblag
 Entité mobile
 
 Élément : Rôle ; Siège (chair_lift:seat) : Cabine posable sur le câble, transporte un joueur
-
-----
 
 ## 3. Recettes de craft
 
@@ -83,8 +77,6 @@ Roue motrice — chair_lift:wheel_powered
 Siège (cabine) — chair_lift:seat
 
 [ petite poulie ] [ lingot siège ] [ petite poulie ] [ lingot siège ] [ arbre (shaft) ] [ ] [ bloc siège ] [ verre siège ] [ ]
-
-----
 
 ## 4. Construire un télésiège étape par étape
 
@@ -136,8 +128,6 @@ Activer/désactiver : frappez (punch) la roue motrice pour la démarrer ou l'arr
 
 Avec un siège (chair_lift:seat) en main, faites clic droit sur un segment de câble. La cabine apparaît suspendue au câble et commence à se déplacer automatiquement dès que la roue est active.
 
-----
-
 ## 5. Poser le câble en acier
 
 Le câble se comporte de façon intelligente selon la surface sur laquelle vous cliquez :
@@ -150,8 +140,6 @@ Règles importantes
 
 Le câble ne peut pas être posé dans le vide — il doit partir d'un élément existant (câble, roue, bras). ; La montée se fait par des câbles verticaux (steel_rope_ver) posés automatiquement quand vous cliquez en haut ou en bas d'un câble. ; Un câble posé se drop en steel_rope simple quand on le casse, quelle que soit sa variante.
 
-----
-
 ## 6. Alimenter la roue motrice
 
 La roue motrice s'intègre dans le système d'énergie mécanique de power_generators :
@@ -159,8 +147,6 @@ La roue motrice s'intègre dans le système d'énergie mécanique de power_gener
 Placez un moteur ou générateur à portée. ; Reliez-le à la roue motrice via des arbres (power_generators:shaft), en passant si besoin par des bras de pylône avec arbre (pole_arm_shaft) qui permettent de faire passer l'arbre dans la structure du pylône. ; Ajoutez un boîtier de vitesse (gearbox) si vous devez ajuster la vitesse ou la direction de l'arbre. ; Graissez les pièces mécaniques avec de l'huile de chanvre si le mod le demande — vérifiez avec l'outil d'inspection. ; Frappez la roue motrice pour la démarrer. Un son de fonctionnement confirme qu'elle tourne.
 
 La vitesse des cabines dépend directement du régime de l'arbre en entrée. Une vitesse trop faible et les cabines s'arrêtent.
-
-----
 
 ## 7. Utiliser les cabines
 
@@ -177,8 +163,6 @@ Récupérer une cabine
 Si la cabine est vide et à l'arrêt, frappez-la (clic gauche) pour la récupérer sous forme d'objet chair_lift:seat.
 
 Les cabines ne peuvent être posées que sur un segment de câble (groupe lift_steel_rope) — pas n'importe où dans le monde.
-
-----
 
 ## 8. Conseils et problèmes courants
 

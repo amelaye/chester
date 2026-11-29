@@ -20,4 +20,4 @@ Pas de construction monstrueuse avec plein de lave qui coule de partout. Pas de 
 
 Protégez toutes vos constructions !! Je ne le dirai jamais assez. Le mod area est activé dès que j'octroie le privilège fast, n'hésitez pas à l'utiliser. Vous pouvez aussi utiliser les blocs de protection. De même, fabriquez des coffres, portes verrouillées pour éviter que les intrus puissent entrer.
 
-Les constructions gigantesques sont proscrites. Ce genre de champ, par exemple :
+Les constructions gigantesques sont proscrites. Ce genre de champ, par exemple.

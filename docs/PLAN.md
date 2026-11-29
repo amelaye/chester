@@ -35,6 +35,14 @@ Plus d'API PHP ni de PostgreSQL. Groq reste le rédacteur des réponses (un seul
 - 2026-11-29 — Verbes à particule anglais faits de deux mots vides regroupés à la lecture (« get on » → board,
   « get off » → alight) : sinon « how do I get on a train » se réduit à « train ».
 - 2026-11-29 — Seuil relatif du registre 0,45 → 0,40 (le seau vide à 0,42 du seau d'eau) : 316/316, prompt +12 car.
+- 2026-11-29 — Lieux : fiches générées depuis la rubrique « Constructions à thèmes » de la barre latérale du wiki
+  (Beauvallon, Mini-Toulouse, Nouvelle Rome, San Andrayas, Sakura Country, Tatawine) et les sous-pages de chaque lieu
+  (bâtiments de Beauvallon…), catégorie knowledge/lieux/ (pas fiction). Les pages village:* quittent le lore.
+  Générateur : « : » sans suite (image, fin de section) remplacé par un point ; images retirées des lignes de tableau.
+- 2026-11-29 — Joueurs : fiches générées depuis le wiki (liste utilisateurs:start, page de chaque joueur et sous-pages
+  de ses constructions), catégorie knowledge/joueurs/. Décision de l'administratrice : profil + description, joueurs
+  bannis exclus, pages vides (image seule) ou inexistantes ignorées. Prompt : on peut parler des joueurs d'après les
+  fiches, avec bienveillance, sans rien ajouter ; le refus vise les « personnes réelles hors du serveur ».
 - 2026-11-29 — Identifiant exact « mod:objet » tapé par le joueur et présent dans le registre (alias compris, même
   caché de l'inventaire créatif) : placé en tête des objets, quel que soit le score ; identifiant inconnu : ignoré.
 - 2026-11-29 — Fiche complète : quand les mots-clés de la fiche en tête couvrent tous les mots de la question (un

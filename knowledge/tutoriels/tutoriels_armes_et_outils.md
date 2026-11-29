@@ -13,11 +13,11 @@ Epée (sword) : pour attaquer et se défendre ; Faux (scythe) : pour moissonner 
 
 ## En bois
 
-Epée : Hache : Houe : Marteau : Pelle : Pioche : Scie à main ; N/A : : : N/A : : : N/A
+Epée : Hache : Houe : Marteau : Pelle : Pioche : Scie à main ; N/A : N/A : N/A
 
 ## En pierre
 
-Epée : Hache : Houe : Marteau : Pelle : Pioche : Scie à main ; N/A : : N/A : N/A : N/A : N/A : N/A
+Epée : Hache : Houe : Marteau : Pelle : Pioche : Scie à main ; N/A : N/A : N/A : N/A : N/A : N/A
 
 ## En fer
 

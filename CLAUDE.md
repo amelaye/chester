@@ -61,7 +61,7 @@ chester/
   chat.lua              -- chat et /chester, anti-spam, requête en vol, limite globale, accueil, repli
   npc.lua               -- PNJ mobs_redo (do_punch ; aucun globalstep)
   locale/               -- chester.en.tr (+ template.txt, tools/i18n.py)
-  knowledge/{mods,lore,regles,tutoriels}/*.md   -- base de connaissances (skill knowledge-base)
+  knowledge/{mods,lore,regles,tutoriels,joueurs,lieux}/*.md   -- base de connaissances (skill knowledge-base)
   quests_context.lua    -- À FAIRE (étape 4) : quêtes de minerland_quests si présent
 ```
 - **Pas de base de données, pas d'API PHP** : la connaissance est livrée avec le mod et indexée en mémoire au démarrage.
@@ -92,8 +92,8 @@ chester/
 - Aucune information inventée : chaque fait vient de `../Awards` (audit, wiki, quêtes) ou du registre du jeu.
   Pas d'identifiant technique `mod:item` dans le texte destiné au joueur (ils vont dans `mods:`).
 - Lore : c'est de la **fiction** ; les personnages ne sont pas les vraies personnes. Le dire si on le demande.
-- Lore, règles et tutoriels sont **générés** depuis le wiki (`tools/build_knowledge.py`) ; les fiches de mods sont
-  **rédigées** puis maintenues à la main.
+- Lore, règles, tutoriels, lieux et joueurs (bannis exclus) sont **générés** depuis le wiki (`tools/build_knowledge.py`) ;
+  les fiches de mods sont **rédigées** puis maintenues à la main.
 
 ## 7. Commandes
 

@@ -199,6 +199,24 @@ T.describe("base de connaissances (fiches du dépôt)", function()
 		T.contains(ctx("à quelle profondeur on trouve les dimants ?"), "-1024")
 	end)
 
+	T.it("joueurs : « qui est luffy » trouve son profil ; aucun joueur banni dans la base", function()
+		T.env()
+		T.contains(ctx("qui est luffy"), "Ministre de l'Aviation")
+		T.contains(ctx("who built laputa"), "Eolink")
+		for _, f in ipairs(chester.knowledge.fiches) do
+			for _, banned in ipairs({ "rhasi", "milan2018", "jonathan50" }) do
+				T.ok(not f.path:lower():find(banned, 1, true), "fiche d'un joueur banni : " .. f.path)
+			end
+		end
+	end)
+
+	T.it("lieux : Mini-Toulouse, le village japonais, la gare centrale de Beauvallon", function()
+		T.env()
+		T.contains(ctx("c quoi mini toulouse"), "[Lieu — Mini-Toulouse")
+		T.contains(ctx("il y a un village japonais ?"), "Sakura Country")
+		T.contains(ctx("ou est la gare centrale"), "GARE CENTRALE")
+	end)
+
 	T.it("le contexte reste dans le budget", function()
 		T.env()
 		T.ok(#ctx("comment construire une maison loin du spawn avec des trains") <= 6200)

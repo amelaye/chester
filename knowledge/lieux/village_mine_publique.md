@@ -1,12 +1,9 @@
 ---
-titre: Mine publique
-mots: mine, publique, centre, corons, lore, histoire, story, history, legende, legend, reine, queen, princesse, princess, roi, king, royaume, kingdom, minerland, beauvallon, amelaye, fiction, mine publique, public mine, miner, mining
+titre: Mine publique — Le village Beauvallon
+mots: mine, publique, village, beauvallon, centre, corons, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, mine publique, public mine, miner, mining
 source: wiki village:mine_publique
-fiction: oui
 genere: oui
 ---
-
-Ce lore est une fiction : les personnes citées sont des personnages, pas les vraies personnes.
 
 Concepteur : amelaye ; Fin de construction : Mai 2022 ; Nombre d'étages : 1 ; Type : Usine ; Ligne Métro : 1 ; Station : Zone industrielle
 
@@ -24,9 +21,9 @@ Un système pipeworks (merci aux tuyaux téléporteurs, d'une grande utilité) e
 
 Les mines ne sont pas zonées, ça permet à tout le monde de pouvoir explorer et miner les sous-sols en toute liberté.
 
-Pour vous donner envie, une magnifique carrière accessible à -350 mètres de profondeur :
+Pour vous donner envie, une magnifique carrière accessible à -350 mètres de profondeur.
 
-Puis une superbe "caverealms" à -1400 mètres de profondeur :
+Puis une superbe "caverealms" à -1400 mètres de profondeur.
 
 ## Le centre de tri
 
@@ -36,6 +33,6 @@ Tout ce qui est récupéré par le digger est trié, et le minerai est placé da
 
 Reconstitution d'un village de mineurs autour des usines.
 
-Entrée du village :
+Entrée du village.
 
-Ensemble des maisons :
+Ensemble des maisons.

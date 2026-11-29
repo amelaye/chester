@@ -1,24 +1,21 @@
 ---
 titre: Village Beauvallon
-mots: village, beauvallon, constructions, cote, ouest, quartier, ville, remparts, station, super, metro, lore, histoire, story, history, legende, legend, reine, queen, princesse, princess, roi, king, royaume, kingdom, minerland, amelaye, fiction, capitale, capital, town
+mots: village, beauvallon, constructions, cote, ouest, quartier, ville, remparts, station, super, metro, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, district, construction, capitale, capital, town
 source: wiki village:start
-fiction: oui
 genere: oui
 ---
 
-Ce lore est une fiction : les personnes citées sont des personnages, pas les vraies personnes.
-
 Concepteur : amelaye ; Fin de construction : en construction ; Type : Ville
 
-Vue aérienne Mai 2022 : Vue d'ensemble ; :
+Vue aérienne Mai 2022 : Vue d'ensemble
 
 Ce village est accessible directement depuis la Station Centrale qui sert de Spawn point.
 
-L'animation montre l'évolution de sa construction au cours de l'année 2020 :
+L'animation montre l'évolution de sa construction au cours de l'année 2020.
 
 ## Les constructions
 
-Vous y retrouverez les éléments suivants :
+Vous y retrouverez les éléments suivants.
 
 ## Côté ouest "Quartier village"
 

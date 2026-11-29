@@ -6,7 +6,10 @@ local search = chester.search
 
 local M = { fiches = {}, paragraphs = {} }
 
-local CATEGORY_LABEL = { lore = "Lore (fiction)", regles = "Règles", tutoriels = "Tutoriel", mods = "Mod" }
+local CATEGORY_LABEL = {
+	lore = "Lore (fiction)", regles = "Règles", tutoriels = "Tutoriel", mods = "Mod", joueurs = "Joueur",
+	lieux = "Lieu",
+}
 
 local function parse(path, category)
 	local f = io.open(path, "r")

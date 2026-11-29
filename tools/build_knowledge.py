@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Génère knowledge/{lore,regles,tutoriels}/*.md à partir des pages DokuWiki du wiki Minerland.
+"""Génère knowledge/{lore,regles,tutoriels,joueurs,lieux}/*.md à partir des pages DokuWiki du wiki Minerland.
+
+Joueurs : la liste vient de la page utilisateurs:start (joueurs marqués « (banni) » exclus, décision de
+l'administratrice du 2026-11-29), puis chaque page de joueur et les sous-pages de ses constructions
+(utilisateurs:<joueur>:<page>). Lieux : rubrique « Constructions à thèmes » de la barre latérale (sidebar),
+puis les sous-pages de chaque lieu. Pages inexistantes ou sans texte (image seule) : pas de fiche.
 
 Sources (première trouvée pour chaque page) : .cache/wiki/ (rempli par --fetch), puis ../Awards/.wiki_cache/.
   --fetch   télécharge d'abord les pages de PAGES dans .cache/wiki/ (export brut, lecture seule du wiki)
@@ -13,7 +18,9 @@ import argparse
 import os
 import re
 import sys
+import time
 import unicodedata
+import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,15 +33,33 @@ CATEGORY_WORDS = {
             "royaume, kingdom, minerland, beauvallon, amelaye, fiction",
     "regles": "regles, regle, reglement, rules, rule, interdit, forbidden, autorise, allowed, sanction, ban, kick",
     "tutoriels": "tutoriel, tuto, tutorial, guide, aide, help",
+    "lieux": "lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, "
+             "construction, constructions",
+    "joueurs": "joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, "
+               "construction, constructions, construit, built, build, qui, who",
 }
+
+# Lieux : rubrique « Constructions à thèmes » de la barre latérale du wiki, puis les sous-pages de chaque lieu
+SIDEBAR = "sidebar"
+PLACES_SECTION = "constructions a themes"
+PLACE_WORDS = {   # mots en plus pour quelques lieux (FR + EN)
+    "village:start": "beauvallon, capitale, capital, ville, town",
+    "village:academie": "academie, academy, ecole, school, apprendre, learn",
+    "village:dragon": "dragon, spawn",
+    "village:mine_publique": "mine publique, public mine, miner, mining",
+    "minitoulouse:start": "toulouse, mini toulouse, capitole",
+    "village_romain": "rome, romain, roman, nouvelle rome, new rome",
+    "sanandrayas:start": "western, far west, cowboy, san andrayas",
+    "sakura_country:start": "japon, japonais, japan, japanese, sakura",
+    "tatawine:start": "oriental, orient, desert, tatawine",
+}
+
+PLAYERS_INDEX = "utilisateurs:start"
+PLAYERS_SKIP = {"utilisateurs:amelaye:start"}   # déjà dans PAGES (lore, mots-clés propres)
 
 # page wiki -> (catégorie, mots en plus FR + EN, mods liés)
 PAGES = {
     "lore": ("lore", "putsch, punition, divine, dieux, gods, armure violette, purple armor, chats, cats", ""),
-    "village:start": ("lore", "beauvallon, village, capitale, capital, ville, town", ""),
-    "village:academie": ("lore", "academie, academy, ecole, school, apprendre, learn", ""),
-    "village:dragon": ("lore", "dragon", ""),
-    "village:mine_publique": ("lore", "mine publique, public mine, miner, mining", ""),
     "utilisateurs:amelaye:start": ("lore", "amelaye, reine, queen, administratrice, admin, fondatrice, founder", ""),
     "moderateurs": ("regles", "moderateur, moderateurs, moderator, moderators, staff, equipe, team", ""),
     "regles:start": ("regles", "", ""),
@@ -95,19 +120,83 @@ def fetch(pages):
     os.makedirs(CACHE, exist_ok=True)
     for page in pages:
         dest = os.path.join(CACHE, page.replace(":", "_") + ".txt")
-        req = urllib.request.Request(WIKI.format(page=page), headers={"User-Agent": "chester-build-knowledge"})
+        url = WIKI.format(page=urllib.parse.quote(page, safe=":"))
+        req = urllib.request.Request(url, headers={"User-Agent": "chester-build-knowledge"})
         try:
             with urllib.request.urlopen(req, timeout=25) as r:
                 data = r.read().decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001 — on garde les autres pages
             print(f"ÉCHEC  {page} : {e}")
             continue
-        if not data.strip():
-            print(f"vide   {page} (page inexistante ?)")
+        if not data.strip() or data.lstrip().lower().startswith(("<!doctype", "<html")):
+            print(f"absent {page} (page inexistante)")
             continue
         with open(dest, "w", encoding="utf-8") as f:
             f.write(data)
         print(f"ok     {page} ({len(data)} caractères)")
+        time.sleep(0.3)                      # politesse envers le wiki
+
+
+def player_pages():
+    """Pages des joueurs (depuis le cache) : {page: (catégorie, mots en plus, mods, propriétaire ou None)}."""
+    out = {}
+    src = find_source(PLAYERS_INDEX)
+    if not src:
+        return out
+    parents = []
+    for line in open(src, encoding="utf-8", errors="replace"):
+        m = re.search(r"\[\[(utilisateurs:[^\]|]+)\|?([^\]]*)\]\]", line)
+        if not m or "(banni)" in line:
+            continue
+        page, name = m.group(1).strip().lower(), inline(m.group(2)) or m.group(1).split(":")[1]
+        parents.append((page, name))
+        if page not in PLAYERS_SKIP:
+            out[page] = ("joueurs", name_variants(name), "", None)
+    for page, name in parents:              # sous-pages : constructions liées depuis la page du joueur
+        src = find_source(page)
+        if not src:
+            continue
+        ns = ":".join(page.split(":")[:2]) + ":"
+        for link in re.findall(r"\[\[(utilisateurs:[^\]|#]+)", open(src, encoding="utf-8", errors="replace").read()):
+            link = link.strip().lower()
+            if link.startswith(ns) and link != page and link not in PAGES and not link.endswith(":start"):
+                out.setdefault(link, ("joueurs", name_variants(name), "", name))
+    return out
+
+
+def place_pages():
+    """Lieux (depuis le cache) : {page: ("lieux", mots en plus, "", nom du lieu parent ou None)}."""
+    out = {}
+    src = find_source(SIDEBAR)
+    if not src:
+        return out
+    roots, inside = [], False
+    for line in open(src, encoding="utf-8", errors="replace"):
+        if line.startswith("**"):
+            inside = PLACES_SECTION in fold(line)
+            continue
+        m = inside and re.search(r"\[\[([^\]|]+)\|?([^\]]*)\]\]", line)
+        if m:
+            page, label = m.group(1).strip().lower(), inline(m.group(2)) or m.group(1)
+            roots.append((page, label))
+            out[page] = ("lieux", PLACE_WORDS.get(page, ""), "", None)
+    for root, label in roots:
+        src = find_source(root)
+        if not src:
+            continue
+        ns = (root.rsplit(":", 1)[0] if ":" in root else root) + ":"
+        for link in re.findall(r"\[\[([^\]|#]+)", open(src, encoding="utf-8", errors="replace").read()):
+            link = link.strip().lower()
+            if link.startswith(ns) and link != root and link not in out:
+                out[link] = ("lieux", PLACE_WORDS.get(link, ""), "", label)   # le titre porte déjà le nom du lieu
+    return out
+
+
+def all_pages():
+    pages = place_pages()
+    pages.update(player_pages())
+    pages.update((k, v + (None,)) for k, v in PAGES.items())   # PAGES a toujours le dernier mot
+    return pages
 
 
 def inline(text):
@@ -140,6 +229,28 @@ def split_long(par, limit=650):
     if cur:
         out.append(cur)
     return out
+
+
+MEDIA = object()   # repère interne de convert() : image ou vidéo retirée
+
+
+def dangling_colon(p):
+    """« Voici sa maison : » -> « Voici sa maison. » (« ! » ou « ? » déjà présents : gardés)."""
+    p = p.rstrip(" :\u00a0")
+    return p if p.endswith((".", "!", "?", "…")) else p + "."
+
+
+def name_variants(name):
+    """« Luffy0805 » -> luffy0805, luffy ; « Serrot74 / Irresponsable » -> serrot74, serrot, irresponsable."""
+    out = []
+    for part in re.split(r"[\s/&,]+", fold(name)):
+        part = part.strip("_-.")
+        if part and part not in out:
+            out.append(part)
+        letters = re.sub(r"[\d_]+$", "", part)
+        if len(letters) >= 3 and letters not in out:
+            out.append(letters)
+    return ", ".join(out)
 
 
 def convert(raw):
@@ -175,7 +286,11 @@ def convert(raw):
             current = heading
             sections.append((current, []))
             continue
-        if re.match(r"^\s*$", line):
+        if re.match(r"^\s*(\{\{[^}]*\}\}\s*)+$", line):            # image ou vidéo seule (retirée)
+            flush_par(); flush_items()
+            sections[-1][1].append(MEDIA)
+            continue
+        if re.match(r"^\s*(-{4,})?\s*$", line):                 # ligne vide ou trait horizontal « ---- »
             flush_par(); flush_items()
             continue
         li = re.match(r"^\s{2,}[*-]\s*(.*)$", line)
@@ -185,18 +300,30 @@ def convert(raw):
             continue
         if line.lstrip().startswith(("^", "|")):                      # tableaux -> lignes de texte
             flush_par()
-            cells = [inline(c) for c in re.split(r"[|^]", line) if inline(c)]
+            row = re.sub(r"\{\{[^}]*\}\}", "", line)              # images d'abord : leur « | » n'est pas une cellule
+            cells = [inline(c) for c in re.split(r"[|^]", row) if inline(c)]
             if cells:
                 items.append(" : ".join(cells))
             continue
         flush_items()
         buf.append(line.strip())
     flush_par(); flush_items()
-    return title, [(s, p) for s, p in sections if p]
+    cleaned = []
+    for heading, pars in sections:
+        out = []
+        for i, p in enumerate(pars):
+            if p is MEDIA:
+                continue
+            nxt = next((q for q in pars[i + 1:]), None)
+            if p.endswith(":") and (nxt is None or nxt is MEDIA):
+                p = dangling_colon(p)       # « … : » suivi d'une image ou de rien : pas de suite, on ferme la phrase
+            out.append(p)
+        cleaned.append((heading, out))
+    return title, [(s, p) for s, p in cleaned if p]
 
 
-def keywords(page, title, sections):
-    cat, extra, _ = PAGES[page]
+def keywords(page, title, sections, pages):
+    cat, extra, _, _ = pages[page]
     words = []
     for w in re.findall(r"[a-z0-9]+", fold(" ".join([title or ""] + [s for s, _ in sections]))):
         if len(w) >= 4 and w not in STOP:
@@ -212,14 +339,18 @@ def keywords(page, title, sections):
     return ", ".join(out)
 
 
-def render(page, src):
+def render(page, src, pages):
     raw = open(src, encoding="utf-8", errors="replace").read()
     title, sections = convert(raw)
     if not sections:
         return None
-    cat, _, mods = PAGES[page]
+    cat, _, mods, owner = pages[page]
     title = title or page.split(":")[-1].replace("_", " ").capitalize()
-    head = ["---", f"titre: {title}", f"mots: {keywords(page, title, sections)}"]
+    if cat == "joueurs":
+        title = f"{title} — construction de {owner}" if owner else f"{title} (joueur du serveur)"
+    elif cat == "lieux" and owner:
+        title = f"{title} — {owner}"
+    head = ["---", f"titre: {title}", f"mots: {keywords(page, title, sections, pages)}"]
     if mods:
         head.append(f"mods: {mods}")
     head.append(f"source: wiki {page}")
@@ -246,21 +377,28 @@ def main():
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     if a.fetch:
-        fetch(PAGES)
+        fetch(list(PAGES) + [PLAYERS_INDEX, SIDEBAR])
+        done = set(PAGES) | {PLAYERS_INDEX, SIDEBAR}
+        for _ in range(2):                   # joueurs et lieux, puis sous-pages (constructions, bâtiments)
+            new = [pg for pg in all_pages() if pg not in done]
+            fetch(new)
+            done.update(new)
+    pages = all_pages()
     if a.check and not os.path.isdir(CACHE):
         print("knowledge-check : cache du wiki absent (.cache/wiki) — vérification ignorée "
               "(python3 tools/build_knowledge.py --fetch pour l'activer)")
         return
 
     outputs, missing = {}, []
-    for page in PAGES:
+    for page in pages:
         src = find_source(page)
         if a.check and src and not src.startswith(CACHE):
             src = None  # --check ne compare qu'avec le cache de référence (.cache/wiki)
         if not src:
-            missing.append(page)
+            if pages[page][0] != "joueurs":  # page de joueur inexistante sur le wiki : normal
+                missing.append(page)
             continue
-        r = render(page, src)
+        r = render(page, src, pages)
         if r:
             cat, name, text = r
             outputs[os.path.join(ROOT, "knowledge", cat, name)] = text
@@ -275,9 +413,12 @@ def main():
                 with open(path, "w", encoding="utf-8") as f:
                     f.write(text)
     # fiches générées dont la page n'est plus dans PAGES (qu'une source soit disponible ou non sur ce poste)
-    expected = {os.path.join(ROOT, "knowledge", PAGES[pg][0], pg.replace(":start", "").replace(":", "_") + ".md")
-                for pg in PAGES}
-    for cat in ("lore", "regles", "tutoriels"):
+    # attendues : les fiches produites, et celles des pages sans source sur ce poste (on ne peut pas en juger) ;
+    # une page qui ne produit plus rien (devenue vide) laisse une orpheline
+    def path_of(pg):
+        return os.path.join(ROOT, "knowledge", pages[pg][0], pg.replace(":start", "").replace(":", "_") + ".md")
+    expected = set(outputs) | {path_of(pg) for pg in missing}
+    for cat in ("lore", "regles", "tutoriels", "joueurs", "lieux"):
         d = os.path.join(ROOT, "knowledge", cat)
         for name in (os.listdir(d) if os.path.isdir(d) else []):
             p = os.path.join(d, name)
