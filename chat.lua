@@ -8,6 +8,10 @@ local M = {}
 local PREFIX = core.colorize("#A020F0", "[Chester]")
 local last_question = {}   -- joueur -> horodatage (s) de la dernière question acceptée
 local pending = {}         -- joueur -> true pendant qu'une requête est en vol
+-- Question de précision en attente : joueur -> { question, answer, at }. Quand Chester a répondu par une question
+-- (ambiguïté : « l'améthyste de quel mod ? »), le message suivant du joueur dans ce délai en est la réponse.
+local followup = {}
+local FOLLOWUP_TTL = 180
 local minute_start, minute_count = 0, 0
 local storage = core.get_mod_storage()
 
@@ -59,21 +63,32 @@ function M.handle(name, raw)
 	last_question[name] = t
 	minute_count = minute_count + 1
 
-	local language = lang.detect(question, name)
-	local ctx, found = context.build(question)
+	-- suite d'une question de précision : on cherche avec la question de départ + la précision du joueur
+	local prev = followup[name]
+	followup[name] = nil
+	if prev and t - prev.at > FOLLOWUP_TTL then prev = nil end
+	local search = prev and (prev.question .. " " .. question) or question
+	local history = prev and { { role = "user", content = prev.question }, { role = "assistant", content = prev.answer } }
+
+	local language = lang.detect(search, name)
+	local ctx, found = context.build(search)
 	if not llm.available() then return fallback(found) end
 
 	pending[name] = true
 	M.say_all(S("Un instant, je réfléchis..."))
-	llm.ask(context.system_prompt(language, ctx), question, function(ok, answer)
+	llm.ask(context.system_prompt(language, ctx, { followup = prev ~= nil }), question, function(ok, answer)
 		pending[name] = nil
 		if ok then
 			M.say_all(answer)
 			core.log("action", ("[chester] réponse (%s) à %s"):format(language, name))
+			-- une seule précision par question : pas de nouvelle attente après une réponse à une précision
+			if not prev and answer:match("%?%s*$") then
+				followup[name] = { question = question, answer = answer, at = now() }
+			end
 		else
 			fallback(found)
 		end
-	end)
+	end, history)
 end
 
 -- Chat : « chester <question> », « Chester, … », « chester: … »
@@ -118,7 +133,7 @@ end)
 
 core.register_on_leaveplayer(function(player)
 	local name = player:get_player_name()
-	last_question[name], pending[name] = nil, nil
+	last_question[name], pending[name], followup[name] = nil, nil, nil
 end)
 
 return M

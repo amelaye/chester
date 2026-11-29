@@ -21,6 +21,7 @@ chester.context = load("context")
 chester.llm = load("llm")
 chester.llm.init(http)
 chester.chat = load("chat")
+chester.guide = load("guide")
 chester.npc = load("npc")
 
 chester.knowledge.load(modpath .. "/knowledge")

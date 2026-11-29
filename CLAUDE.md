@@ -80,6 +80,8 @@ chester/
   `local S = core.get_translator("chester")`, traduits dans `locale/chester.en.tr` ; jamais de texte joueur en dur
   sans `S()`.
 - Réponses aux questions : **publiques** (`chat_send_all`) ; aide, accueil et anti-spam : privés.
+- Ambiguïté : le modèle peut répondre par une question de précision (publique) ; la réponse suivante du joueur, dans
+  les 3 minutes, en est la suite (une seule précision par question, un seul appel Groq par message).
 - Coups au PNJ : comptés via `do_punch` (un par seconde au plus), avertissements puis expulsion au 10e.
 - Journaux : `core.log("action"|"warning"|"error", "[chester] …")`. Ne jamais journaliser la clé API.
 - Réglages : préfixe `chester_` (ex. `chester_groq_model`), documentés dans `settingtypes.txt`.

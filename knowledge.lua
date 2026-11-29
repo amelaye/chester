@@ -71,6 +71,7 @@ function M.load(dir)
 				end
 				if fiche and #fiche.paragraphs > 0 and not secret then
 					table.insert(M.fiches, fiche)
+					fiche.id = #M.fiches
 					M.fiche_index:add(fiche, { { fiche.title, 2 }, { fiche.words, 1 }, { fiche.headings, 0.5 } })
 					for i, p in ipairs(fiche.paragraphs) do
 						p.rank = i
@@ -153,6 +154,63 @@ function M.find(question, opts)
 		end
 	end
 	return out
+end
+
+-- Un mot de la phrase correspond-il à l'un des termes (à une lettre près : « amethyst » / « améthystes ») ?
+local function matches(w, terms)
+	if terms[w] then return true end
+	for t in pairs(terms) do
+		if #t >= 5 and chester.text.distance(w, t, 1) <= 1 then return true end
+	end
+	return false
+end
+
+-- Première phrase d'une fiche qui contient l'un des termes (formes normalisées), ou nil.
+local function sentence_with(fiche, terms)
+	for _, p in ipairs(fiche.paragraphs) do
+		for sentence in (p.text .. " "):gmatch("[^.!?]+[.!?]?%s") do
+			for _, w in ipairs(chester.text.terms(sentence, chester.text.CRAFT_WORDS)) do
+				if matches(w, terms) then
+					sentence = sentence:gsub("^%s+", ""):gsub("%s+$", "")
+					return chester.text.utf8_cut(sentence, 260)
+				end
+			end
+		end
+	end
+end
+
+--- Autres fiches qui parlent du même mot, absentes du contexte : une phrase chacune, pour que le modèle voie qu'un
+--- nom désigne plusieurs choses (l'améthyste des géodes, des anneaux, des cavernes) et puisse demander laquelle.
+--- Seulement pour les questions courtes (1 ou 2 mots significatifs), où l'ambiguïté se pose.
+--- { { fiche = f, text = phrase }, … } (au plus `max`, 3 par défaut).
+function M.others(question, found, max)
+	if not M.par_index then return {} end
+	local groups = M.par_index:query(question)
+	local fq = M.fiche_index:query(question)
+	if #groups == 0 or #groups > 2 or #fq == 0 then return {} end
+	local terms = {}
+	for _, g in ipairs(groups) do
+		for t in pairs(g.alts) do terms[t] = true end
+	end
+	local shown, out = {}, {}
+	for _, e in ipairs(found) do shown[e.paragraph.fiche] = true end
+	for _, r in ipairs(M.fiche_index:search(fq)) do
+		if #out >= (max or 3) then break end
+		local f = r.doc.payload
+		if not shown[f] and r.matched >= #fq and f.category ~= "joueurs" then
+			local sentence = sentence_with(f, terms)
+			if sentence then
+				out[#out + 1] = { fiche = f, text = sentence }
+				shown[f] = true
+			end
+		end
+	end
+	return out
+end
+
+--- Libellé d'une catégorie (« Lore (fiction) », « Mod », « Lieu »…).
+function M.category_label(cat)
+	return CATEGORY_LABEL[cat] or cat
 end
 
 --- Étiquette d'un paragraphe pour le contexte : « [Lore (fiction) — Village Beauvallon › Les constructions] ».

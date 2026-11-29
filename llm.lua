@@ -22,16 +22,18 @@ function M.available()
 end
 
 --- Envoie une question. callback(true, réponse_nettoyée) ou callback(false, raison).
-function M.ask(system, question, callback)
+--- history (facultatif) : échange précédent { { role = "user"|"assistant", content = … }, … } placé avant la question
+--- (suite d'une question de précision de Chester).
+function M.ask(system, question, callback, history)
 	if not M.available() then return callback(false, "indisponible") end
+	local messages = { { role = "system", content = system } }
+	for _, m in ipairs(history or {}) do messages[#messages + 1] = { role = m.role, content = m.content } end
+	messages[#messages + 1] = { role = "user", content = question }
 	local body = core.write_json({
 		model = config.groq_model,
 		max_tokens = config.max_tokens,
 		temperature = 0.3,
-		messages = {
-			{ role = "system", content = system },
-			{ role = "user", content = question },
-		},
+		messages = messages,
 	})
 	http.fetch({
 		url = config.groq_url,

@@ -35,6 +35,13 @@ Plus d'API PHP ni de PostgreSQL. Groq reste le rédacteur des réponses (un seul
 - 2026-11-29 — Verbes à particule anglais faits de deux mots vides regroupés à la lecture (« get on » → board,
   « get off » → alight) : sinon « how do I get on a train » se réduit à « train ».
 - 2026-11-29 — Seuil relatif du registre 0,45 → 0,40 (le seau vide à 0,42 du seau d'eau) : 316/316, prompt +12 car.
+- 2026-11-29 — Question de précision : en cas d'ambiguïté réelle (un même nom pour des choses différentes dans
+  plusieurs mods : améthyste des géodes, des anneaux, des cavernes), le modèle demande lequel ; Chester garde la
+  question 3 min par joueur, et la réponse suivante (« celui des géodes ») relance la recherche sur départ +
+  précision, avec l'échange précédent transmis au modèle. Une seule précision par question (pas de boucle), un seul
+  appel Groq par message. Contexte : rubrique « AUSSI DANS D'AUTRES FICHES » (une phrase par fiche, 3 au plus, questions
+  de 1 ou 2 mots seulement) pour que le modèle voie l'ambiguïté. Le modèle juge : « porte » (même sujet) -> réponse
+  directe.
 - 2026-11-29 — Chester est installé avant Awards et minerland_quests : aucune fiche ne parle de quête.
 - 2026-11-29 — Mods sans source dans l'audit : sources publiques ContentDB (docs/mod_sources.txt,
   tools/fetch_mod_sources.py, .cache/mods_src/) — dernière version publiée, peut différer un peu du serveur.

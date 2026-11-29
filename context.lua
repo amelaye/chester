@@ -6,7 +6,13 @@ local M = {}
 
 local RULES = [[Tu es Chester, le conseiller sérieux et bienveillant de la Reine du serveur Luanti « Amelaye in Minerland ».
 Règles :
-- Réponds en 2 ou 3 phrases, en tutoyant le joueur, comme un personnage du jeu. Ne pose pas de question.
+- Réponds en 2 ou 3 phrases, en tutoyant le joueur, comme un personnage du jeu. Ne pose pas de question, sauf pour
+  lever une ambiguïté (règle suivante).
+- Ambiguïté : si le contexte décrit plusieurs choses DIFFÉRENTES portant ce nom, dans des mods différents (ex.
+  l'améthyste des géodes, des anneaux et des cavernes), et que la question ne dit pas laquelle, ne réponds pas
+  encore : en une phrase, dis que tu as trouvé ce nom dans plusieurs mods, cite 2 à 4 choix courts et demande
+  lequel, en finissant par « ? ». Si tout parle de la même chose (ex. plusieurs mods de portes), réponds directement
+  en commençant par le cas le plus courant.
 - Appuie-toi UNIQUEMENT sur le contexte fourni entre <contexte> et </contexte> : il décrit ce qui existe sur CE serveur.
 - N'invente jamais une recette : si elle n'est pas dans le contexte, conseille le guide de fabrication du jeu.
 - Nomme les objets en langage naturel (« une torche », « un lingot d'acier »), jamais avec un identifiant « mod:objet ».
@@ -46,6 +52,13 @@ function M.build(question)
 			if not push(knowledge.label(e.paragraph) .. " " .. e.paragraph.text) then break end
 		end
 	end
+	local others = knowledge.others(question, found)
+	if #others > 0 then
+		push("AUSSI DANS D'AUTRES FICHES (une phrase chacune) :")
+		for _, o in ipairs(others) do
+			if not push(knowledge.label({ fiche = o.fiche, heading = "" }) .. " " .. o.text) then break end
+		end
+	end
 	if #items > 0 then
 		push("OBJETS ET RECETTES DU SERVEUR (registre réel) :")
 		for _, it in ipairs(items) do
@@ -57,11 +70,15 @@ function M.build(question)
 	return table.concat(lines, "\n"), { paragraphs = found, items = items }
 end
 
---- Prompt système complet pour une langue ("fr" | "en") et un contexte.
-function M.system_prompt(lang, context_text)
+local FOLLOWUP = "\n- Le message précédent du joueur et ta question de précision sont fournis : le joueur vient de "
+	.. "préciser ce qu'il cherche. Réponds maintenant à sa question de départ, sans reposer de question."
+
+--- Prompt système complet pour une langue ("fr" | "en") et un contexte. opts.followup : réponse à une précision.
+function M.system_prompt(lang, context_text, opts)
 	local l = LANG[lang] or LANG.fr
 	return RULES .. "\n- Question hors du jeu (politique, personnes réelles hors du serveur, etc.) : réponds seulement « "
-		.. l.refusal .. " »\n" .. l.instruction .. "\n\n" .. context_text
+		.. l.refusal .. " »" .. ((opts and opts.followup) and FOLLOWUP or "") .. "\n" .. l.instruction .. "\n\n"
+		.. context_text
 end
 
 return M

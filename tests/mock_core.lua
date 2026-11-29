@@ -189,6 +189,19 @@ function Mock.new(opts)
 		return { lang_code = env.player_lang[name] or "" }
 	end
 	function core.formspec_escape(s) return (s:gsub("[%[%];,\\]", "\\%0")) end
+	function core.hypertext_escape(s) return (s:gsub("[\\<>]", { ["\\"] = "\\\\", ["<"] = "\\<", [">"] = "\\>" })) end
+	-- Formspecs : core.show_formspec est mémorisé (env.formspecs[joueur] = { name, spec }) ; env:fields(...) simule
+	-- l'envoi de champs par le client.
+	env.formspecs = {}
+	core.registered_on_player_receive_fields = {}
+	function core.show_formspec(name, formname, spec) env.formspecs[name] = { name = formname, spec = spec } end
+	function core.register_on_player_receive_fields(f) table.insert(core.registered_on_player_receive_fields, f) end
+	function core.register_craftitem(name, def)
+		def.name = name
+		core.registered_craftitems[name] = def
+		core.registered_items[name] = def
+	end
+	function core.get_node(_) return { name = "air" } end
 	function core.get_us_time() return math.floor(env.time * 1e6) end
 	return env
 end
@@ -263,9 +276,35 @@ function Mock:join(name, control)
 		get_pos = function() return { x = 0, y = 0, z = 0 } end,
 		get_look_dir = function() return { x = 0, y = 0, z = 1 } end,
 	}
+	-- inventaire « main » simplifié : liste de noms d'objets, taille env.inv_size (32 par défaut)
+	local main = {}
+	player._main = main
+	player.get_inventory = function()
+		return {
+			contains_item = function(_, list, item) for _, it in ipairs(main) do if it == item then return true end end
+				return false end,
+			room_for_item = function() return #main < (env.inv_size or 32) end,
+			add_item = function(_, list, item) if #main < (env.inv_size or 32) then main[#main + 1] = item end end,
+		}
+	end
 	self.players[name] = player
 	for _, f in ipairs(self.core.registered_on_joinplayers) do f(player, nil) end
 	return player, env
+end
+
+-- Le client envoie des champs de formspec (ex. { q = "trains", search = "" }).
+function Mock:fields(name, formname, fields)
+	for _, f in ipairs(self.core.registered_on_player_receive_fields) do
+		if f(self.players[name], formname, fields) then return true end
+	end
+	return false
+end
+
+function Mock:leave(name)
+	local player = self.players[name]
+	if not player then return end
+	for _, f in ipairs(self.core.registered_on_leaveplayers) do f(player, false) end
+	self.players[name] = nil
 end
 
 -- Ajoute une entité Lua visible par get_objects_inside_radius (ex. le PNJ Chester).
