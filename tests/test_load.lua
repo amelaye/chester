@@ -35,7 +35,7 @@ T.describe("questions", function()
 		local last = reqs[#reqs]
 		T.eq(last.req.method, "POST")
 		T.contains(table.concat(last.req.extra_headers, "\n"), "Authorization: Bearer test-key")
-		T.eq(last.body.model, "llama-3.3-70b-versatile", "modèle par défaut")
+		T.eq(last.body.model, "openai/gpt-oss-120b", "modèle par défaut (llama-3.3 retiré par Groq en 2026)")
 	end)
 
 	T.it("le contexte injecté contient la recette demandée", function()
@@ -74,6 +74,31 @@ T.describe("questions", function()
 			if m.plain:find("Oups", 1, true) or m.plain:find("Desole", 1, true) then found = true end
 		end
 		T.ok(found, "excuse publiée")
+	end)
+
+	T.it("requête refusée par Groq (400) : sa raison est journalisée, nettoyée et tronquée", function()
+		local reason = "The model `groq/compound-mini` has been decommissioned.\n\27(c@#ff0000)" .. ("x"):rep(400)
+		local env = T.env({ groq = function()
+			return { code = 400, data = '{"error":{"message":"' .. reason .. '","type":"invalid_request_error"}}' }
+		end })
+		env:say("alice", "chester bonjour")
+		env:step(2)
+		local logs = env:logs_matching("Groq : échec (code 400) : The model `groq/compound-mini` has been decommissioned")
+		T.eq(#logs, 1, "raison de Groq dans le journal")
+		T.not_contains(logs[1].text, "\27", "séquences d'échappement retirées")
+		T.not_contains(logs[1].text, "\n", "pas de saut de ligne")
+		T.ok(#logs[1].text < 320, "raison tronquée")
+		T.not_contains(logs[1].text, "test-key", "jamais la clé")
+	end)
+
+	T.it("réponse vide faute de tokens (réflexion trop longue) : signalée dans le journal", function()
+		local env = T.env({ groq = function()
+			return { code = 200, data = '{"choices":[{"message":{"role":"assistant","content":""},'
+				.. '"finish_reason":"length"}]}' }
+		end })
+		env:say("alice", "chester bonjour")
+		env:step(2)
+		T.eq(#env:logs_matching("réponse vide (tokens épuisés : augmenter chester_max_tokens)"), 1)
 	end)
 
 	T.it("« chester » seul : invitation à poser une question", function()

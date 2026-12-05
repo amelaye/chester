@@ -28,7 +28,7 @@ local http = core.request_http_api()   -- UNIQUEMENT au chargement, dans le corp
 -- nil si chester n'est pas dans secure.http_mods : le signaler (core.log("error", …)) et désactiver le LLM
 http.fetch({
 	url = url, method = "POST", timeout = 15,          -- secondes ; le moteur abandonne au-delà
-	post_data = core.write_json(body),                  -- inclure max_tokens DANS la table, pas par gsub
+	post_data = body,   -- JSON ; core.write_json écrit TOUT nombre en décimal (300 -> 300.0) : entiers à la main
 	extra_headers = { "Content-Type: application/json", "Authorization: Bearer " .. key },
 }, function(res)                                        -- appelé plus tard, dans le thread principal
 	-- res.succeeded (bool), res.code (HTTP), res.data (texte), res.timeout (bool)

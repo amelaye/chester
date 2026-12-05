@@ -23,7 +23,8 @@ description: Préparer une livraison de chester (vérifications, archive, notes 
    ```
    secure.http_mods = chester          # ajouter à la liste existante, séparée par des virgules
    chester_groq_api_key = …            # clé Groq ; le fichier doit rester lisible par le seul compte du serveur
-   # chester_groq_model = llama-3.3-70b-versatile
+   # chester_groq_model = openai/gpt-oss-120b   # défaut ; un modèle retiré par Groq (llama-3.3-70b-versatile,
+   #                                             # groq/compound-mini…) fait échouer chaque requête (code 400)
    ```
    Retirer `chester` de `secure.trusted_mods` s'il y figure (inutile, dangereux).
 4. Redémarrer le serveur ; vérifier le journal : ligne `[chester] … chargé`, aucune erreur `[chester]`.

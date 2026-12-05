@@ -90,6 +90,8 @@ def check(ok, label):
 check(len(reqs) == 4, f"{len(reqs)} requête(s) reçue(s) pour 4 questions transmises")
 check(all(r["valid_json"] for r in reqs), "corps JSON valides")
 check(all(r["auth"].startswith("Bearer itest") for r in reqs), "clé API transmise")
+check(all(type(r.get("max_completion_tokens")) is int for r in reqs), "budget de tokens envoyé en entier (max_completion_tokens)")
+check(all(r.get("reasoning_effort") == "low" for r in reqs if "gpt-oss" in (r.get("model") or "")), "modèle gpt-oss : réflexion courte demandée")
 torch = [r for r in reqs if any("torche" in (m.get("content") or "") for m in (r["messages"] or []) if m["role"] == "user")]
 sysmsg = lambda r: " ".join(m["content"] for m in r["messages"] if m["role"] == "system")
 check(len(torch) == 1, f"question « torche » : un seul appel Groq ({len(torch)})")

@@ -18,7 +18,7 @@ end
 return {
 	hidden_mods = set_of(s:get("chester_hidden_mods") or "friandises,paleocave"),
 	groq_url = s:get("chester_groq_url") or "https://api.groq.com/openai/v1/chat/completions",
-	groq_model = s:get("chester_groq_model") or "llama-3.3-70b-versatile",
+	groq_model = s:get("chester_groq_model") or "openai/gpt-oss-120b",
 	groq_api_key = s:get("chester_groq_api_key") or "",
 	groq_timeout = num("chester_groq_timeout", 15, 3, 60),
 	max_tokens = num("chester_max_tokens", 300, 50, 1000),

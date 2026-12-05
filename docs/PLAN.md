@@ -70,6 +70,13 @@ Plus d'API PHP ni de PostgreSQL. Groq reste le rédacteur des réponses (un seul
   atteindre 60 % du meilleur score ; la fiche en tête fournit 4 paragraphes. Bonus de fiche des paragraphes porté de
   0,5 à 1,0. (« profondeur des dimants » ramenait le Nautilus et la mine publique ; un critère par écart de score
   écartait à tort l'agriculture ou l'établi X-Decor.)
+- 2026-12-05 — Groq : premier essai réel de la v16 par l'administratrice, chaque question échoue (code 400) avec
+  `chester_groq_model = groq/compound-mini`, modèle retiré par Groq le 21/09/2026 (llama-3.3-70b-versatile, l'ancien
+  défaut, l'est depuis le 16/08/2026). Défaut : `openai/gpt-oss-120b` (remplaçant recommandé par Groq) ; corps de la
+  requête : budget en entier (`core.write_json` écrivait `300.0`) sous `max_completion_tokens` (`max_tokens` est
+  déprécié) ; gpt-oss : `reasoning_effort` « low » et 500 tokens réservés à la réflexion ; la raison d'un refus
+  donnée par Groq est journalisée. Le faux Groq refuse désormais un budget non entier et un `reasoning_effort` non
+  pris en charge.
 - 2026-12-05 — Guide de Chester (demande de l'administratrice) : plus d'objet donné par le PNJ ; le guide s'ouvre
   **seulement** par un bouton d'Unified Inventory (comme le livre d'animalworld) — ni commande, ni clic sur Chester
   (refusés) — sur une couverture générée (tools/make_textures.py : buste de Chester tiré de son skin, médaillon

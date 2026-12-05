@@ -2,7 +2,8 @@
 """Faux serveur Groq (API compatible OpenAI /v1/chat/completions) pour tester chester sans clé ni réseau.
 
 - Écoute sur 127.0.0.1 uniquement.
-- Journalise chaque requête reçue en JSON Lines (--log) : modèle, messages (prompt système compris), max_tokens,
+- Journalise chaque requête reçue en JSON Lines (--log) : modèle, messages (prompt système compris), budget de
+  tokens, effort de réflexion,
   en-tête Authorization masqué. C'est le moyen de vérifier le CONTEXTE réellement injecté par chester.
 - Réponses déterministes :
     * prompt système de détection des mods (contient --mods-marker) -> --mods (défaut « default ») ;
@@ -11,6 +12,8 @@
     * question contenant FAKE_INJECTION -> réponse contenant une séquence de couleur et des sauts de ligne ;
     * sinon -> --reply, suivi de « (fake_groq #N) ».
 - Clé absente ou vide -> HTTP 401 (comme le vrai service).
+- Strict comme une vraie API : budget de tokens non entier (« 300.0 », ce que produit core.write_json) -> HTTP 400 ;
+  reasoning_effort hors de ce que le modèle accepte (gpt-oss : low, medium, high ; rien pour les autres) -> 400.
 - Aucune dépendance hors bibliothèque standard. Arrêt : Ctrl-C ou SIGTERM.
 
 Usage : python3 -I tools/fake_groq.py --port 8099 --log tests/_tmp/fake_groq.jsonl
@@ -70,6 +73,8 @@ def make_handler(args):
                 "raw": None if req is not None else raw[:2000],
                 "model": (req or {}).get("model"),
                 "max_tokens": (req or {}).get("max_tokens"),
+                "max_completion_tokens": (req or {}).get("max_completion_tokens"),
+                "reasoning_effort": (req or {}).get("reasoning_effort"),
                 "messages": (req or {}).get("messages"),
             }
             if args.log:
@@ -83,6 +88,15 @@ def make_handler(args):
             # comme le vrai Groq : clé absente ou vide -> 401
             if not auth.startswith("Bearer ") or not auth[len("Bearer "):].strip():
                 return self._send(401, {"error": {"message": "Invalid API Key"}})
+            for key in ("max_tokens", "max_completion_tokens"):
+                v = req.get(key)
+                if v is not None and (isinstance(v, bool) or not isinstance(v, int)):
+                    return self._send(400, {"error": {"message": f"'{key}' : value must be an integer (got {v!r})",
+                                                      "type": "invalid_request_error"}})
+            effort = req.get("reasoning_effort")
+            if effort is not None and ("gpt-oss" not in str(req.get("model")) or effort not in ("low", "medium", "high")):
+                return self._send(400, {"error": {"message": f"reasoning_effort {effort!r} is not supported by this model",
+                                                  "type": "invalid_request_error"}})
 
             messages = req.get("messages") or []
             system = " ".join(m.get("content", "") for m in messages if m.get("role") == "system")

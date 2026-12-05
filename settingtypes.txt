@@ -6,13 +6,16 @@ chester_groq_api_key (Clé API Groq) string
 # Adresse de l'API compatible OpenAI (chat/completions).
 chester_groq_url (URL de l'API) string https://api.groq.com/openai/v1/chat/completions
 
-# Modèle utilisé pour rédiger les réponses.
-chester_groq_model (Modèle) string llama-3.3-70b-versatile
+# Modèle utilisé pour rédiger les réponses (liste : console.groq.com/docs/models). Un modèle retiré par Groq
+# fait échouer chaque requête (code 400) : llama-3.3-70b-versatile et groq/compound-mini le sont depuis 2026.
+# Les modèles gpt-oss réfléchissent avant de répondre : chester leur demande une réflexion courte et leur
+# réserve des tokens en plus de chester_max_tokens.
+chester_groq_model (Modèle) string openai/gpt-oss-120b
 
 # Délai maximal d'une requête au modèle, en secondes.
 chester_groq_timeout (Délai Groq) int 15 3 60
 
-# Longueur maximale de la réponse générée, en tokens.
+# Longueur maximale de la réponse générée, en tokens (hors réflexion des modèles gpt-oss).
 chester_max_tokens (Tokens maximum par réponse) int 300 50 1000
 
 # Longueur maximale d'une question envoyée au modèle, en caractères (au-delà, elle est tronquée).

@@ -8,15 +8,25 @@ description: Contrat de l'appel au modèle (Groq, API compatible OpenAI) dans ch
 ## Requête
 `POST {chester_groq_url}` (défaut `https://api.groq.com/openai/v1/chat/completions`)
 ```json
-{ "model": "llama-3.3-70b-versatile", "max_tokens": 300, "temperature": 0.3,
+{ "model": "openai/gpt-oss-120b", "max_completion_tokens": 800, "temperature": 0.3,
   "messages": [ {"role": "system", "content": "<persona + règles>\n\n<contexte>"},
-                {"role": "user", "content": "<question nettoyée et tronquée>"} ] }
+                {"role": "user", "content": "<question nettoyée et tronquée>"} ],
+  "reasoning_effort": "low" }
 ```
 En-têtes : `Content-Type: application/json`, `Authorization: Bearer <chester_groq_api_key>`.
-Construire la table entière puis `core.write_json` (pas de `gsub` sur le JSON). Réglages : `chester_groq_url`,
-`chester_groq_model`, `chester_groq_api_key` (+ à ajouter : délai, max_tokens, limites).
-Réponse : `choices[1].message.content`. Erreurs : 401 (clé), 429 (quota : attendre, ne pas réessayer en boucle),
-5xx, délai → message d'excuse en jeu + repli.
+Corps construit par `llm.body()` : **les nombres à la main** (`core.write_json` écrit tout nombre Lua en décimal,
+`300.0`, alors que l'API attend des entiers), le texte (modèle, messages) par `core.write_json` ; jamais de `gsub`
+sur le JSON. `max_tokens` est déprécié par Groq : utiliser `max_completion_tokens`.
+Modèles gpt-oss (raisonnement) : `reasoning_effort` « low » et 500 tokens réservés à la réflexion en plus de
+`chester_max_tokens` (la réflexion est décomptée du budget : sans marge, réponse vide, `finish_reason` « length »).
+Ne pas envoyer `reasoning_effort` à un autre modèle (400). Le texte de la réflexion n'est jamais affiché.
+Modèles **retirés** par Groq (chaque requête échoue, code 400) : `llama-3.3-70b-versatile`, `llama-3.1-8b-instant`
+(16/08/2026), `groq/compound`, `groq/compound-mini` (21/09/2026) ; liste à jour : console.groq.com/docs/deprecations.
+Réglages : `chester_groq_url`, `chester_groq_model`, `chester_groq_api_key`, `chester_groq_timeout`,
+`chester_max_tokens`.
+Réponse : `choices[1].message.content`. Erreurs : 400 (requête refusée : modèle retiré, paramètre invalide — la raison
+donnée par Groq est journalisée), 401 (clé), 429 (quota : attendre, ne pas réessayer en boucle), 5xx, délai →
+message d'excuse en jeu + repli.
 
 ## Un seul appel par question
 Le contexte est construit **localement** (index de connaissances + registre + quêtes) avant l'appel. Plus de

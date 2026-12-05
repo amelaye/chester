@@ -86,12 +86,22 @@ T.describe("appels réseau", function()
 		end
 	end)
 
-	T.it("B15 max_tokens fait partie du corps JSON (pas de retouche par gsub)", function()
+	T.it("B15 budget de tokens écrit en entier (core.write_json écrirait 300.0), réflexion courte pour gpt-oss", function()
 		local env = T.env()
 		env:say("alice", "chester torche")
 		env:step(1)
 		local _, reqs = prompt_of_last(env)
-		T.eq(reqs[1].body.max_tokens, 300)
+		local raw = reqs[1].req.post_data
+		T.contains(raw, '"max_completion_tokens":800,', "300 pour la réponse + 500 pour la réflexion, entier")
+		T.contains(raw, '"reasoning_effort":"low"', "modèle gpt-oss : réflexion courte")
+		T.eq(reqs[1].body.max_tokens, nil, "max_tokens (déprécié) n'est plus envoyé")
+		local llama = T.env({ settings = { chester_groq_url = "http://fake-groq/v1/chat/completions",
+			chester_groq_api_key = "test-key", chester_groq_model = "llama-3.3-70b-versatile" } })
+		llama:say("alice", "chester torche")
+		llama:step(1)
+		local _, lreqs = prompt_of_last(llama)
+		T.contains(lreqs[1].req.post_data, '"max_completion_tokens":300,', "autre modèle : pas de marge")
+		T.not_contains(lreqs[1].req.post_data, "reasoning_effort", "autre modèle : pas d'effort de réflexion")
 	end)
 end)
 

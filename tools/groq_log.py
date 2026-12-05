@@ -27,8 +27,9 @@ def main():
         msgs = e.get("messages") or []
         system = "\n".join(m.get("content", "") for m in msgs if m.get("role") == "system")
         user = "\n".join(m.get("content", "") for m in msgs if m.get("role") == "user")
-        print(f"=== requête #{e['n']}  modèle={e.get('model')}  max_tokens={e.get('max_tokens')}  "
-              f"auth={e.get('auth')!r}  json_valide={e.get('valid_json')}")
+        tokens = e.get("max_completion_tokens", e.get("max_tokens"))
+        print(f"=== requête #{e['n']}  modèle={e.get('model')}  tokens={tokens}  "
+              f"réflexion={e.get('reasoning_effort')}  auth={e.get('auth')!r}  json_valide={e.get('valid_json')}")
         print(f"--- question : {user}")
         print(f"--- prompt système : {len(system)} caractères (~{len(system) // 4} tokens)")
         if full:
