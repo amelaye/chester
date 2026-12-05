@@ -70,6 +70,17 @@ Plus d'API PHP ni de PostgreSQL. Groq reste le rédacteur des réponses (un seul
   atteindre 60 % du meilleur score ; la fiche en tête fournit 4 paragraphes. Bonus de fiche des paragraphes porté de
   0,5 à 1,0. (« profondeur des dimants » ramenait le Nautilus et la mine publique ; un critère par écart de score
   écartait à tort l'agriculture ou l'établi X-Decor.)
+- 2026-12-05 — Guide de Chester (demande de l'administratrice) : plus d'objet donné par le PNJ ; le guide s'ouvre
+  **seulement** par un bouton d'Unified Inventory (comme le livre d'animalworld) — ni commande, ni clic sur Chester
+  (refusés) — sur une couverture générée (tools/make_textures.py : buste de Chester tiré de son skin, médaillon
+  lauré, sans couronne, titre en lettres pixel, version anglaise pour les clients anglais) ; l'icône du guide (livre
+  au visage de Chester) ramène à la couverture. L'objet `chester:guide` n'a jamais été livré : retiré sans alias.
+- 2026-12-05 — Joueurs (tools/build_knowledge.py) : fiche « Les bâtisseurs de Minerland » tirée de
+  utilisateurs:start (repères du wiki : astérisque = plus actifs, gras = remarquables, italique = juste une maison ;
+  joueurs sans page compris) ; sous-pages suivies jusqu'au bout, y compris celles en `:start` (Hôtel-Resort Banoï) ;
+  pages faites de photos : leurs intertitres deviennent « Constructions présentées en photo » (Onyx, Ted, Naj…) ;
+  page d'Amelaye rangée en joueurs (plus en lore) avec le fait confirmé en tête (`CONFIRMED`).
+  63 → 85 fiches de joueurs.
 - 2026-11-26 — Outillage : tests simulés (mock LuaJIT) + intégration dans un vrai serveur headless avec faux Groq ;
   serveur de dev headless piloté sans client (`tools/server.sh ask`). Moteur de référence : 5.15.1 (production).
 
@@ -159,6 +170,10 @@ Cocher quand le test correspondant est passé de `known_bug` à `it`. Les lignes
 - 2026-11-29 — church et everness : tous les sous-mods activés ; plantlife : sans importance pour Chester.
 - 2026-11-29 — Boussole de la mort : l'administratrice ne la connaît pas ; ses os viennent de la terre (bonemeal).
 - 2026-11-29 — Carte en mapgen v7 : les profondeurs des minerais de minetest_game (tous mapgens sauf v6) valent.
+- 2026-12-05 — amelaye est la Reine de Minerland et l'administratrice du serveur (fiche joueurs/utilisateurs_amelaye).
+- 2026-12-05 — animalworld : version de l'administratrice (`../animalworld`, branche for-aim) avec
+  `animalworld.dangerous_animals = animal` : les animaux dangereux s'apprivoisent (4 repas selon leur régime) ;
+  sauvages, ils attaquent toujours les joueurs proches. Livre « Les Animaux de Minerland » (/animaux).
 
 ## À confirmer (administratrice) — signalé par les fiches de mods du 2026-11-27
 - **Wiki à corriger (contradiction avec les réglages confirmés)** : la page commencer:start dit qu'on réapparaît

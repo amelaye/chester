@@ -55,12 +55,25 @@ PLACE_WORDS = {   # mots en plus pour quelques lieux (FR + EN)
 }
 
 PLAYERS_INDEX = "utilisateurs:start"
-PLAYERS_SKIP = {"utilisateurs:amelaye:start"}   # déjà dans PAGES (lore, mots-clés propres)
+PLAYERS_SKIP = {"utilisateurs:amelaye:start"}   # déjà dans PAGES (mots-clés et titre propres)
+PLAYERS_WORDS = ("liste, list, tous, all, actif, actifs, active, nombre, beaucoup, most, principaux, main, "
+                 "connus, famous, remarquable, notable, combien, how many")
+
+# Faits confirmés par l'administratrice, placés en tête de la fiche de la page : page -> (titre, texte, source)
+CONFIRMED = {
+    "utilisateurs:amelaye:start": (
+        "amelaye, la Reine de Minerland (administratrice du serveur)",
+        "amelaye est la Reine de Minerland et l'administratrice du serveur Amelaye in Minerland : c'est elle qui "
+        "l'héberge, met à jour le serveur et les mods et attribue les privilèges.",
+        "administratrice, 2026-12-05"),
+}
 
 # page wiki -> (catégorie, mots en plus FR + EN, mods liés)
 PAGES = {
     "lore": ("lore", "putsch, punition, divine, dieux, gods, armure violette, purple armor, chats, cats", ""),
-    "utilisateurs:amelaye:start": ("lore", "amelaye, reine, queen, administratrice, admin, fondatrice, founder", ""),
+    "utilisateurs:amelaye:start": ("joueurs", "amelaye, reine, queen, souveraine, royaume, kingdom, minerland, "
+                                              "administratrice, administrateur, admin, administrator, hebergeuse, "
+                                              "host, fondatrice, founder, chef, boss, proprietaire, owner", ""),
     "moderateurs": ("regles", "moderateur, moderateurs, moderator, moderators, staff, equipe, team", ""),
     "regles:start": ("regles", "", ""),
     "regles:comportement": ("regles", "comportement, behavior, behaviour, politesse, polite, insulte, insult, vol, "
@@ -152,15 +165,22 @@ def player_pages():
         parents.append((page, name))
         if page not in PLAYERS_SKIP:
             out[page] = ("joueurs", name_variants(name), "", None)
-    for page, name in parents:              # sous-pages : constructions liées depuis la page du joueur
+    # sous-pages : constructions liées depuis la page du joueur, puis depuis ces sous-pages (ex. un hôtel en
+    # utilisateurs:amelaye:banoi:start et ses propres pages), toujours dans l'espace utilisateurs:<joueur>:
+    queue, seen = list(parents), {p for p, _ in parents}
+    while queue:
+        page, name = queue.pop(0)
         src = find_source(page)
         if not src:
             continue
         ns = ":".join(page.split(":")[:2]) + ":"
+        root = {ns[:-1], ns + "start"}      # la page du joueur elle-même, sous ses deux noms
         for link in re.findall(r"\[\[(utilisateurs:[^\]|#]+)", open(src, encoding="utf-8", errors="replace").read()):
             link = link.strip().lower()
-            if link.startswith(ns) and link != page and link not in PAGES and not link.endswith(":start"):
-                out.setdefault(link, ("joueurs", name_variants(name), "", name))
+            if link.startswith(ns) and link not in seen and link not in root and link not in PAGES:
+                seen.add(link)
+                out[link] = ("joueurs", name_variants(name), "", name)
+                queue.append((link, name))
     return out
 
 
@@ -195,8 +215,52 @@ def place_pages():
 def all_pages():
     pages = place_pages()
     pages.update(player_pages())
+    pages[PLAYERS_INDEX] = ("joueurs", PLAYERS_WORDS, "", None)
     pages.update((k, v + (None,)) for k, v in PAGES.items())   # PAGES a toujours le dernier mot
     return pages
+
+
+def players_overview(raw):
+    """Page utilisateurs:start -> fiche « bâtisseurs », groupés selon les repères du wiki : astérisque = les plus
+    actifs, gras = constructions qui valent le coup d'œil, italique = juste une maison. Bannis exclus."""
+    groups = {"actifs": [], "remarquables": [], "autres": [], "maison": []}
+    in_list = False
+    for line in raw.splitlines():
+        if re.match(r"^\s*=+\s*[A-Z]\s*=+\s*$", line):          # rubriques A, B, C… : la liste commence
+            in_list = True
+            continue
+        m = re.match(r"^\s{2,}\*\s*(.*?)\s*$", line)
+        if not in_list or not m or "(banni)" in line:
+            continue
+        entry = m.group(1)
+        link = re.search(r"\[\[[^\]|]*\|?([^\]]*)\]\]", entry)
+        name = inline(link.group(1)) if link and link.group(1) else inline(re.sub(r"\s\*$", "", entry))
+        if not name:
+            continue
+        if re.search(r"\]\]\W*\s\*$", entry):
+            group = "actifs"
+        elif entry.startswith("**"):
+            group = "remarquables"
+        elif entry.startswith("//"):
+            group = "maison"
+        else:
+            group = "autres"
+        if fold(name) == "amelaye":
+            name += " (la Reine de Minerland, administratrice du serveur)"
+        groups[group].append(name)
+    total = sum(len(v) for v in groups.values())
+    labels = [
+        ("actifs", "Les plus actifs", "Ceux qui ont fait le plus de constructions (bâtiments et trains) : "),
+        ("remarquables", "Des constructions qui valent le coup d'œil", ""),
+        ("autres", "Les autres bâtisseurs", ""),
+        ("maison", "Peu actifs", "Ils n'ont pas fait de gros projets, juste une maison : "),
+    ]
+    sections = [("", [f"Le wiki du serveur présente {total} bâtisseurs, les « builders » du serveur (joueurs bannis "
+                      "exclus). Chacun a sa page avec ses constructions."])]
+    for key, heading, lead in labels:
+        if groups[key]:
+            sections.append((heading, split_long(lead + ", ".join(groups[key]) + ".")))
+    return "Les bâtisseurs de Minerland (liste des joueurs)", sections, []
 
 
 def inline(text):
@@ -254,7 +318,7 @@ def name_variants(name):
 
 
 def convert(raw):
-    """Retourne (titre, [(section, [paragraphes])])."""
+    """Retourne (titre, [(section, [paragraphes])], [intertitres des sections faites seulement de photos])."""
     title, sections = None, []
     current, buf, items = "", [], []
 
@@ -308,8 +372,10 @@ def convert(raw):
         flush_items()
         buf.append(line.strip())
     flush_par(); flush_items()
-    cleaned = []
+    cleaned, photos = [], []
     for heading, pars in sections:
+        if heading and pars and all(p is MEDIA for p in pars):
+            photos.append(heading)
         out = []
         for i, p in enumerate(pars):
             if p is MEDIA:
@@ -319,7 +385,7 @@ def convert(raw):
                 p = dangling_colon(p)       # « … : » suivi d'une image ou de rien : pas de suite, on ferme la phrase
             out.append(p)
         cleaned.append((heading, out))
-    return title, [(s, p) for s, p in cleaned if p]
+    return title, [(s, p) for s, p in cleaned if p], photos
 
 
 def keywords(page, title, sections, pages):
@@ -341,19 +407,30 @@ def keywords(page, title, sections, pages):
 
 def render(page, src, pages):
     raw = open(src, encoding="utf-8", errors="replace").read()
-    title, sections = convert(raw)
+    title, sections, photos = players_overview(raw) if page == PLAYERS_INDEX else convert(raw)
+    cat, _, mods, owner = pages[page]
+    confirmed = CONFIRMED.get(page)
+    if not sections or sections[0][0] != "":
+        sections.insert(0, ("", []))
+    intro = sections[0][1]
+    if confirmed:
+        intro.insert(0, confirmed[1])
+    if cat == "joueurs" and photos:       # constructions montrées en photo, sans texte : leurs noms restent utiles
+        intro.append("Constructions présentées en photo sur le wiki : " + " ; ".join(photos) + ".")
+    sections = [(s, p) for s, p in sections if p]
     if not sections:
         return None
-    cat, _, mods, owner = pages[page]
     title = title or page.split(":")[-1].replace("_", " ").capitalize()
-    if cat == "joueurs":
+    if confirmed:
+        title = confirmed[0]
+    elif cat == "joueurs" and page != PLAYERS_INDEX:
         title = f"{title} — construction de {owner}" if owner else f"{title} (joueur du serveur)"
     elif cat == "lieux" and owner:
         title = f"{title} — {owner}"
     head = ["---", f"titre: {title}", f"mots: {keywords(page, title, sections, pages)}"]
     if mods:
         head.append(f"mods: {mods}")
-    head.append(f"source: wiki {page}")
+    head.append(f"source: wiki {page}" + (f" ; {confirmed[2]}" if confirmed else ""))
     if cat == "lore":
         head.append("fiction: oui")
     head += ["genere: oui", "---", ""]
@@ -366,7 +443,7 @@ def render(page, src, pages):
         for p in pars:
             body += [p, ""]
     text = "\n".join(head + body).rstrip() + "\n"
-    if len(re.sub(r"\s+", "", "".join(p for _, ps in sections for p in ps))) < 80:
+    if len(re.sub(r"\s+", "", "".join(p for _, ps in sections for p in ps))) < (40 if cat == "joueurs" else 80):
         return None  # page d'index sans contenu utile
     return cat, page.replace(":start", "").replace(":", "_") + ".md", text
 
@@ -379,8 +456,10 @@ def main():
     if a.fetch:
         fetch(list(PAGES) + [PLAYERS_INDEX, SIDEBAR])
         done = set(PAGES) | {PLAYERS_INDEX, SIDEBAR}
-        for _ in range(2):                   # joueurs et lieux, puis sous-pages (constructions, bâtiments)
+        for _ in range(5):                   # joueurs et lieux, puis sous-pages, et leurs sous-pages…
             new = [pg for pg in all_pages() if pg not in done]
+            if not new:
+                break
             fetch(new)
             done.update(new)
     pages = all_pages()

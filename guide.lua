@@ -1,11 +1,12 @@
--- Le Guide de Chester : un livre offert par le PNJ (clic droit), qui répertorie toute la base de connaissances
--- (knowledge/*.md) avec une recherche tolérante aux fautes et des onglets par catégorie.
+-- Le Guide de Chester : toute la base de connaissances (knowledge/*.md) avec une recherche tolérante aux fautes et des
+-- onglets par catégorie. Il s'ouvre par son bouton dans l'inventaire (Unified Inventory), sur sa couverture (Chester
+-- en buste) ; l'icône en haut à gauche y ramène.
 -- Textures : tools/make_textures.py. Texte des fiches : échappé (hypertexte puis formspec) ; saisie du joueur :
 -- bornée, jamais interprétée.
 local text, knowledge = chester.text, chester.knowledge
 local S = core.get_translator("chester")
 
-local M = { ITEM = "chester:guide" }
+local M = {}
 local FORMNAME = "chester:guide"
 local MAX_QUERY = 60
 local MAX_RESULTS = 120
@@ -21,15 +22,23 @@ local TABS = {
 	{ cat = "tutoriels", key = "tutoriels", label = S("Tutos") },
 }
 
+-- Boutons au style d'onglet de cuir (pas l'icône : sans style, elle reste une simple image cliquable).
+local TAB_BUTTONS = { "search" }
+for _, t in ipairs(TABS) do TAB_BUTTONS[#TAB_BUTTONS + 1] = "tab_" .. t.key end
+
 -- Couleurs (parchemin) : encre brune, violet de Chester, or.
 local INK, PURPLE, SEPIA, GOLD = "#3b2410", "#6a2391", "#8a6a3a", "#b98a25"
 
 local state = {}   -- joueur -> { cat, query, results = { index de fiche }, sel }
 
+local function lang_of(name)
+	local info = core.get_player_information and core.get_player_information(name)
+	return info and info.lang_code or ""
+end
+
 -- Texte traduit côté serveur dans la langue du client (le texte entre ensuite dans de l'hypertexte).
 local function tr(name, s)
-	local info = core.get_player_information and core.get_player_information(name)
-	local lang = info and info.lang_code or ""
+	local lang = lang_of(name)
 	if core.get_translated_string then return core.get_translated_string(lang ~= "" and lang or "fr", s) end
 	return s
 end
@@ -42,12 +51,6 @@ end
 
 -- Texte brut -> hypertexte -> élément de formspec.
 local function esc(s) return core.formspec_escape(ht_escape(s)) end
-
---- Le joueur a-t-il déjà le guide ?
-function M.has_guide(player)
-	local inv = player and player.get_inventory and player:get_inventory()
-	return inv ~= nil and inv:contains_item("main", M.ITEM)
-end
 
 --- Fiches à afficher : toutes celles de la catégorie (ordre alphabétique) ou, avec une recherche, les plus
 --- pertinentes (titre et mots-clés de la fiche + meilleur paragraphe).
@@ -86,38 +89,19 @@ function M.results(query, cat)
 	return out
 end
 
-local function count_by_category()
-	local counts = {}
-	for _, f in ipairs(knowledge.fiches) do counts[f.category] = (counts[f.category] or 0) + 1 end
-	return counts
+--- Texture de la couverture : en anglais pour un client anglais, sinon en français (comme les textes du guide).
+function M.cover_texture(name)
+	return lang_of(name):sub(1, 2) == "en" and "chester_guide_cover_en.png" or "chester_guide_cover.png"
 end
 
--- Page d'accueil (aucune fiche choisie).
-local function welcome_page(name)
-	local c = count_by_category()
-	local lines = {
-		("<global margin=14 color=%s valign=top>"):format(INK),
-		("<center><big><b><style color=%s>%s</style></b></big></center>"):format(PURPLE,
-			esc(tr(name, S("Bienvenue dans mon guide !")))),
-		"",
-		esc(tr(name, S("J'ai rassemblé ici tout ce que je sais sur Amelaye in Minerland : les mods du serveur, ses lieux, "
-			.. "ses joueurs, son histoire et ses règles."))),
-		"",
-		("<b><style color=%s>%s</style></b>"):format(PURPLE, esc(tr(name, S("Comment t'en servir ?")))),
-		esc(tr(name, S("Écris un mot dans la recherche (les fautes ne me font pas peur), ou choisis un onglet, puis "
+-- Page de droite sans fiche choisie : la couverture, et deux lignes pour s'en servir.
+local function cover(name)
+	local caption = ("<global halign=center valign=middle color=%s>%s\n<i><style color=%s>%s</style></i>"):format(
+		INK, esc(tr(name, S("Écris un mot dans la recherche (les fautes ne me font pas peur), ou choisis un onglet, puis "
 			.. "clique sur une fiche dans la liste."))),
-		"",
-		("<b><style color=%s>%s</style></b>"):format(PURPLE, esc(tr(name, S("Ma bibliothèque")))),
-	}
-	for _, t in ipairs(TABS) do
-		if t.cat ~= "" then
-			lines[#lines + 1] = ("<style color=%s>•</style> %s : %d"):format(GOLD, esc(tr(name, t.label)), c[t.cat] or 0)
-		end
-	end
-	lines[#lines + 1] = ""
-	lines[#lines + 1] = ("<i><style color=%s>%s</style></i>"):format(SEPIA,
-		esc(tr(name, S("Une question précise ? Écris « chester » suivi de ta question dans le chat."))))
-	return table.concat(lines, "\n")
+		SEPIA, esc(tr(name, S("Une question précise ? Écris « chester » suivi de ta question dans le chat."))))
+	return "image[9.43,0.85;6,7.5;" .. M.cover_texture(name) .. "]"
+		.. "hypertext[7.75,8.5;9.35,1.8;cover;" .. caption .. "]"
 end
 
 -- Page d'une fiche : titre, catégorie, intertitres et paragraphes.
@@ -183,9 +167,10 @@ function M.formspec(name)
 		"no_prepend[]",
 		"bgcolor[#00000099;true]",
 		"background9[0,0;18,11;chester_guide_bg.png;false;24]",
-		"style_type[button;border=false;textcolor=#f6e7c1;bgimg=chester_guide_tab.png;bgimg_middle=4;"
-			.. "bgimg_pressed=chester_guide_tab_active.png]",
-		"image[0.75,0.6;1.3,1.3;chester_guide.png]",
+		"style[" .. table.concat(TAB_BUTTONS, ",") .. ";border=false;textcolor=#f6e7c1;bgimg=chester_guide_tab.png;"
+			.. "bgimg_middle=4;bgimg_pressed=chester_guide_tab_active.png]",
+		"image_button[0.75,0.6;1.3,1.3;chester_guide.png;home;;false;false]",
+		"tooltip[home;" .. core.formspec_escape(tr(name, S("Retour à la couverture"))) .. "]",
 		("hypertext[2.2,0.62;5.2,1.3;title;<global valign=middle color=%s><big><b>%s</b></big>\n"
 			.. "<style color=%s>%s</style>]"):format(INK, esc(tr(name, S("Le Guide de Chester"))), SEPIA,
 			esc(tr(name, S("@1 fiches pour tout savoir", tostring(#knowledge.fiches))))),
@@ -208,7 +193,7 @@ function M.formspec(name)
 	fs[#fs + 1] = "hypertext[0.9,4.7;6.1,5.65;list;" .. list_page(name, st) .. "]"
 	fs[#fs + 1] = "background9[7.5,0.6;9.85,9.85;chester_guide_page.png;false;10]"
 	local f = st.sel and knowledge.fiches[st.sel]
-	fs[#fs + 1] = "hypertext[7.7,0.8;9.45,9.45;page;" .. (f and fiche_page(name, f) or welcome_page(name)) .. "]"
+	fs[#fs + 1] = f and ("hypertext[7.7,0.8;9.45,9.45;page;" .. fiche_page(name, f) .. "]") or cover(name)
 	return table.concat(fs)
 end
 
@@ -227,52 +212,6 @@ function M.open(player)
 	core.show_formspec(name, FORMNAME, M.formspec(name))
 end
 
---- Clic droit sur le PNJ : offre le guide s'il n'est pas dans l'inventaire, sinon l'ouvre.
---- Renvoie "given", "full" ou "opened".
-function M.offer(player)
-	local name = player:get_player_name()
-	if M.has_guide(player) then
-		M.open(player)
-		return "opened"
-	end
-	local inv = player:get_inventory()
-	if not inv:room_for_item("main", M.ITEM) then
-		chester.chat.say_to(name, S("Ton inventaire est plein : fais de la place et reviens me voir, j'ai un guide "
-			.. "pour toi !"))
-		return "full"
-	end
-	inv:add_item("main", M.ITEM)
-	chester.chat.say_to(name, S("Tiens, voici mon guide ! Tout ce que je sais y est rangé. Clique avec pour l'ouvrir."))
-	core.log("action", "[chester] guide offert à " .. name)
-	return "given"
-end
-
-local function open_from_item(itemstack, user)
-	M.open(user)
-	return itemstack
-end
-
-core.register_craftitem(M.ITEM, {
-	description = S("Guide de Chester") .. "\n" .. core.colorize("#c9a0e8", S("Clique pour l'ouvrir")),
-	inventory_image = "chester_guide.png",
-	wield_image = "chester_guide.png",
-	stack_max = 1,
-	groups = { book = 1, flammable = 3 },
-	on_use = open_from_item,
-	on_secondary_use = open_from_item,
-	on_place = function(itemstack, placer, pointed_thing)
-		-- clic droit sur un bloc interactif (coffre, porte…) : le bloc garde la priorité, sauf avec Maj
-		if pointed_thing and pointed_thing.type == "node" and placer and not placer:get_player_control().sneak then
-			local node = core.get_node(pointed_thing.under)
-			local def = core.registered_nodes[node.name]
-			if def and def.on_rightclick then
-				return def.on_rightclick(pointed_thing.under, node, placer, itemstack, pointed_thing)
-			end
-		end
-		return open_from_item(itemstack, placer)
-	end,
-})
-
 core.register_on_player_receive_fields(function(player, formname, fields)
 	if formname ~= FORMNAME then return false end
 	local name = player:get_player_name()
@@ -287,6 +226,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 	end
 	local id = type(fields.list) == "string" and tonumber(fields.list:match("^action:f(%d+)$"))
 	if id and knowledge.fiches[id] then st.sel = id end
+	if fields.home then st.sel = nil end
 	refresh(st)
 	core.show_formspec(name, FORMNAME, M.formspec(name))
 	return true
@@ -295,5 +235,16 @@ end)
 core.register_on_leaveplayer(function(player)
 	state[player:get_player_name()] = nil
 end)
+
+-- Bouton dans l'inventaire (Unified Inventory), comme le livre des animaux d'animalworld.
+local ui = core.get_modpath("unified_inventory") and rawget(_G, "unified_inventory")
+if ui and ui.register_button then
+	ui.register_button("chester_guide", {
+		type = "image",
+		image = "chester_guide.png",
+		tooltip = S("Le Guide de Chester"),
+		action = function(player) M.open(player) end,
+	})
+end
 
 return M

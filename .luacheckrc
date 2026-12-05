@@ -16,7 +16,7 @@ read_globals = {
 }
 -- Le prompt système et les messages joueurs sont de longues chaînes : pas de limite de longueur sur les chaînes.
 max_string_line_length = false
-files["tests/"] = { globals = { "core", "minetest", "mobs", "vector", "dump", "os", "chester" } }
+files["tests/"] = { globals = { "core", "minetest", "mobs", "unified_inventory", "vector", "dump", "os", "chester" } }
 files["tools/chester_dev/"] = { globals = { "core", "minetest" } }
 files["tests/integration/chester_itest/"] = { globals = { "core", "minetest" } }
 exclude_files = { ".deps/", ".run/", "tests/_tmp/", "dist/" }

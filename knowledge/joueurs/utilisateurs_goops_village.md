@@ -7,6 +7,8 @@ genere: oui
 
 Concepteur : goops ; Fin de construction : 2021 ; Type : Château
 
+Constructions présentées en photo sur le wiki : Eglise.
+
 ## Maison
 
 Ancienne version du village avant reconstruction.

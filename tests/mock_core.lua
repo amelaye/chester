@@ -241,6 +241,18 @@ function Mock:load()
 	else
 		_G.mobs = nil
 	end
+	-- Unified Inventory (si opts.mods le déclare) : les boutons enregistrés vont dans env.ui_buttons
+	self.ui_buttons = {}
+	if self.modpaths.unified_inventory then
+		_G.unified_inventory = {
+			register_button = function(name, def)
+				def.name = name
+				table.insert(env.ui_buttons, def)
+			end,
+		}
+	else
+		_G.unified_inventory = nil
+	end
 	-- horloge maîtrisée : chester utilise os.time() pour l'anti-spam
 	os.time = function(t)
 		if t then return Mock.real_os_time(t) end

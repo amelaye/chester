@@ -252,6 +252,11 @@ fr | - | repas | coment aprivoiser une vache
 en | - | ruche | how to make a beehive
 fr | - | bambou | kesk mange le panda
 fr | - | pomme | comen aprivoisé une girafe
+fr | - | Les Animaux de Minerland | comen avoir le livre des animo
+en | - | plume | how do i get the animal book
+fr | - | /animaux | ya un livre sur les animaux ?
+fr | - | viande crue | coment aprivoisé un loup
+en | - | famille | does the wolf attack the fox
 en | - | ours | are bears dangerous
 fr | - | fragment | coment alumer le portail du neter
 en | - | obsidienne | how do i make a nether portal
@@ -370,6 +375,15 @@ fr | - | Nord de la carte | chester c koi le comté yyz
 en | - | Eolink | chester who built laputa?
 fr | - | cactus | chester c qui monsieur cactu
 fr | - | Maître des cieux | chester c'est qui turrican
+fr | - | Reine de Minerland, administratrice | chester qui est amelaye
+en | - | Reine de Minerland | chester who is amelaye?
+fr | - | Reine de Minerland | chester c ki la reine
+en | - | administratrice | chester who is the admin of the server
+fr | - | Eolink, YYZ | chester c koi les joueurs les plus actifs
+en | - | Les plus actifs | chester who are the main builders
+fr | - | Bateau Pirate | chester qu'a construit ted
+fr | - | Banoï | chester c koi lhotel banoi
+fr | - | villas modernes | chester c qui onyx
 
 # ── Lieux emblématiques (rubrique « Constructions à thèmes » du wiki et sous-pages) ────────────────────────────
 fr | - | Mini-Toulouse | chester c quoi mini toulouse

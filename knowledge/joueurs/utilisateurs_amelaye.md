@@ -1,12 +1,11 @@
 ---
-titre: amelaye
-mots: amelaye, cote, ouest, quartier, village, ville, beauvallon, remparts, station, super, autres, constructions, remarquables, cours, construction, envisagees, trains, metro, lore, histoire, story, history, legende, legend, reine, queen, princesse, princess, roi, king, royaume, kingdom, minerland, fiction, administratrice, admin, fondatrice, founder
-source: wiki utilisateurs:amelaye:start
-fiction: oui
+titre: amelaye, la Reine de Minerland (administratrice du serveur)
+mots: amelaye, reine, minerland, administratrice, serveur, cote, ouest, quartier, village, ville, beauvallon, remparts, station, super, autres, constructions, remarquables, cours, construction, envisagees, trains, metro, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construit, built, build, qui, who, queen, souveraine, royaume, kingdom, administrateur, admin, administrator, hebergeuse, host, fondatrice, founder, chef, boss, proprietaire, owner
+source: wiki utilisateurs:amelaye:start ; administratrice, 2026-12-05
 genere: oui
 ---
 
-Ce lore est une fiction : les personnes citées sont des personnages, pas les vraies personnes.
+amelaye est la Reine de Minerland et l'administratrice du serveur Amelaye in Minerland : c'est elle qui l'héberge, met à jour le serveur et les mods et attribue les privilèges.
 
 Rôle IRL : Administratrice et hébergeuse du serveur. ; Rôle RP : Princesse Sérénissime et Sublime du Royaume de Beauvallon. Buildeuse émérite. ; Faction : builders ; Cette joueuse habite à Beauvallon
 

@@ -10,3 +10,5 @@ Concepteur : YYZ ; Fin de construction : 2021 ; Nombre d'étages : - ; Type : Ja
 YYZ a eu la gentillesse de permettre aux nouveaux utilisateurs de pouvoir profiter de cultures gratuites, ils peuvent ainsi disposer de plantes, graines. Sont disponible également des machines utiles, ce qui facilite les premières manipulations de machines du mod technic.
 
 Merci de replanter après cueillette, afin de permettre aux autres d'en profiter !
+
+Constructions présentées en photo sur le wiki : Vue d'ensemble du jardin public ; Machines mises à disposition.

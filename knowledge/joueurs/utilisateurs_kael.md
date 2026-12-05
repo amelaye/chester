@@ -7,6 +7,8 @@ genere: oui
 
 Ce joueur a débarqué vers le moitié de l'année 2024 et s'est vite pris d'intérêt pour le jeu, construisant une usine spectaculaire.
 
+Constructions présentées en photo sur le wiki : Maison.
+
 ## L'usine
 
 L'immense salle des coffres.

@@ -6,3 +6,5 @@ genere: oui
 ---
 
 A la base une simple usine assez stylisée, elle est agrémentée au fur et à mesure de nouveaux bâtiments.
+
+Constructions présentées en photo sur le wiki : L'abbaye ; La tour des machines ; Le port.

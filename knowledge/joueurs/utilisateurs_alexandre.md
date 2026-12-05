@@ -11,6 +11,8 @@ Ce joueur aime les caves
 
 Pas de déclaration de fortune
 
+Constructions présentées en photo sur le wiki : Images.
+
 ## Constructions
 
 Base souterraine

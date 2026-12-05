@@ -8,3 +8,5 @@ genere: oui
 Concepteur : YYZ ; Fin de construction : 2023 ; Nombre d'étages : variable ; Type : Ecole
 
 Un pensionnat dans les airs !
+
+Constructions présentées en photo sur le wiki : Cloitre ; Salles de classe ; Gymnase ; Dortoirs.

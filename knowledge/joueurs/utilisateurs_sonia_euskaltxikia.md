@@ -7,6 +7,8 @@ genere: oui
 
 Ce couple a réalisé un village très mignon, qu'il convient de vous présenter.
 
+Constructions présentées en photo sur le wiki : Château ; Tour d'horloge ; Moulin ; Phare ; Restaurant ; Maison de Sonia ; Maison d'Euskaltxikia ; Autres bâtiments.
+
 ## Anciens bâtiments détruits
 
 La maison d'alexandre, qui a quitté le coccon familial.

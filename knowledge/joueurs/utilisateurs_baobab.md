@@ -6,3 +6,5 @@ genere: oui
 ---
 
 On regrette l'absence de cet utilisateur, qui préfère se consacrer à son propre serveur. Il avait commencé une construction, jamais achevée.
+
+Constructions présentées en photo sur le wiki : Maison (inachevée).

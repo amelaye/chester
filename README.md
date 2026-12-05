@@ -37,7 +37,8 @@ moteur selon la langue du client (`locale/`).
    **Ne pas** mettre chester dans `secure.trusted_mods` : c'est inutile et dangereux.
 3. Redémarrer. Le journal doit afficher `[chester] v16.0.0 chargé` et le nombre de fiches et d'objets indexés.
 
-Dépendances : `default` ; facultatives : `mobs` (mobs_redo, pour le PNJ), `minerland_quests`.
+Dépendances : `default` ; facultatives : `mobs` (mobs_redo, pour le PNJ), `minerland_quests`, `unified_inventory`
+(bouton du guide dans l'inventaire).
 Réglages (délai, longueurs, anti-spam, quota par minute…) : `settingtypes.txt`.
 
 L'ancienne API PHP (`chester_api.php`) et la table PostgreSQL `chester_knowledge` ne servent plus : elles peuvent
@@ -51,7 +52,8 @@ L'ancienne API PHP (`chester_api.php`) et la table PostgreSQL `chester_knowledge
 | `/chester list` | ce que Chester connaît |
 | `/giveme_chester` (privilège `server`) | œuf de spawn du PNJ |
 
-Le PNJ ne subit aucun dégât. Le frapper déclenche des avertissements, puis une expulsion au 10e coup (un coup par
+Le Guide de Chester s'ouvre par son bouton dans l'inventaire (Unified Inventory), sur sa couverture ; il répertorie
+toute la base de connaissances (recherche tolérante aux fautes, onglets par catégorie). Le PNJ ne subit aucun dégât. Le frapper déclenche des avertissements, puis une expulsion au 10e coup (un coup par
 seconde au plus).
 
 ## Enrichir la base de connaissances

@@ -5,6 +5,8 @@ source: wiki utilisateurs:jym
 genere: oui
 ---
 
+Constructions présentées en photo sur le wiki : Maison.
+
 ## Usine et centrale hydraulique
 
 L'accès à l'intérieur de l'usine est restreinte.

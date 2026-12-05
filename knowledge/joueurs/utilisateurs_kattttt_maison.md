@@ -9,6 +9,8 @@ Concepteur : kattttt ; Nombre d'étages : variable ; Ligne Métro : a voir ; Con
 
 Un petit garage personnel ...
 
+Constructions présentées en photo sur le wiki : Centre Commercial.
+
 ## Futur métro
 
 Avec un bar pour les voyageurs.

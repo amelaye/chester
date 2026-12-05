@@ -11,6 +11,8 @@ Ce joueur aime construire dans les airs ; Constructeur de lignes de trains, bus 
 
 Ce joueur est horriblement riche ; Ce joueur n'a pas besoin d'argent ; Ce joueur ne sait pas quoi faire de son argent
 
+Constructions présentées en photo sur le wiki : Images.
+
 ## Constructions
 
 Le Jardin Suspendu ; Le parc d'attractions ; La Tour dans le comté Beauvallon ; Comté YYZ ; La petite ville ; Village médiéval ; Académie ; Vaisseau spatial ; Maison dans le village moderne d'Onyx ; Ile volante ; Arboretum ; Ecole Privée Saint-Luigi ; Zoo et ferme

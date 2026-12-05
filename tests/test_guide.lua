@@ -1,4 +1,4 @@
--- Le Guide de Chester : offert par le PNJ s'il n'est pas dans l'inventaire, formspec avec recherche et onglets.
+-- Le Guide de Chester : seul accès, le bouton d'Unified Inventory ; couverture, recherche, onglets.
 local T = ...
 
 local function npc_click(env, name)
@@ -11,54 +11,60 @@ local function spec(env, name)
 end
 
 T.describe("guide", function()
-	T.it("l'objet existe, avec sa texture, et s'empile à 1", function()
+	T.it("textures présentes (icône, couvertures fr/en, cadre, page, onglets) ; aucun objet à donner", function()
 		local env = T.env()
-		local def = env.core.registered_items["chester:guide"]
-		T.ok(def, "chester:guide enregistré")
-		T.eq(def.inventory_image, "chester_guide.png")
-		T.eq(def.stack_max, 1)
-		for _, tex in ipairs({ "chester_guide.png", "chester_guide_bg.png", "chester_guide_page.png",
-				"chester_guide_tab.png", "chester_guide_tab_active.png" }) do
+		for _, tex in ipairs({ "chester_guide.png", "chester_guide_cover.png", "chester_guide_cover_en.png",
+				"chester_guide_bg.png", "chester_guide_page.png", "chester_guide_tab.png",
+				"chester_guide_tab_active.png" }) do
 			local f = io.open(chester.modpath .. "/textures/" .. tex, "rb")
 			T.ok(f, "texture " .. tex)
 			if f then f:close() end
 		end
+		T.eq(env.core.registered_items["chester:guide"], nil, "plus d'objet « guide » à mettre dans l'inventaire")
 	end)
 
-	T.it("clic droit sur le PNJ : guide offert s'il manque, puis ouvert au clic suivant", function()
+	T.it("clic droit sur le PNJ : Chester salue seulement (ni guide ouvert, ni objet donné) ; pas de /guide", function()
 		local env = T.env()
 		env:join("alice")
 		npc_click(env, "alice")
-		T.ok(env.players.alice.get_inventory():contains_item("main", "chester:guide"), "guide dans l'inventaire")
-		T.ok(env:find_message("voici mon guide", "alice"), "message privé")
-		T.eq(env.formspecs.alice, nil, "pas encore ouvert")
-		npc_click(env, "alice")
-		T.eq(env.formspecs.alice.name, "chester:guide", "déjà possédé : le guide s'ouvre")
-		local n = 0
-		for _, it in ipairs(env.players.alice._main) do if it == "chester:guide" then n = n + 1 end end
-		T.eq(n, 1, "pas de second exemplaire")
+		T.eq(env.formspecs.alice, nil, "le guide ne s'ouvre pas")
+		T.eq(#env.players.alice._main, 0, "inventaire inchangé")
+		T.ok(#env:messages("alice") >= 1, "salutation privée")
+		T.eq(env.core.registered_chatcommands["guide"], nil, "aucune commande /guide")
 	end)
 
-	T.it("inventaire plein : pas de guide, un message l'explique", function()
-		local env = T.env()
-		env.inv_size = 0
+	T.it("bouton Unified Inventory (si le mod est là) : image du guide, il ouvre le guide", function()
+		local env = T.env({ mods = { unified_inventory = "/mock/unified_inventory" } })
 		env:join("bob")
-		npc_click(env, "bob")
-		T.ok(not env.players.bob.get_inventory():contains_item("main", "chester:guide"))
-		T.ok(env:find_message("inventaire est plein", "bob"))
+		local button
+		for _, b in ipairs(env.ui_buttons) do
+			if b.name == "chester_guide" then button = b end
+		end
+		T.ok(button, "bouton chester_guide enregistré")
+		T.eq(button.type, "image")
+		T.eq(button.image, "chester_guide.png")
+		T.contains(button.tooltip, "Le Guide de Chester")
+		button.action(env.players.bob)
+		T.eq(env.formspecs.bob and env.formspecs.bob.name, "chester:guide", "le bouton ouvre le guide")
+		local plain = T.env()
+		T.eq(#plain.ui_buttons, 0, "sans Unified Inventory : aucun bouton, aucune erreur")
 	end)
 
-	T.it("le guide s'ouvre sur l'accueil et liste toutes les fiches", function()
-		local env = T.env()
+	T.it("le guide s'ouvre sur la couverture (anglaise pour un client anglais) et liste toutes les fiches", function()
+		local env = T.env({ player_lang = { erin = "en" } })
 		env:join("alice")
+		env:join("erin")
 		chester.guide.open(env.players.alice)
 		local s = spec(env, "alice")
 		T.contains(s, "chester_guide_bg.png")
-		T.contains(s, "Bienvenue dans mon guide")
+		T.contains(s, "image[9.43,0.85;6,7.5;chester_guide_cover.png]", "couverture française")
 		T.contains(s, ("%d fiche(s)"):format(#chester.knowledge.fiches))
+		T.contains(s, "image_button[0.75,0.6;1.3,1.3;chester_guide.png;home;;false;false]", "icône cliquable")
+		chester.guide.open(env.players.erin)
+		T.contains(spec(env, "erin"), "chester_guide_cover_en.png", "couverture anglaise")
 	end)
 
-	T.it("recherche tolérante aux fautes, onglets, et clic sur une fiche", function()
+	T.it("recherche tolérante aux fautes, onglets, clic sur une fiche, retour à la couverture", function()
 		local env = T.env()
 		env:join("alice")
 		chester.guide.open(env.players.alice)
@@ -68,12 +74,15 @@ T.describe("guide", function()
 		local id = s:match("action name=f(%d+)>Les dinosaures %(Paleotest%)")
 		T.ok(id, "Paleotest dans les résultats")
 		env:fields("alice", "chester:guide", { q = "dinosaure", list = "action:f" .. id })
-		T.contains(spec(env, "alice"), "<center><big><b><style color=#6a2391>Les dinosaures (Paleotest)",
-			"la fiche s'affiche")
+		s = spec(env, "alice")
+		T.contains(s, "<center><big><b><style color=#6a2391>Les dinosaures (Paleotest)", "la fiche s'affiche")
+		T.not_contains(s, "chester_guide_cover.png", "plus de couverture")
 		env:fields("alice", "chester:guide", { q = "", tab_lieux = "Lieux" })
 		s = spec(env, "alice")
 		T.contains(s, "Mini-Toulouse")
 		T.not_contains(s, "action name=f" .. id .. ">", "onglet Lieux : pas les fiches de mods")
+		env:fields("alice", "chester:guide", { q = "", home = "" })
+		T.contains(spec(env, "alice"), "chester_guide_cover.png", "l'icône ramène à la couverture")
 	end)
 
 	T.it("champs hostiles : requête bornée et échappée, fiche inconnue ignorée", function()
@@ -86,7 +95,7 @@ T.describe("guide", function()
 		T.ok(list, "liste en hypertexte")
 		T.not_contains(list, "<b>pirate", "dans l'hypertexte, la balise du joueur est échappée")
 		T.contains(list, "\\\\<b\\\\>pirate", "échappé pour l'hypertexte puis pour le formspec")
-		T.contains(s, "Bienvenue dans mon guide", "fiche inconnue : on reste sur l'accueil")
+		T.contains(s, "chester_guide_cover.png", "fiche inconnue : on reste sur la couverture")
 		T.ok(#s < 200000)
 		T.eq(env:fields("eve", "autre:formulaire", { q = "x" }), false, "autre formulaire : non traité")
 	end)

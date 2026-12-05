@@ -2,6 +2,7 @@
 name: qa-tester
 description: Écrit et exécute les tests de chester (simulés et intégration headless) et cherche activement les bugs — questions hostiles, réponses hostiles du modèle, erreurs réseau, spam, joueurs qui partent, contexte non pertinent. À utiliser après chaque étape de développement et avant une livraison.
 tools: Read, Grep, Glob, Bash, Write, Edit
+model: sonnet
 skills:
   - chester-testing
   - headless-server

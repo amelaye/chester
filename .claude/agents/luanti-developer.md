@@ -2,6 +2,7 @@
 name: luanti-developer
 description: Développe et corrige le code Lua de chester (init.lua et modules : chat, client Groq, index de connaissances, contexte du registre, PNJ). À utiliser pour toute modification du code du mod, pour corriger un bug de docs/PLAN.md ou réaliser une étape de la refonte.
 tools: Read, Grep, Glob, Bash, Write, Edit
+model: sonnet
 skills:
   - luanti-api
   - llm-groq

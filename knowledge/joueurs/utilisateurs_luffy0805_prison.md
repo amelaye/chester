@@ -7,6 +7,8 @@ genere: oui
 
 Tenez-vous à carreaux ! car si vous ne marchez pas droit, sa sentence est irrévocable ! Passez par la case prison, et ne touchez pas les 20000 Minegeld !
 
+Constructions présentées en photo sur le wiki : Entrée ; Cellule.
+
 ## Salle de torture
 
 Avec des commandes pour faire avouer les mécréants !

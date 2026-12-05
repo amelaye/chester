@@ -2,6 +2,7 @@
 name: knowledge-writer
 description: Rédige et vérifie les fiches de la base de connaissances de chester (knowledge/mods, lore, règles, tutoriels) à partir du dépôt Awards (audit des mods, wiki, quêtes), sans rien inventer. À utiliser pour créer ou corriger des fiches de mods, ou contrôler l'exactitude d'une fiche.
 tools: Read, Grep, Glob, Bash, Write, Edit
+model: sonnet
 skills:
   - knowledge-base
   - headless-server

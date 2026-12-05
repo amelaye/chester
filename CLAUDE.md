@@ -60,6 +60,7 @@ chester/
   llm.lua               -- client Groq : requête, délai, erreurs, nettoyage de la réponse
   chat.lua              -- chat et /chester, anti-spam, requête en vol, limite globale, accueil, repli
   npc.lua               -- PNJ mobs_redo (do_punch ; aucun globalstep)
+  guide.lua             -- Guide de Chester (couverture, recherche, fiches), ouvert par un bouton Unified Inventory
   locale/               -- chester.en.tr (+ template.txt, tools/i18n.py)
   knowledge/{mods,lore,regles,tutoriels,joueurs,lieux}/*.md   -- base de connaissances (skill knowledge-base)
   quests_context.lua    -- À FAIRE (étape 4) : quêtes de minerland_quests si présent

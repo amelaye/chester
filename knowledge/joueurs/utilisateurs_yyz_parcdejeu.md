@@ -10,3 +10,5 @@ Concepteur : YYZ ; Fin de construction : 2021 ; Type : Parc d'attractions ; Trai
 L'idée est vraiment sympa, ce parc est pourvu :
 
 D'une sorte de "grand huit" sous-marin ; D'un jeu grandeur nature de tic-tac-toe ; D'un grand labyrinthe
+
+Constructions présentées en photo sur le wiki : Grand Huit ; Tic-Tac-Toe ; Puissance 4 ; Labyrinthe ; Belvédère.

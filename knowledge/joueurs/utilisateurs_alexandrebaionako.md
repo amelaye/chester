@@ -11,6 +11,8 @@ Ce joueur aime les plaines
 
 Pas de déclaration de fortune.
 
+Constructions présentées en photo sur le wiki : Maison actuelle ; Ancienne maison (démolie) ; Souterrains ; Usine ; Viaduc de Tatawine (prolongement de la "ligne du ch'nord").
+
 ## Constructions
 
 Maison ; Base souterraine ; Usine ; Viaduc de Tatawine ; Moria

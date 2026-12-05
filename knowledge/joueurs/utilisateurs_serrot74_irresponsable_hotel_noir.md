@@ -9,6 +9,8 @@ Alors, cet Hotel avait été construit pour une tentative de concours "Tours fan
 
 J'imagine que l'entrée est ici ?
 
+Constructions présentées en photo sur le wiki : La plage.
+
 ## Entrée
 
 Un bureau et hall futuriste

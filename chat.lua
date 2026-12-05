@@ -22,6 +22,7 @@ function M.say_to(name, msg) core.chat_send_player(name, PREFIX .. " " .. msg) e
 
 local function show_help(name)
 	M.say_to(name, S("Pose-moi une question ! Exemple : chester où trouver des pommes dorées ?"))
+	M.say_to(name, S("Tout ce que je sais est aussi dans mon guide : le bouton à ma tête dans ton inventaire."))
 end
 
 local function show_list(name)

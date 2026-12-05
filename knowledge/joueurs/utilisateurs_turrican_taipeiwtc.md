@@ -5,6 +5,8 @@ source: wiki utilisateurs:turrican:taipeiwtc
 genere: oui
 ---
 
+Constructions présentées en photo sur le wiki : Musée des briques et argile cuite.
+
 ## Musée des couleurs
 
 L'intérieur est fort bien trouvé ! Turrican nous a fait un musée des couleurs disponibles. Dommage que les blocs ne s'adaptent pas à toutes les couleurs disponibles dans le jeu ...

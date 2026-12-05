@@ -86,8 +86,6 @@ if core.get_modpath("mobs") and mobs and mobs.register_mob then
 					self.object:set_properties({ nametag = "Chester" })
 				end
 			end
-			-- le guide : offert s'il n'est pas dans l'inventaire, sinon ouvert
-			if chester.guide.offer(clicker) == "opened" then return end
 			say_to(clicker:get_player_name(), GREETINGS[math.random(#GREETINGS)])
 		end,
 	})

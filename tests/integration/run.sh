@@ -17,6 +17,8 @@ ln -s "$ROOT/.deps/games/minetest" "$WORK/user/games/minetest"
 ln -s "$ROOT" "$W/worldmods/chester"
 ln -s "$ROOT/tests/integration/chester_itest" "$W/worldmods/chester_itest"
 [ -d "$ROOT/.deps/mods/mobs" ] && ln -s "$ROOT/.deps/mods/mobs" "$W/worldmods/mobs"
+# bouton du guide (CHESTER_EXTRA_MODS=unified_inventory make deps) : vérifié seulement s'il est là
+[ -d "$ROOT/.deps/mods/unified_inventory" ] && ln -s "$ROOT/.deps/mods/unified_inventory" "$W/worldmods/unified_inventory"
 cat > "$W/world.mt" <<EOF
 gameid = minetest
 backend = sqlite3
@@ -50,9 +52,11 @@ echo "== moteur : $($SRV --version 2>/dev/null | head -1)"
 MINETEST_USER_PATH="$WORK/user" LUANTI_USER_PATH="$WORK/user" $SRV --world "$W" --config "$WORK/luanti.conf" \
 	--logfile "$WORK/server.log" >"$WORK/server.out" 2>&1 &
 SRV_PID=$!
-( sleep 180; kill -TERM $SRV_PID 2>/dev/null ) &
+# (sortie détournée : sinon le `sleep` orphelin garde ouvert un éventuel pipe, ex. `make itest | tail`, 180 s)
+( sleep 180; kill -TERM $SRV_PID 2>/dev/null ) >/dev/null 2>&1 &
 GUARD=$!
 wait $SRV_PID
+pkill -P $GUARD 2>/dev/null
 kill $GUARD 2>/dev/null
 
 LOG="$WORK/server.log"

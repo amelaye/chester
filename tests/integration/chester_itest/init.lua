@@ -197,6 +197,76 @@ step("PNJ", function(next_step)
 	end)
 end)
 
+-- 10. Guide de Chester : vrai bouton d'Unified Inventory (si présent, seul accès au guide), vraies fiches, vraies
+-- fonctions d'échappement du moteur. Le joueur est factice (pas de client en headless) : on capture la formspec au
+-- lieu de l'afficher.
+step("guide", function(next_step)
+	check(core.registered_items["chester:guide"] == nil, "plus d'objet chester:guide (le guide n'est plus donné)")
+	check(core.registered_chatcommands["guide"] == nil, "pas de commande /guide")
+	for _, tex in ipairs({ "chester_guide.png", "chester_guide_cover.png", "chester_guide_cover_en.png" }) do
+		local f = io.open(core.get_modpath("chester") .. "/textures/" .. tex, "rb")
+		check(f ~= nil, "texture présente : " .. tex)
+		if f then f:close() end
+	end
+
+	local player = {
+		get_player_name = function() return "itest_guide" end,
+		is_player = function() return true end,
+	}
+	local shown = {}
+	local real_show = core.show_formspec
+	core.show_formspec = function(name, formname, fs)
+		if name == "itest_guide" then shown[#shown + 1] = { formname = formname, fs = fs } return end
+		return real_show(name, formname, fs)
+	end
+	local function send(fields)
+		for _, f in ipairs(core.registered_on_player_receive_fields) do
+			if f(player, "chester:guide", fields) then return end
+		end
+	end
+	local function last() return shown[#shown] and shown[#shown].fs or "" end
+
+	local ok, err = pcall(function()
+		local npc = core.registered_entities["chester:chester_npc"]
+		if npc then
+			npc.on_rightclick({ nametag = "Chester" }, player)
+			check(#shown == 0, "clic droit sur le PNJ : il salue, le guide ne s'ouvre pas")
+		end
+		if core.get_modpath("unified_inventory") then
+			local button
+			for _, b in ipairs(unified_inventory.buttons or {}) do
+				if b.name == "chester_guide" then button = b end
+			end
+			check(button ~= nil and button.image == "chester_guide.png", "bouton du guide dans Unified Inventory")
+			local before = #shown
+			if button then button.action(player) end
+			check(#shown == before + 1 and last():find("chester_guide_cover.png", 1, true) ~= nil,
+				"le bouton d'Unified Inventory ouvre le guide")
+		else
+			log("--", "Unified Inventory absent de .deps/mods : bouton non vérifié (CHESTER_EXTRA_MODS)")
+		end
+		chester.guide.open(player)
+		send({ q = "pioshe", search = "Chercher" })
+		check(last():find("<action name=f", 1, true) ~= nil,
+			"recherche « pioshe » : liste de fiches cliquables")
+		local bad, longest = 0, 0
+		for id in ipairs(chester.knowledge.fiches) do
+			local before = #shown
+			local ok_f = pcall(send, { list = "action:f" .. id })
+			if not ok_f or #shown ~= before + 1 then bad = bad + 1 end
+			longest = math.max(longest, #last())
+		end
+		check(bad == 0, ("les %d fiches s'affichent sans erreur (%d en échec, formspec max %d o)")
+			:format(#chester.knowledge.fiches, bad, longest))
+		send({ home = "" })
+		check(last():find("chester_guide_cover.png", 1, true) ~= nil, "l'icône ramène à la couverture")
+		send({ quit = "true" })
+	end)
+	core.show_formspec = real_show
+	check(ok, "guide : aucune erreur Lua" .. (ok and "" or (" : " .. tostring(err))))
+	next_step()
+end)
+
 local function run(i)
 	local s = steps[i]
 	if not s then

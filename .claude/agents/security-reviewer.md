@@ -2,6 +2,7 @@
 name: security-reviewer
 description: Relit chester sous l'angle sécurité et performance serveur — clé API, HTTP, sécurité des mods, texte des joueurs et sortie du modèle, injection de prompt, coût (quota Groq, globalsteps), PNJ et expulsions. À utiliser avant une livraison ou après une modification sensible (chat, HTTP, prompt, PNJ).
 tools: Read, Grep, Glob, Bash
+model: sonnet
 skills:
   - luanti-api
   - llm-groq
