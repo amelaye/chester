@@ -1,10 +1,9 @@
 ---
-titre: Abattoir des Dauphins — construction de Luffy0805
+titre: L'abattoir des dauphins — construction de Luffy0805
 mots: abattoir, dauphins, construction, luffy0805, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, constructions, construit, built, build, qui, who, luffy
-source: wiki utilisateurs:luffy0805:abattoir
-genere: oui
+source: wiki utilisateurs:luffy0805:abattoir ; reformulé le 2026-12-05
 ---
 
-A Minerland (attention, pas dans la vraie vie !) les dauphins sont une plaie, tant leurs cris répétitifs exaspérent au plus haut point les builders. Pour se défouler, Luffy et Turrican vous proposent un centre où vous pourrez voir mourir des dauphins innoc... infernaux, non mais vraiment, il faut le vivre pour le croire ! Bref, différentes machines vous proposent tout ça : étouffement, lave, grill, asphyxie ...
+L'abattoir des dauphins est un centre créé par Luffy0805 et Turrican. À Minerland (et pas dans la vraie vie !), les dauphins sont une plaie : leurs cris répétitifs exaspèrent les builders. Pour se défouler, ce centre propose de les voir mourir dans différentes machines : étouffement, lave, grill, asphyxie. Il faut le vivre pour le croire !
 
-Constructions présentées en photo sur le wiki : Entrée ; Les différents niveaux de torture.
+Sur le wiki, on peut voir en photo l'entrée et les différents niveaux.

@@ -2,300 +2,135 @@
 titre: CElevator — Pour de beaux ascenseurs !
 mots: celevator, beaux, ascenseurs, elements, recettes, craft, construire, ascenseur, guide, complet, controleur, modes, fonctionnement, avances, integrations, optionnelles, commandes, chat, conseils, problemes, courants, tutoriel, tuto, tutorial, aide, help, elevator, lift
 mods: celevator
-source: wiki tutoriels:celevator
-genere: oui
+source: wiki tutoriels:celevator ; reformulé le 2026-12-05
 ---
 
-Mod Luanti (anciennement Minetest) ajoutant des ascenseurs réalistes et entièrement fonctionnels. Les ascenseurs peuvent desservir de 2 à 100 étages, se déplacer à vitesse variable, gérer des groupes de cabines, et s'interfacer avec les mods d'automatisation.
+Le mod CElevator (Luanti, anciennement Minetest) ajoute des ascenseurs réalistes et entièrement fonctionnels. Un ascenseur peut desservir de 2 à 100 étages, se déplacer à vitesse variable, fonctionner en groupe de cabines et se brancher aux mods d'automatisation. Luffy0805 a réalisé un tutoriel visuel à l'Académie pour t'aider à comprendre l'installation des ascenseurs.
 
-Pour info Luffy0805 a fait un tutoriel visuel à l'académie pour vous permettre de mieux comprendre l'installation des ascenseurs.
+## 1. Les éléments du mod
 
-## 1. Éléments du mod
+**Le cœur de l'ascenseur.** Le contrôleur est le cerveau de l'ascenseur (il fait 2 blocs de haut). Le variateur de vitesse (drive) est le moteur électronique, posé à côté du contrôleur. La machine de treuil est le mécanisme physique de la machinerie. Le régulateur de vitesse est la sécurité contre la survitesse. Le dispatcher gère des groupes jusqu'à 16 cabines.
 
-Éléments principaux
+**Les cabines.** Il y en a quatre : la cabine standard (paroi avant vitrée), la cabine dos vitré (avant et arrière en verre), la cabine métal (parois métalliques, aspect industriel) et la cabine métal/verre (métal devant, verre derrière).
 
-Élément : Nom interne : Rôle ; Contrôleur : celevator:controller : Cerveau de l'ascenseur, 2 blocs de hauteur ; Variateur de vitesse (Drive) : celevator:drive : Moteur électronique, posé à côté du contrôleur ; Machine de treuil : celevator:machine : Mécanisme physique de la machinerie ; Régulateur de vitesse : celevator:governor : Sécurité anti-survitesse ; Dispatcher : celevator:dispatcher : Gestion de groupes jusqu'à 16 cabines
+**Les portes.** Il y a une porte en verre et une porte en métal (acier), utilisables comme porte de palier ou de cabine.
 
-Cabines (4 variantes)
+**Le guidage et le positionnement.** Le rail de guidage est un rail vertical dans la gaine ; le rail avec support a une fixation murale intégrée. Le ruban de positionnement est un ruban vertical qui sert de repère ; le ruban avec aimants a des zones magnétiques pour arrêter la cabine avec précision ; le ruban avec support a une fixation murale.
 
-Élément : Nom interne : Description ; Cabine standard : celevator:car_standard : Cabine de base avec paroi avant vitrée ; Cabine dos vitré : celevator:car_glassback : Paroi avant et arrière en verre ; Cabine métal : celevator:car_metal : Parois métalliques, aspect industriel ; Cabine métal/verre : celevator:car_metal_glassback : Métal devant, verre derrière
+**Boutons et indicateurs.** Les boutons d'appel de palier existent en trois versions : montée et descente, montée seule, descente seule. Les lanternes directionnelles (montée, descente ou double, et leurs variantes verticales) indiquent la direction. L'indicateur de position (PI) affiche l'étage actuel, et il existe des versions combinées avec une lanterne. La borne de destination (kiosk) permet de saisir son étage, pour le dispatching avancé.
 
-Portes
+**Sécurités et commutateurs.** L'interrupteur pompiers phase I active le service pompiers phase I. L'interrupteur générique se configure pour divers usages.
 
-Élément : Nom interne : Description ; Porte en verre : celevator:hwdoor_glass : Porte de palier ou de cabine, vitrée ; Porte en métal : celevator:hwdoor_steel : Porte de palier ou de cabine, acier
+**Amortisseurs de fosse.** L'amortisseur élastomère est simple et rebondissant. L'amortisseur hydraulique est à huile et fait 2 blocs de haut.
 
-Système de guidage et positionnement
+**Modules d'intégration.** Le module Digilines (entrées/sorties) demande le mod digilines. Les modules Mesecons (entrée et sortie) demandent le mod mesecons. La surveillance se fait avec le mod laptop.
 
-Élément : Nom interne : Description ; Rail de guidage : celevator:guide_rail : Rail vertical dans la gaine ; Rail avec support : celevator:guide_rail_bracket : Rail avec fixation murale intégrée ; Ruban de positionnement : celevator:tape : Ruban vertical de référence de position ; Ruban avec aimants : celevator:tape_magnets : Ruban avec zones magnétiques pour précision d'arrêt ; Ruban avec support : celevator:tape_bracket : Ruban avec fixation murale
+## 2. Les recettes
 
-Boutons et indicateurs
+Les ingrédients exacts varient selon le jeu de base installé. Sans le mod basic_materials, certaines pièces (engrenage, barre d'acier, plastique…) sont remplacées par des équivalents plus simples (bloc d'or, bloc d'étain…). Voici les ingrédients principaux, avec les noms génériques.
 
-Élément : Nom interne : Description ; Bouton d'appel (montée+descente) : celevator:callbutton_both : Bouton de palier double ; Bouton d'appel montée : celevator:callbutton_up : Bouton de palier montée uniquement ; Bouton d'appel descente : celevator:callbutton_down : Bouton de palier descente uniquement ; Lanterne directionnelle (haut) : celevator:lantern_up : Indicateur lumineux de direction montée ; Lanterne directionnelle (bas) : celevator:lantern_down : Indicateur lumineux de direction descente ; Lanterne double : celevator:lantern_both : Indicateur montée et descente ; Lanterne verticale haut/bas/double : celevator:lantern_vertical_* : Variantes orientées verticalement ; Indicateur de position (PI) : celevator:pi : Afficheur numérique de l'étage actuel ; PI + lanterne (pilantern) : celevator:pilantern_* : PI combiné avec lanterne directionnelle ; Borne de destination (kiosk) : celevator:dbdkiosk : Borne de saisie de destination (dispatching avancé)
+- Contrôleur : barres d'acier, deux circuits intégrés et un lingot d'acier.
 
-Sécurités et commutateurs
+- Variateur de vitesse : silicium, deux barres d'acier et un circuit intégré.
+- Machine de treuil : un engrenage d'acier, du fil de cuivre, des barres d'acier, un moteur et des lingots d'acier.
 
-Élément : Nom interne : Description ; Interrupteur pompiers phase I : celevator:fs1switch : Active le service pompiers phase I ; Interrupteur générique : celevator:genericswitch : Interrupteur configurable pour usages divers
+- Dispatcher : sept barres d'acier et deux circuits intégrés.
+- Régulateur de vitesse : barres d'acier, un engrenage d'acier et un bouton.
 
-Amortisseurs de fosse
+- Cabine standard : des lingots d'acier, un bouton, une porte en verre et un interrupteur.
+- Cabine dos vitré : comme la cabine standard, en remplaçant le dernier lingot de la deuxième rangée par du verre.
 
-Élément : Nom interne : Description ; Amortisseur élastomère : celevator:buffer_rubber : Amortisseur simple, rebondissant (bouncy = 60) ; Amortisseur hydraulique : celevator:buffer_oil : Amortisseur à huile, 2 blocs de hauteur
+- Cabine métal : une cabine standard entourée de quatre barres d'acier.
+- Porte en verre : des barres d'acier et deux verres. Porte en métal : des barres d'acier et deux bandes d'acier.
 
-Modules d'intégration
+- Rail de guidage (10 pièces) : six bandes d'acier et trois lingots d'acier. Rail avec support : un rail et une bande d'acier, sans forme imposée.
+- Ruban de positionnement (15 pièces) : sept bandes d'acier. Ruban avec aimants : un ruban, du minerai de fer et une feuille de plastique. Ruban avec support : un ruban et une bande d'acier.
 
-Élément : Nom interne : Prérequis ; Module Digilines E/S : celevator:digilines_io : Mod digilines ; Module Mesecons entrée : celevator:mesecons_input : Mod mesecons ; Module Mesecons sortie : celevator:mesecons_output : Mod mesecons ; Laptop (surveillance) : Via mod laptop : Mod laptop
+- Boutons d'appel et lanternes : des bandes d'acier, de la lightstone extra, de la lightstone bleue pour les boutons, verte pour la montée, rouge pour la descente, et des boutons pour les boutons d'appel. Les variantes verticales des lanternes s'obtiennent en les combinant, sans forme imposée, avec la lanterne horizontale correspondante (et inversement).
+- Indicateur de position : des bandes d'acier, de la lightstone extra, de la lightstone rouge et un écran LCD. La version PI + lanterne combine, sans forme imposée, la lanterne et le PI.
 
-## 2. Recettes de craft
+- Amortisseur élastomère : deux feuilles de plastique, une teinture noire et des lingots d'acier. Amortisseur hydraulique : une barre d'acier, un seau vide et des lingots d'acier.
+- Interrupteur pompiers phase I : des bandes d'acier, de la lightstone rouge et extra, un interrupteur et une teinture rouge. Interrupteur générique : des bandes d'acier, un interrupteur et une teinture noire.
 
-Les ingrédients exacts varient selon le jeu de base installé. Si basic_materials est absent, certaines pièces (engrenage, barre acier, plastique…) sont remplacées par des équivalents plus simples (bloc d'or, bloc d'étain…). Les recettes ci-dessous utilisent les noms génériques.
+- Borne de destination : des bandes d'acier, un circuit intégré, de la lightstone blanche et trois verres.
+- Module Digilines : un circuit intégré, une bande d'acier et deux fils digilines. Modules Mesecons : un circuit intégré, deux bandes d'acier et un fil mesecons.
 
-Contrôleur (celevator:controller)
+## 3. Construire un ascenseur étape par étape
 
-[ barre acier ] [ circuit intégré ] [ barre acier ] [ barre acier ] [ circuit intégré ] [ barre acier ] [ barre acier ] [ lingot acier ] [ barre acier ]
+**Étape 1 : la gaine.** Creuse un puits vertical d'au moins 3×3 blocs de large. Sa hauteur doit couvrir tous les étages à desservir, plus la fosse en bas (au moins 2 blocs sous le premier palier) et la salle des machines en haut.
 
-Variateur de vitesse (celevator:drive)
+**Étape 2 : les amortisseurs.** Au fond de la gaine, pose un ou deux amortisseurs (élastomère ou hydraulique). L'amortisseur hydraulique fait 2 blocs de haut : vérifie la place disponible.
 
-[ silicium ] [ barre acier ] [ silicium ] [ silicium ] [ circuit IC ] [ silicium ] [ silicium ] [ barre acier ] [ silicium ]
+**Étape 3 : les rails.** Pose les rails de guidage en colonne verticale, un par bloc de hauteur. Tous les quelques blocs, utilise la variante avec support pour fixer les rails au mur.
 
-Machine de treuil (celevator:machine)
+**Étape 4 : le ruban de positionnement.** À côté des rails, pose le ruban sur toute la hauteur de la gaine. Aux niveaux des paliers d'arrêt, remplace le ruban par le ruban avec aimants : c'est lui qui indique au système à quel étage s'arrêter précisément.
 
-[ engrenage acier ] [ fil cuivre ] [ ] [ barre acier ] [ barre acier ] [ moteur ] [ lingot acier ] [ lingot acier ] [ lingot acier ]
+**Étape 5 : les portes de palier.** À chaque étage, installe une porte de palier (en verre ou en métal) dans le mur de la gaine. Les portes s'ouvrent automatiquement quand la cabine arrive.
 
-Dispatcher (celevator:dispatcher)
+**Étape 6 : les boutons d'appel.** À côté de chaque porte de palier, pose le bon bouton. Pour un palier intermédiaire, le bouton double montée et descente. Pour le dernier palier du bas, le bouton montée seule. Pour le dernier palier du haut, le bouton descente seule.
 
-[ barre acier ] [ circuit IC ] [ barre acier ] [ barre acier ] [ circuit IC ] [ barre acier ] [ barre acier ] [ barre acier ] [ barre acier ]
+**Étape 7 : la cabine.** Place la cabine dans la gaine, face aux rails et au ruban.
 
-Régulateur de vitesse (celevator:governor)
+**Étape 8 : le contrôleur.** Dans la salle des machines (en général en haut de la gaine), pose le contrôleur. Il fait 2 blocs de haut : vérifie l'espace. Il doit être orienté face à la gaine. Pour le retirer, maintiens la touche Sneak (Maj) en cassant le bloc, sinon la destruction est bloquée : cela évite les suppressions accidentelles.
 
-[ barre acier ] [ barre acier ] [ bouton ] [ barre acier ] [ engrenage acier ] [ barre acier ]
+**Étape 9 : le variateur.** Pose le variateur à côté du contrôleur, un peu en hauteur (au niveau du bloc supérieur du contrôleur, sur le côté). Le contrôleur détecte tout seul le variateur placé à côté, à 90°.
 
-Cabine standard (celevator:car_standard)
+**Étape 10 : la configuration.** Frappe le contrôleur (clic gauche) pour ouvrir son panneau, et refrappe-le pour le refermer. Tu peux y nommer les étages, régler la vitesse (jusqu'à 20 m/s, mais au-delà de 7,5 m/s c'est déconseillé en multijoueur), configurer les niveaux de sécurité d'accès, régler les temporisateurs de portes (dwell, nudging) et activer les modes spéciaux (service indépendant, pompiers, inspection).
 
-[ lingot acier ] [ lingot acier ] [ lingot acier ] [ bouton ] [ porte verre ] [ lingot acier ] [ interrupteur ] [ lingot acier ] [ lingot acier ]
-
-Cabine dos vitré (celevator:car_glassback) — remplacer le dernier lingot de la rangée 2 par du verre.
-
-Cabine métal (celevator:car_metal) — entourer une cabine standard de barres acier :
-
-[ ] [ barre acier ] [ ] [ barre acier ] [ cabine standard ] [ barre acier ] [ ] [ barre acier ] [ ]
-
-Porte en verre (celevator:hwdoor_glass)
-
-[ barre acier ] [ barre acier ] [ barre acier ] [ verre ] [ barre acier ] [ verre ] [ barre acier ] [ barre acier ] [ barre acier ]
-
-Porte en métal (celevator:hwdoor_steel)
-
-[ barre acier ] [ barre acier ] [ barre acier ] [ bande acier ] [ barre acier ] [ bande acier ] [ barre acier ] [ barre acier ] [ barre acier ]
-
-Rail de guidage (celevator:guide_rail ×10)
-
-[ bande acier ] [ lingot acier ] [ bande acier ] [ bande acier ] [ lingot acier ] [ bande acier ] [ bande acier ] [ lingot acier ] [ bande acier ]
-
-Rail avec support (celevator:guide_rail_bracket) — craft sans forme : rail + bande acier.
-
-Ruban de positionnement (celevator:tape ×15)
-
-[ bande acier ] [ ] [ bande acier ] [ bande acier ] [ bande acier ] [ bande acier ] [ bande acier ] [ ] [ bande acier ]
-
-Ruban avec aimants (celevator:tape_magnets) — craft sans forme : ruban + minerai de fer + feuille plastique.
-
-Ruban avec support (celevator:tape_bracket) — craft sans forme : ruban + bande acier.
-
-Boutons d'appel
-
-Bouton montée+descente : [ bande acier ] [ lightstone bleue ] [ bouton ] [ bande acier ] [ lightstone extra ] [ ] [ bande acier ] [ lightstone bleue ] [ bouton ]
-
-Bouton montée seulement : [ bande acier ] [ lightstone bleue ] [ bouton ] [ bande acier ] [ lightstone extra ] [ ] [ bande acier ] [ ] [ ]
-
-Bouton descente seulement : [ bande acier ] [ ] [ ] [ bande acier ] [ lightstone extra ] [ ] [ bande acier ] [ lightstone bleue ] [ bouton ]
-
-Lanternes directionnelles
-
-Lanterne montée : [ bande acier ] [ lightstone verte ] [ bande acier ] [ lightstone extra ] [ bande acier ] [ ]
-
-Lanterne descente : [ bande acier ] [ ] [ bande acier ] [ lightstone extra ] [ bande acier ] [ lightstone rouge ]
-
-Lanterne double : [ bande acier ] [ lightstone verte ] [ bande acier ] [ lightstone extra ] [ bande acier ] [ lightstone rouge ]
-
-Les variantes verticales (lantern_vertical_*) s'obtiennent par craft sans forme à partir de la lanterne horizontale correspondante (et vice-versa).
-
-Indicateur de position (PI) (celevator:pi)
-
-[ bande acier ] [ lightstone extra ] [ lightstone rouge ] [ écran LCD ] [ bande acier ] [ lightstone extra ]
-
-PI + lanterne — craft sans forme : lanterne correspondante + PI.
-
-Amortisseur élastomère (celevator:buffer_rubber)
-
-[ feuille plastique ] [ teinture noire ] [ feuille plastique ] [ ] [ lingot acier ] [ ] [ lingot acier ] [ lingot acier ] [ lingot acier ]
-
-Amortisseur hydraulique (celevator:buffer_oil)
-
-[ ] [ barre acier ] [ ] [ lingot acier ] [ seau vide ] [ lingot acier ] [ lingot acier ] [ lingot acier ] [ lingot acier ]
-
-Interrupteur pompiers phase I (celevator:fs1switch)
-
-[ bande acier ] [ lightstone rouge ] [ lightstone extra ] [ bande acier ] [ interrupteur ] [ teinture rouge ] [ bande acier ] [ ] [ ]
-
-Interrupteur générique (celevator:genericswitch)
-
-[ bande acier ] [ ] [ ] [ bande acier ] [ interrupteur ] [ teinture noire ] [ bande acier ] [ ] [ ]
-
-Borne de destination (celevator:dbdkiosk)
-
-[ bande acier ] [ circuit IC ] [ verre ] [ bande acier ] [ lightstone blanc ] [ verre ] [ bande acier ] [ ] [ verre ]
-
-Module Digilines (celevator:digilines_io) — nécessite le mod digilines :
-
-[ ] [ ] [ ] [ ] [ circuit IC ] [ ] [ fil digilines ] [ bande acier ] [ fil digilines ]
-
-Module Mesecons entrée / sortie — nécessite le mod mesecons :
-
-Entrée : [ fil mesecons ] [ bande acier ] [ bande acier ] Sortie : [ bande acier ] [ bande acier ] [ fil mesecons ] (rangées 1 et 2 vides, circuit IC au centre)
-
-## 3. Construire un ascenseur — guide complet
-
-Étape 1 — Creuser la gaine
-
-Creusez un puits vertical de minimum 3×3 blocs de large pour la gaine. La hauteur doit couvrir tous les étages que vous souhaitez desservir, plus la fosse en bas (au moins 2 blocs sous le premier palier) et la salle des machines en haut.
-
-Étape 2 — Installer les amortisseurs en fosse
-
-Au fond de la gaine, placez un ou deux amortisseurs (élastomère ou hydraulique). L'amortisseur hydraulique occupe 2 blocs de hauteur — vérifiez l'espace disponible.
-
-Étape 3 — Poser les rails de guidage
-
-Dans la gaine, placez les rails de guidage (guide_rail) en colonne verticale, un par bloc de hauteur. Utilisez la variante avec support (guide_rail_bracket) tous les quelques blocs pour fixer les rails au mur.
-
-Étape 4 — Poser le ruban de positionnement
-
-À côté des rails, placez le ruban de positionnement (tape) sur toute la hauteur de la gaine. Aux niveaux des paliers d'arrêt, remplacez les sections de ruban par le ruban avec aimants (tape_magnets) — c'est ce qui indique au système à quel étage il doit s'arrêter précisément.
-
-Étape 5 — Poser les portes de palier
-
-À chaque étage, installez une porte de palier (hwdoor_glass ou hwdoor_steel) dans le mur de la gaine. Les portes s'ouvrent automatiquement à l'arrivée de la cabine.
-
-Étape 6 — Poser les boutons d'appel
-
-À côté de chaque porte de palier, posez un bouton d'appel adapté :
-
-Palier intermédiaire → bouton double montée+descente (callbutton_both) ; Dernier palier en bas → bouton montée uniquement (callbutton_up) ; Dernier palier en haut → bouton descente uniquement (callbutton_down)
-
-Étape 7 — Installer la cabine
-
-Placez la cabine (car_standard ou autre variante) dans la gaine, en face des rails et du ruban.
-
-Étape 8 — Poser le contrôleur
-
-Dans la salle des machines (typiquement au sommet de la gaine), posez le contrôleur (celevator:controller). Il occupe 2 blocs de hauteur — assurez-vous d'avoir l'espace. Le contrôleur doit être orienté face à la gaine.
-
-Pour retirer le contrôleur, tenez la touche Sneak (shift) en cassant le bloc, sinon la destruction est bloquée. Ceci évite les suppressions accidentelles.
-
-Étape 9 — Poser le variateur (Drive)
-
-Le variateur (celevator:drive) se place à côté du contrôleur, légèrement en hauteur (au niveau du bloc supérieur du contrôleur, sur le côté). Le contrôleur détecte automatiquement le variateur adjacent à 90°.
-
-Étape 10 — Configurer via l'interface du contrôleur
-
-Frappez le contrôleur (clic gauche) pour ouvrir son panneau de configuration. L'interface permet de :
-
-Nommer les étages ; Régler la vitesse de déplacement (jusqu'à 20 m/s — au-delà de 7,5 m/s déconseillé en multijoueur) ; Configurer les niveaux de sécurité d'accès ; Régler les temporisateurs de portes (dwell, nudging) ; Activer les modes spéciaux (service indépendant, pompiers, inspection)
-
-Refermez le panneau en frappant à nouveau le contrôleur.
-
-Étape 11 — Associer les composants
-
-Via l'interface du contrôleur, associez les composants posés dans la gaine : boutons d'appel, lanternes, indicateurs de position. Chaque composant doit être lié à l'ID de la cabine correspondante.
+**Étape 11 : associer les composants.** Dans l'interface du contrôleur, associe les composants posés dans la gaine : boutons d'appel, lanternes, indicateurs de position. Chaque composant doit être lié à l'identifiant de la cabine correspondante.
 
 ## 4. Le contrôleur
 
-Le contrôleur est l'élément central du système. Il dispose de :
+Quand le panneau est ouvert (la porte du boîtier est visible), une animation différente s'affiche selon que la cabine bouge ou est à l'arrêt : c'est la LED d'état. L'interface montre l'état général de la cabine (position, vitesse, mode actuel), la configuration des étages (noms, accès), les réglages de vitesse et de portes, et un diagnostic en temps réel.
 
-Indicateurs visuels
+Il y a plusieurs modes de service :
+- Normal : le fonctionnement standard, collectif sélectif.
 
-Quand le panneau est ouvert (porte du boîtier visible), une animation différente s'affiche selon que la cabine est en mouvement ou à l'arrêt — c'est la LED de statut.
+- Service indépendant : la cabine ne répond qu'aux appels de l'intérieur (un opérateur dédié).
+- Service pompiers phase I : la cabine rejoint le palier de rappel et y attend.
 
-Interface de configuration
+- Service pompiers phase II : les pompiers contrôlent la cabine à la main depuis l'intérieur.
+- Inspection cabine : déplacement lent depuis le toit de la cabine.
 
-L'interface graphique donne accès à :
+- Inspection salle des machines : déplacement lent depuis le contrôleur.
 
-L'état général de la cabine (position, vitesse, mode actuel) ; La configuration des étages (noms, accès) ; Les paramètres de vitesse et de portes ; Le diagnostic en temps réel
+## 5. Les modes avancés
 
-Modes de service
+**Dispatching de groupe.** Le dispatcher gère jusqu'à 16 cabines avec un algorithme basé sur l'heure d'arrivée estimée réelle (ETA). Les boutons d'appel sont partagés entre toutes les cabines du groupe. Pour l'activer, associe un dispatcher aux contrôleurs concernés dans leurs interfaces.
 
-Normal : fonctionnement standard, collectif sélectif ; Service indépendant : la cabine ne répond qu'aux appels internes (opérateur dédié) ; Service pompiers phase I : la cabine rejoint le palier de rappel et attend ; Service pompiers phase II : contrôle manuel depuis la cabine pour les pompiers ; Inspection cabine : déplacement lent depuis le toit de la cabine ; Inspection salle machines : déplacement lent depuis le contrôleur
+**Dispatching par destination.** La borne de destination permet aux passagers de saisir leur étage avant de monter ; le système leur assigne alors la meilleure cabine. Il faut avoir activé le dispatching de groupe.
 
-Rechargement du firmware
+**Mode swing.** Une cabine en mode swing alterne entre le service du groupe et le service individuel selon la charge et l'heure. Cela se règle dans l'interface du contrôleur.
 
-La commande /celevator_reloadcontroller (privs server) recharge le firmware du contrôleur depuis le disque sans redémarrer le serveur — utile pour le développement ou le débogage.
+**Surveillance mView.** Avec le mod laptop, le logiciel de surveillance à distance mView permet de suivre l'état de toutes les cabines depuis n'importe où dans le monde.
 
-## 5. Modes de fonctionnement avancés
+## 6. Les intégrations facultatives
 
-Dispatching de groupe
+Le module d'entrée Mesecons déclenche des actions sur le contrôleur (appel de cabine, changement de mode) à partir de signaux Mesecons. Le module de sortie Mesecons émet un signal selon les événements de l'ascenseur (arrivée à un étage, ouverture de porte…).
 
-Le dispatcher (celevator:dispatcher) gère un groupe de jusqu'à 16 cabines avec un algorithme de dispatching par ETA (Estimated Time of Arrival) réel. Les boutons d'appel sont partagés entre toutes les cabines du groupe.
+Le module Digilines permet la communication dans les deux sens avec des Luacontrollers par le réseau Digilines, par exemple pour afficher l'étage courant sur un écran externe ou déclencher une action à l'arrivée d'une cabine.
 
-Pour activer le mode groupe : associez un dispatcher aux contrôleurs concernés via leurs interfaces respectives.
+Avec le mod xcompat, les recettes s'adaptent aux ingrédients de n'importe quel jeu de base pris en charge. Avec basic_materials, elles utilisent des composants plus réalistes : barres et bandes d'acier, circuit intégré, moteur, fil de cuivre, feuille de plastique, silicium.
 
-Dispatching par destination (DBD)
+## 7. Les commandes de chat
 
-La borne de destination (celevator:dbdkiosk) permet aux passagers de saisir leur étage de destination avant de monter dans la cabine. Le système assigne alors la cabine optimale. Nécessite le mode dispatching de groupe.
+- /carcall <ID cabine> <numéro d'étage> : envoie un appel depuis l'intérieur de la cabine indiquée.
 
-Mode swing
+- /upcall <ID cabine> <numéro d'étage> : envoie un appel de palier pour monter.
+- /downcall <ID cabine> <numéro d'étage> : envoie un appel de palier pour descendre.
 
-Une cabine en mode swing alterne entre le service du groupe et le service individuel selon la charge et l'heure. Configurable depuis l'interface du contrôleur.
+- /elevstatus <ID cabine> : affiche l'état de la cabine (position, vitesse, mode).
 
-Intégration mView
-
-Si le mod laptop est installé, le logiciel mView de surveillance à distance est disponible. Il permet de monitorer l'état de toutes les cabines depuis n'importe où dans le monde.
-
-## 6. Intégrations optionnelles
-
-Mesecons
-
-Le module d'entrée Mesecons (celevator:mesecons_input) permet de déclencher des actions sur le contrôleur (appel de cabine, changement de mode) à partir de signaux Mesecons.
-
-Le module de sortie Mesecons (celevator:mesecons_output) émet un signal Mesecons en fonction d'événements de l'ascenseur (arrivée à un étage, ouverture de porte…).
-
-Digilines
-
-Le module Digilines (celevator:digilines_io) permet la communication bidirectionnelle avec des Luacontrollers via le réseau Digilines. Exemples d'usage : afficher l'étage courant sur un écran externe, déclencher une action à l'arrivée d'une cabine.
-
-xcompat
-
-Si le mod xcompat est installé, les recettes s'adaptent automatiquement aux ingrédients de n'importe quel jeu de base supporté.
-
-basic_materials
-
-Si installé, les recettes utilisent des composants plus réalistes : barres acier, bandes acier, circuit intégré, moteur, fil de cuivre, feuille plastique, silicium.
-
-## 7. Commandes de chat
-
-Commande : Paramètres : Description ; /carcall : Envoie un appel interne à la cabine spécifiée ; /upcall : Envoie un appel de palier montée ; /downcall : Envoie un appel de palier descente ; /elevstatus : Affiche l'état actuel de la cabine (position, vitesse, mode) ; /celevator_reloadcontroller : aucun : Recharge le firmware (privs server requis)
-
-L'ID cabine est un numéro attribué automatiquement à la pose du contrôleur. Il est visible dans l'interface du contrôleur et dans l'infotext du bloc.
+L'ID cabine est un numéro attribué automatiquement à la pose du contrôleur. Tu le vois dans l'interface du contrôleur et dans le texte d'information du bloc.
 
 ## 8. Conseils et problèmes courants
 
-Le contrôleur ne détecte pas le variateur
+**Le contrôleur ne détecte pas le variateur.** Le variateur doit être exactement à côté et un peu en hauteur du contrôleur, à 90° par rapport à sa face avant. Vérifie l'orientation du contrôleur (face avant vers la gaine) et repositionne le variateur si besoin.
 
-Le variateur doit être placé exactement à côté et légèrement en hauteur du contrôleur, à 90° par rapport à sa face avant. Vérifiez l'orientation du contrôleur (la face avant doit faire face à la gaine) et repositionnez le variateur si besoin.
+**La cabine ne s'arrête pas précisément aux étages.** Vérifie que le ruban avec aimants est posé au niveau exact de chaque palier d'arrêt. Sans aimants, la cabine ne détecte pas la zone de nivellement et s'arrête approximativement.
 
-La cabine ne s'arrête pas précisément aux étages
+**Les portes ne s'ouvrent pas.** Vérifie que les portes de palier sont associées à la bonne cabine dans l'interface du contrôleur, et que la cabine est bien alignée verticalement avec la porte.
 
-Vérifiez que le ruban avec aimants (tape_magnets) est bien posé au niveau exact de chaque palier d'arrêt. Sans aimants, la cabine ne peut pas détecter la zone de nivellement (DZ) et s'arrête approximativement.
+**Vitesse déconseillée en multijoueur.** Au-delà de 7,5 m/s, la synchronisation entre clients peut causer des problèmes visuels ou de position. Limite la vitesse à 7,5 m/s maximum sur un serveur multijoueur.
 
-Les portes ne s'ouvrent pas
-
-Vérifiez que les portes de palier sont bien associées à la bonne cabine dans l'interface du contrôleur. Vérifiez aussi que la cabine est bien alignée avec la porte (positionnement vertical correct).
-
-Vitesse déconseillée en multijoueur
-
-Au-delà de 7,5 m/s, la synchronisation entre clients peut causer des problèmes visuels ou de positionnement. Limitez la vitesse à 7,5 m/s maximum pour un serveur multijoueur.
-
-Impossible de retirer le contrôleur
-
-Maintenez la touche Sneak (shift) tout en cassant le contrôleur. Cette protection empêche les suppressions accidentelles.
-
-Consulter le manuel complet
-
-Le dépôt contient un manuel PDF complet (docs/celevator_controller_manual.pdf) couvrant en détail l'installation, la configuration, et les procédures de service.
+**Impossible de retirer le contrôleur.** Maintiens la touche Sneak (Maj) pendant que tu le casses : cette protection évite les suppressions accidentelles.

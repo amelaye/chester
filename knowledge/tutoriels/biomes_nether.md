@@ -2,32 +2,31 @@
 titre: Nether
 mots: nether, base, profond, geodes, beryl, bastions, tutoriel, tuto, tutorial, guide, aide, help, biome, enfer, hell, portail, portal
 mods: nether
-source: wiki biomes:nether
-genere: oui
+source: wiki biomes:nether ; reformulé le 2026-12-05
 ---
 
-Le Nether est un biome infernal parsemé de lacs de lave et de profonds précipices dangereux. Inspiré de celui de Minecraft, il présente quelques différences. Dans Minecraft, le Nether est vraiment un univers à part, à la différence du monde "normal", appelé "overworld". Dans Minetest, comme il est impossible de créer des univers différents, il a été choisi de mettre ce biome en grande profondeur, sur ce serveur il se situe à partir -5000 blocs.
+Le Nether est un biome infernal, parsemé de lacs de lave et de profonds précipices dangereux. Il est inspiré de celui de Minecraft, avec quelques différences. Dans Minecraft, c'est un univers à part, distinct du monde « normal » appelé overworld. Ici, comme on ne peut pas créer plusieurs univers, le Nether a été placé en grande profondeur : sur ce serveur, il commence à -5000 blocs.
 
-La mise à jour de 2023 de ce mod a rendu le lieu particulièrement intéressant grâce à l'ajout de biomes et de sons effrayants!
+La mise à jour de 2023 du mod l'a rendu bien plus intéressant, avec de nouveaux biomes et des sons effrayants.
 
-On y accède en fabriquant un portail.
+## Entrer dans le Nether
 
-Il se crée comme dans Minecraft, des blocs d'obsidienne sur 2x3, mais s'allume avec un cristal de mese.
+On y accède en fabriquant un portail. Comme dans Minecraft, on construit un cadre de blocs d'obsidienne de 2 sur 3, mais on l'allume avec un cristal de mese.
 
-N'utilisez pas des travelnets pour aller dans le Nether, même s'il se situe à -5000 de profondeur, le jeu ne le considère pas comme faisant partie de l'overworld.
+Attention : n'utilise pas de travelnet pour aller dans le Nether. Même s'il est à -5000 de profondeur, le jeu ne le considère pas comme faisant partie de l'overworld.
 
 ## Le Nether de base
 
-Celui qui existait avant la mise à jour de 2023 était peu intéressant, on y trouvait juste de la pierre du Nether, de la glowstone et de la lave. Rien de bien transcendant, une fois qu'on l'avait vu, on avait tout vu, et à l'époque certains joueurs étaient même d'accord pour que je le désinstalle.
+C'est celui qui existait avant la mise à jour de 2023. Il était peu intéressant : on n'y trouvait que de la pierre du Nether, de la glowstone et de la lave. Une fois qu'on l'avait vu, on avait tout vu, et certains joueurs étaient même d'accord pour que l'administratrice désinstalle le mod.
 
 ## Le Nether profond
 
-Constitué de pierres bleues et d'immenses lacs de lave. On y trouve également des stalactites de glowstone bleue.
+Il est fait de pierres bleues et d'immenses lacs de lave. On y trouve aussi des stalactites de glowstone bleue.
 
-## Les Géodes de beryl
+## Les géodes de béryl
 
-Proches du Nether profond, vous pouvez trouver ces immenses géodes rouges magnifiques, attention où vous posez les pieds !
+Près du Nether profond, il y a d'immenses et magnifiques géodes rouges. Fais attention où tu poses les pieds !
 
 ## Les bastions
 
-Cherchez bien, des forts peuvent se trouver dans les méandres de ces enfers, il se peut même qu'il y ait des trésors ! Dès que j'en trouve un, je le prends en photo :-) !
+Cherche bien : des forts se cachent dans les méandres de ces enfers, et il peut même y avoir des trésors.

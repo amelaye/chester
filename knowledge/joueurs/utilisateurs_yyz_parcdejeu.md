@@ -1,14 +1,13 @@
 ---
 titre: Le parc d'attractions — construction de YYZ
-mots: parc, attractions, construction, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, constructions, construit, built, build, qui, who, yyz
-source: wiki utilisateurs:yyz:parcdejeu
-genere: oui
+mots: parc, attractions, construction, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, constructions, construit, built, build, qui, who, yyz, parc de jeux, grand huit, tic-tac-toe, puissance 4, labyrinthe, belvedere, amusement park, train du parc de jeux, station
+source: wiki utilisateurs:yyz:parcdejeu ; reformulé le 2026-12-05
 ---
 
-Concepteur : YYZ ; Fin de construction : 2021 ; Type : Parc d'attractions ; Train : Train du Parc de jeux ; Station : Parc de jeux
+Le parc d'attractions est une construction de YYZ, terminée en 2021. On y va avec le train du Parc de jeux, station Parc de jeux.
 
-L'idée est vraiment sympa, ce parc est pourvu :
+L'idée est vraiment sympa. Le parc comprend :
 
-D'une sorte de "grand huit" sous-marin ; D'un jeu grandeur nature de tic-tac-toe ; D'un grand labyrinthe
+Une sorte de « grand huit » sous-marin ; un jeu grandeur nature de tic-tac-toe ; un grand labyrinthe.
 
-Constructions présentées en photo sur le wiki : Grand Huit ; Tic-Tac-Toe ; Puissance 4 ; Labyrinthe ; Belvédère.
+Le wiki montre aussi en photo un Puissance 4 et un belvédère.

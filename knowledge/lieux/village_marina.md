@@ -1,8 +1,7 @@
 ---
-titre: Marina — Le village Beauvallon
-mots: marina, village, beauvallon, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions
-source: wiki village:marina
-genere: oui
+titre: La marina (Beauvallon)
+mots: marina, port de plaisance, harbour, village, beauvallon, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, forum, metro
+source: wiki village:marina ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Début de construction : Octobre 2022 ; Nombre d'étages : variable ; Ligne Métro : 1 ; Station : Forum
+La marina est un lieu du quartier ville du village Beauvallon. Amelaye l'a commencée en octobre 2022. Le nombre d'étages varie selon les endroits. On y accède par la ligne 1 du métro, station Forum.

@@ -72,13 +72,18 @@ end
 
 local FOLLOWUP = "\n- Le message précédent du joueur et ta question de précision sont fournis : le joueur vient de "
 	.. "préciser ce qu'il cherche. Réponds maintenant à sa question de départ, sans reposer de question."
+local CONVERSATION = "\n- Tes derniers échanges avec ce joueur sont fournis : son message peut en être la suite "
+	.. "(« et lui ? », « amelaye aussi », « oui ») ; comprends-le grâce à la conversation. S'il change de sujet, "
+	.. "réponds à sa nouvelle question."
 
---- Prompt système complet pour une langue ("fr" | "en") et un contexte. opts.followup : réponse à une précision.
+--- Prompt système complet pour une langue ("fr" | "en") et un contexte. opts.followup : réponse à une précision ;
+--- opts.conversation : échanges précédents fournis.
 function M.system_prompt(lang, context_text, opts)
 	local l = LANG[lang] or LANG.fr
+	opts = opts or {}
+	local suite = opts.followup and FOLLOWUP or (opts.conversation and CONVERSATION or "")
 	return RULES .. "\n- Question hors du jeu (politique, personnes réelles hors du serveur, etc.) : réponds seulement « "
-		.. l.refusal .. " »" .. ((opts and opts.followup) and FOLLOWUP or "") .. "\n" .. l.instruction .. "\n\n"
-		.. context_text
+		.. l.refusal .. " »" .. suite .. "\n" .. l.instruction .. "\n\n" .. context_text
 end
 
 return M

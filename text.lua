@@ -56,6 +56,9 @@ function M.normalize(w)
 	w = squeeze(w)
 	-- pluriel : « s » final, ou « x » des pluriels en -aux / -eux / -oux (pas « trex », « box »…)
 	if #w > 3 and (w:sub(-1) == "s" or w:match("[aeo]ux$")) then w = w:sub(1, -2) end
+	-- infinitif en -er des mots longs : « commencer » = « commence » = « commencé » (accents déjà repliés),
+	-- « pecher » = « peche » ; pas les mots courts (« fer », « mer », « acier », « hiver »)
+	if #w >= 6 and w:sub(-2) == "er" then w = w:sub(1, -2) end
 	return w
 end
 

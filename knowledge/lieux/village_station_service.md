@@ -1,24 +1,19 @@
 ---
-titre: STATION-SERVICE — Le village Beauvallon
-mots: station, service, village, beauvallon, pompes, boutique, auto, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions
-source: wiki village:station_service
-genere: oui
+titre: La station-service (Beauvallon)
+mots: station, service, village, beauvallon, pompes, boutique, auto, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, station-service, gas station, petrol, lav'auto, car wash, nourriture, food, bakedclay, centre commercial, zone industrielle, metro
+source: wiki village:station_service ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Fin de construction : ? ; Nombre d'étages : 1 ; Type : station-service ; Ligne Métro : 1 ; Station : Zone industrielle
-
-Cela faisait longtemps que je voulais en construire une, ce qui est chose faite. Pour se faire, quoi de mieux que de se trouver en face du centre commercial ?
-
-Admirez ce joli coucher de soleil 8-)
+La station-service est un bâtiment du village Beauvallon, construit par amelaye, qui voulait en construire une depuis longtemps. Elle a 1 étage. La date de fin de construction n'est pas connue. Elle est en face du centre commercial. On y accède par la ligne 1 du métro, station Zone industrielle.
 
 ## Les pompes
 
-Faites avec un peu de bakedclay et quelques écrans.
+Elles sont faites avec un peu de bakedclay (de l'argile cuite) et quelques écrans.
 
 ## La boutique
 
-Ici, on peut acheter un peu de nourriture industrielle (c'est pour ça que les prix sont bas), telle qu'on peut en trouver dans n'importe quelle station-service.
+On y achète un peu de nourriture industrielle, comme dans n'importe quelle station-service. C'est pour cela que les prix sont bas.
 
-## Le "Lav'auto"
+## Le « Lav'auto »
 
-Le circuit lavant marche pour de bon, les pipes transparents donnent l'illusion d'un circuit de séchage.
+Le circuit de lavage fonctionne pour de bon. Les tuyaux transparents donnent l'illusion d'un circuit de séchage.

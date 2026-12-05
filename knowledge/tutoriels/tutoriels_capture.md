@@ -2,8 +2,46 @@
 titre: Les animaux : la capture
 mots: animaux, capture, tutoriel, tuto, tutorial, guide, aide, help, capturer, catch, attraper, lasso, filet, net
 mods: mobs
-source: wiki tutoriels:capture
-genere: oui
+source: wiki tutoriels:capture ; reformulé le 2026-12-05
 ---
 
-Canard : Le nourrir avec des graines de blé puis le capturer avec un filet ; Castor : Le capturer avec le lasso Petz ; Chat : Le nourrir avec des souris puis le capturer à main nue ; Chauve souris : La capturer avec un filet ; Cheval : Le nourrir avec du blé ou des pommes puis le capturer avec le lasso Mobs ; Chèvre : La capturer avec le lasso Petz ; Chien : Le nourrir avec de la viande puis le capturer avec le lasso Petz ; Chimpanzé : Le nourrir avec des myrtilles puis le capturer avec le lasso Petz ; Cochon : Le nourrir avec du blé puis le capturer avec le lasso Petz ; Dauphin : Non capturable ; Dromadaire : Le nourrir avec des arbustes secs puis le capturer avec le lasso Petz ; Écureuil : Le nourrir avec des grains de blé puis le capturer avec le lasso Petz ; Eléphant : Le nourrir avec des pousses d'acacia puis le capturer avec le lasso Petz ; Grenouille : La capturer avec un filet ; Grizzly : Le fouetter avec le fouet Petz puis le capturer avec le lasso Petz ; Hamster : Le nourrir avec des graines de blé puis le capturer avec un filet ; Lapin : Le nourrir avec des carottes puis le capturer à main nue ; Leopard : Le fouetter avec le fouet Petz puis le capturer avec le lasso Petz ; Leopard des neiges : Le fouetter avec le fouet Petz puis le capturer avec le lasso Petz ; Lion : Le fouetter avec le fouet Petz puis le capturer avec le lasso Petz ; Loup : Le nourrir avec de la viande puis le capturer avec le lasso Petz ; Luciole : La capturer avec un filet ; Manchot : Le nourrir avec du poisson pêché puis le capturer avec le lasso Mobs ; Mouton : Le nourrir avec de l'avoine, du blé, de l'herbe, de l'orge ou du seigle puis le capturer avec le lasso Mobs ; Ours polaire : Le fouetter avec le fouet Petz puis le capturer avec le lasso Petz ; Panda : Le nourrir avec du papyrus puis le capturer avec le lasso Mobs ; Papillon : Le capturer avec un filet ; Papillon de nuit : Le capturer avec un filet ; Perroquet : Le nourrir avec du grain de blé puis le capturer avec un filet ; Pigeon : Le nourrir avec du grain de blé puis le capturer avec un filet ; Poisson : Utiliser une canne à pêche pour capturer ceux du mod Ethereal (les autres sont non capturables) ; Poule : La nourrir avec du grain de blé puis la capturer à main nue ; Renard : Le nourrir avec de la viande puis le capturer avec le lasso Petz ; Sanglier : Le nourrir avec des pommes puis le capturer avec le lasso Mobs ; Tortue : La capturer avec un filet ; Toucan : Le nourrir avec des pommes puis le capturer avec le lasso Mobs ; Vache : La nourrir avec de l'avoine, du blé, de l'herbe, de l'orge ou du seigle puis la capturer avec le lasso Mobs
+Chaque animal se capture à sa façon : à main nue, avec un filet, avec un lasso (celui du mod Petz ou celui du mod Mobs), parfois après l'avoir nourri ou fouetté. Voici le détail par méthode.
+
+## Au filet
+
+Ces animaux se capturent directement avec un filet : la chauve-souris, la grenouille, la luciole, le papillon, le papillon de nuit et la tortue.
+
+Pour ceux-ci, il faut d'abord les nourrir avec des graines de blé, puis les capturer avec un filet : le canard, le hamster, le perroquet et le pigeon.
+
+## À main nue
+
+Pour ces animaux, on les nourrit d'abord, puis on les capture à main nue : le chat (avec des souris), le lapin (avec des carottes) et la poule (avec des grains de blé).
+
+## Au lasso Petz
+
+Le castor et la chèvre se capturent directement avec le lasso Petz.
+
+Pour ces animaux, il faut d'abord les nourrir, puis les capturer avec le lasso Petz :
+- le chien, le loup et le renard : de la viande ;
+- le chimpanzé : des myrtilles ;
+- le cochon : du blé ;
+- le dromadaire : des arbustes secs ;
+- l'écureuil : des grains de blé ;
+- l'éléphant : des pousses d'acacia.
+
+## Les fauves : fouet puis lasso Petz
+
+Le grizzly, le léopard, le léopard des neiges, le lion et l'ours polaire doivent d'abord être fouettés avec le fouet Petz, puis capturés avec le lasso Petz.
+
+## Au lasso Mobs
+
+Ces animaux se nourrissent d'abord, puis se capturent avec le lasso Mobs :
+- le cheval : du blé ou des pommes ;
+- le manchot : du poisson pêché ;
+- le mouton et la vache : de l'avoine, du blé, de l'herbe, de l'orge ou du seigle ;
+- le panda : du papyrus ;
+- le sanglier et le toucan : des pommes.
+
+## Cas particuliers
+
+Le dauphin n'est pas capturable. Pour les poissons, on utilise une canne à pêche, mais seulement pour ceux du mod Ethereal : les autres ne sont pas capturables.

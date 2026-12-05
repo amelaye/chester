@@ -1,10 +1,9 @@
 ---
-titre: Animalerie — Le village Beauvallon
-mots: animalerie, village, beauvallon, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions
-source: wiki village:animalerie
-genere: oui
+titre: L'animalerie (Beauvallon)
+mots: animalerie, village, beauvallon, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, animal, animaux, adopter, adopt, pet shop, capture, boutique, shop, place de la mairie, metro
+source: wiki village:animalerie ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Début et fin de construction : Décembre 2022 ; Nombre d'étages : - ; Ligne Métro : 1 ; Station : Place de la Mairie
+L'animalerie est une boutique du village Beauvallon, construite par amelaye en décembre 2022. On y accède par la ligne 1 du métro, station Place de la Mairie.
 
-Il est parfois difficile de captures certaines espèces d'animaux disponibles dans le jeu. Cette boutique vous permettra d'acheter d'adopter un animal, ainsi que divers accessoires permettant la capture ou le divertissement / confort de votre petit protégé.
+Certaines espèces d'animaux du jeu sont difficiles à capturer. Dans cette boutique, tu peux adopter un animal. Tu y trouves aussi divers accessoires pour le capturer, ou pour le divertir et le mettre à l'aise.

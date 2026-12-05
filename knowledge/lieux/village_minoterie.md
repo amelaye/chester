@@ -1,30 +1,19 @@
 ---
-titre: LA MINOTERIE — Le village Beauvallon
-mots: minoterie, village, beauvallon, atelier, farming, bureaux, chaussee, triage, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions
-source: wiki village:minoterie
-genere: oui
+titre: La minoterie (Beauvallon)
+mots: minoterie, mill, flour mill, village, beauvallon, atelier, farming, bureaux, chaussee, triage, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, usine, factory, farine, flour, pates, pasta, gateaux, chanvre, hemp, cereales, ble, orge, avoine, moelle, engrais, fertilizer, pipeworks, machines, zone industrielle, metro
+source: wiki village:minoterie ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Fin de construction : ? ; Nombre d'étages : 2 ; Type : Usine ; Ligne Métro : 1 ; Station : Zone industrielle
+La minoterie est une usine du village Beauvallon, construite par amelaye. Elle a 2 étages. On y accède par la ligne 1 du métro, station Zone industrielle. La date de fin de construction n'est pas connue.
 
-J'ai voulu commencer à faire des machines fin 2020. J'avais construit à cet effet une usine, qui aurait pour but de faire des pâtes et des gâteaux. La finition a été mise de côté suite à une mauvaise manipulation de Worldedit. Puis j'ai eu envie de m'y remettre.
+## Historique
 
-J'aime bien le côté avant/après ... quand on construit, on ne sait jamais à quoi la zone va ressembler plus d'un an après ...
+Fin 2020, amelaye a voulu commencer à faire des machines. Elle a construit pour cela une usine destinée à fabriquer des pâtes et des gâteaux. La finition a été mise de côté après une mauvaise manipulation de WorldEdit, puis elle a eu envie de s'y remettre. Elle aime ce côté avant/après : quand on construit, on ne sait jamais à quoi la zone ressemblera plus d'un an après. Le wiki montre la minoterie en février 2021, puis en mai 2022.
 
-Février 2021 : Mai 2022
+## Au premier étage
 
-## Atelier farming
+L'atelier farming se découpe en deux parties : la culture des céréales (blé, orge, avoine...) et du chanvre pour faire de l'huile. Un deuxième ensemble de machines fabrique de la moelle, utilisée comme engrais. Le premier étage abrite aussi le bureau du comptable et le bureau du directeur.
 
-La pièce se découpe en deux parties : la culture des céréales (blé, orge, avoine ...) et du chanvre pour faire de l'huile.
+## Au rez-de-chaussée : le triage
 
-Il y a un deuxième ensemble de machines qui permettent de créer de la moelle qui sera utilisée comme engrais.
-
-## Bureaux
-
-Bureau du comptable.
-
-Bureau du directeur.
-
-## Rez-de-chaussée : triage
-
-Ici on trouve le cœur des machines avec le réseau pipeworks qui permettent le tri des récoltes. Ici sont fabriquées également les farines, puis les pâtes.
+C'est le cœur des machines, avec un réseau de tuyaux (pipeworks) qui trie les récoltes. On y fabrique aussi les farines, puis les pâtes.

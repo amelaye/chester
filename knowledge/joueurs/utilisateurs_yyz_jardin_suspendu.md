@@ -1,14 +1,9 @@
 ---
-titre: Le Jardin Public — construction de YYZ
-mots: jardin, public, construction, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, constructions, construit, built, build, qui, who, yyz
-source: wiki utilisateurs:yyz:jardin_suspendu
-genere: oui
+titre: Le Jardin Public (Jardin Suspendu) — construction de YYZ
+mots: jardin, public, construction, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, constructions, construit, built, build, qui, who, yyz, jardin suspendu, suspendu, cultures gratuites, graines, technic, machines, nouveaux joueurs, debutant, replanter
+source: wiki utilisateurs:yyz:jardin_suspendu ; reformulé le 2026-12-05
 ---
 
-Concepteur : YYZ ; Fin de construction : 2021 ; Nombre d'étages : - ; Type : Jardin
+Le jardin public est un jardin construit par YYZ, terminé en 2021. YYZ a eu la gentillesse de permettre aux nouveaux joueurs de profiter de cultures gratuites : plantes, graines… Des machines utiles sont aussi à disposition, ce qui facilite les premières manipulations avec le mod technic.
 
-YYZ a eu la gentillesse de permettre aux nouveaux utilisateurs de pouvoir profiter de cultures gratuites, ils peuvent ainsi disposer de plantes, graines. Sont disponible également des machines utiles, ce qui facilite les premières manipulations de machines du mod technic.
-
-Merci de replanter après cueillette, afin de permettre aux autres d'en profiter !
-
-Constructions présentées en photo sur le wiki : Vue d'ensemble du jardin public ; Machines mises à disposition.
+Merci de replanter après avoir cueilli, pour que les autres puissent en profiter !

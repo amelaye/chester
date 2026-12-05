@@ -1,26 +1,15 @@
 ---
-titre: Forum — Le village Beauvallon
-mots: forum, village, beauvallon, hall, accueil, auditorium, cafeteria, pride, monument, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions
-source: wiki village:forum
-genere: oui
+titre: Le forum (Beauvallon)
+mots: forum, village, beauvallon, hall, accueil, auditorium, cafeteria, pride, monument, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, bibliotheque, library, hamburgers, jardin, salles de cours, conferences, pride month, metro
+source: wiki village:forum ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Nombre d'étages : 3 ; Ligne Métro : 1 ; Station : Forum
+Le forum est un grand bâtiment blanc vitré, que tu trouves en remontant l'allée principale du village Beauvallon. On peut y en apprendre plus sur les activités de l'admin. Amelaye l'a construit ; il a 3 étages. On y accède par la ligne 1 du métro, station Forum.
 
-En remontant l'allée principale, vous trouverez un grand bâtiment blanc vitré. Il s'agit du Forum, lieu où on peut en apprendre plus sur les activités de l'admin.
+## À l'intérieur
 
-## Hall d'accueil
+Le hall d'accueil ressemble à une grande bibliothèque. L'auditorium accueillera peut-être un jour des conférences : amelaye y pense à terme, même si le projet est ambitieux. À la cafétéria, on peut dévorer des hamburgers faits maison. Il y a aussi des salles de cours, un jardin et le Pride Monument.
 
-Comme une grande bibliothèque :-)
+## Le Pride Monument
 
-## Auditorium
-
-Je pense à terme pouvoir faire en sorte d'y organiser des conférences (le projet est certes ambitieux, mais il se vaut ;-))
-
-## Cafétéria
-
-Ici on peut dévorer des hamburgers faits maison !
-
-## Pride Monument
-
-Je ne crie pas certaines choses qui me concernent sur tous les toits, mais je ne m'en cache pas, parce que ma personnalité contient plein de choses, et mon homosexualité en fait partie. Et ça m'a tenu à cœur en juin 2020 de célébrer la pride month à ma manière. Parce que certaines mentalités ont besoin de changer.
+Amelaye a eu à cœur de célébrer le mois des fiertés (pride month) en juin 2020 à sa manière, parce que certaines mentalités ont besoin de changer.

@@ -1,24 +1,23 @@
 ---
 titre: Turrican (joueur du serveur)
-mots: turrican, joueur, serveur, constructions, collaborations, gares, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, construit, built, build, qui, who
-source: wiki utilisateurs:turrican:start
-genere: oui
+mots: turrican, qui est turrican, presentation, profil, joueur, serveur, constructions, collaborations, gares, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, construit, built, build, qui, who, moderateur, tour, tours, taipei, defense, phare, gares, collaboration, colisee, maitre des cieux, beton, concrete, tower
+source: wiki utilisateurs:turrican:start ; reformulé le 2026-12-05
 ---
 
-Rôle IRL : Modérateur ; Rôle RP : Builder hors-pair ; Faction : builders ; Ce joueur habite à ?
+Turrican est un joueur du serveur, modérateur. Dans le roleplay, c'est un builder hors pair, de la faction des bâtisseurs. Il aime construire dans les plaines et il construit des lignes de trains.
 
-Ce joueur aime construire dans les plaines ; Constructeur de lignes de trains
+Qui est Turrican ? C'est le Maître des cieux et du béton ! Si tu vois des tours qui montent jusqu'aux nuages, tu es sans doute chez lui. Ses tours sont des représentations réalistes de monuments existants.
 
-Turrican, c'est le Maître des cieux et du béton ! Si vous voyez des tours qui montent jusqu'aux nuages, pas de doute, vous êtes chez lui ! Qui plus est, ses tours sont des représentations réalistes de monuments existants. Quand il ne build pas ses merveilles, il est toujours à votre écoute et d'une aide précieuse. On ne compte plus le nombre de bâtiments où il a proposé sa collaboration. On lui doit l'intégration de Luffy0805 !
+Quand il ne construit pas ses merveilles, il est toujours à l'écoute et d'une aide précieuse. On ne compte plus les bâtiments où il a proposé sa collaboration. C'est lui qui a intégré Luffy0805 sur le serveur.
 
 ## Ses constructions
 
-Jardin public ; Usine publique ; Tour Taipei ; Taipei World Trade Center ; Chic'tower ; La défense ; Tour Starfleet Communications ; Phare du Creach ; Le monument Guardian (sans les guardians)
+Le jardin public ; l'usine publique ; la tour Taipei ; le Taipei World Trade Center ; la Chic'tower ; la Défense ; la tour Starfleet Communications ; le phare du Creach ; le monument Guardian (sans les guardians).
 
 ## Collaborations
 
-Musée des bois (avec tanavit) ; Colisée (avec amelaye)
+Le musée des bois (avec Tanavit) ; le Colisée (avec amelaye).
 
 ## Gares
 
-Gare de Tatawine ; La gare du Circus Maximus
+La gare de Tatawine ; la gare du Circus Maximus.

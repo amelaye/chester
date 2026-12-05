@@ -1,14 +1,9 @@
 ---
-titre: Ile volante — construction de YYZ
-mots: volante, construction, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, constructions, construit, built, build, qui, who, yyz
-source: wiki utilisateurs:yyz:ile_volante
-genere: oui
+titre: L'île volante — construction de YYZ
+mots: volante, construction, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, constructions, construit, built, build, qui, who, yyz, ile, island, biomes, travelnet, artichauts, terraform
+source: wiki utilisateurs:yyz:ile_volante ; reformulé le 2026-12-05
 ---
 
-Concepteur : YYZ ; Fin construction : Janvier 2023 ; Nombre d'étages : -
+L'île volante est une construction de YYZ, terminée en janvier 2023. On y accède par son travelnet. L'île réunit tous les biomes du jeu.
 
-Accessible via son travelnet, cette île vous propose tous le mix actuel des différents biomes rencontrés dans le jeu.
-
-Une vraie prouesse, en sachant que le joueur a tout terraformé A LA MAIN !!!
-
-Un grand jardin où YYZ fait pousser ses artichauts :)
+C'est une vraie prouesse : le joueur a tout terraformé à la main ! Il y a aussi un grand jardin où YYZ fait pousser ses artichauts.

@@ -2,34 +2,35 @@
 titre: Biomes du mod Ethereal
 mots: biomes, ethereal, forets, champignons, sakuras, terrains, frost, garrigues, heal, trees, arbres, brules, deserts, enfer, tutoriel, tuto, tutorial, guide, aide, help, biome
 mods: ethereal
-source: wiki biomes:ethereal
-genere: oui
+source: wiki biomes:ethereal ; reformulé le 2026-12-05
 ---
+
+Le mod ethereal ajoute plusieurs biomes à la carte. En voici le tour.
 
 ## Les forêts de champignons
 
-Pour l'anecdote personnelle, j'ai déjà fait des rêves où je voyais des forêts de champignons géants. Alors forcément, j'adore, tout simplement. Le biome est reconnaissable également grâce à son sol violet de mousse de champignons, et il n'y pousse que des petits champignons, rien d'autre.
+On les reconnaît à leur sol violet de mousse de champignons. Il n'y pousse que des petits champignons, rien d'autre. C'est un biome très apprécié sur le serveur.
 
 ## Forêts de Sakuras
 
-Ce biome est super joli, grâce à son sol vert clair et ses cerisiers qui poussent dessus, reconnaissable à leur feuilles roses ou blanches. Malheureusement, pour des raisons de réduction de lag, j'ai dû changer les textures. Mais je pense remettre la texture par défaut, après une grosse manip technique que je prévois de faire.
+Un biome très joli, avec un sol vert clair et des cerisiers aux feuilles roses ou blanches. Pour réduire le lag, les textures ont été changées ; l'administratrice pense remettre celles par défaut plus tard.
 
-## Les terrains "Frost"
+## Forêts de bananiers, forêts de bambous et garrigues
 
-Ce biome est plutôt rare, et assez peu étendu.
+Les forêts de bananiers et de bambous font aussi partie des biomes d'ethereal. Dans les garrigues, on trouve des citronniers et des oliviers.
 
-## Les garrigues
+## Les terrains « Frost »
 
-S'y trouvent des citronniers et des oliviers.
+Un biome plutôt rare et assez peu étendu.
 
-## Forêts de "Heal trees"
+## Forêts de « Heal trees »
 
-Le biome le plus rare, situé très haut, dans la neige. Les heal trees s'y trouvent, les pommes dorées qu'ils produisent régnèrent énormément de santé.
+C'est le biome le plus rare, situé très haut, dans la neige. Les heal trees y poussent : leurs pommes dorées rendent énormément de santé.
 
 ## Forêts d'arbres brûlés
 
-Rien de bien séduisant dans ce biome, il n'y a que de la terre sèche et des troncs noirs.
+Rien de bien séduisant ici : il n'y a que de la terre sèche et des troncs noirs.
 
 ## Déserts de l'enfer
 
-On les voit de loin, l'herbe qui y pousse est rouge, et aucun arbre n'y est présent. On y retrouve toutefois des petits lacs de lave entourés de pierre d'obsidienne. Du soufre peut s'y trouver.
+On les voit de loin : l'herbe y est rouge et il n'y a aucun arbre. On y trouve de petits lacs de lave entourés d'obsidienne, et parfois du soufre.

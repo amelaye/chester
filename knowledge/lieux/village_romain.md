@@ -1,14 +1,9 @@
 ---
-titre: Village Romain
-mots: village, romain, colisee, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, rome, roman, nouvelle rome, new rome
-source: wiki village_romain
-genere: oui
+titre: Le village romain
+mots: village, romain, colisee, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, rome, roman, nouvelle rome, new rome, roman village, coliseum, colosseum, thermes, baths, hippodrome, circus maximus, aqueduc, aqueduct, senat, senate, temple, tour de guet, c quoi, what is
+source: wiki village:romain ; reformulé le 2026-12-05
 ---
 
-Concepteur : YYZ, goops, Onyx, amelaye ; Fin de construction : en construction ; Type : Village
+Le village romain est un village construit par YYZ, goops, Onyx et amelaye, toujours en construction.
 
-Vue aérienne Mai 2022
-
-## Colisée
-
-Voir la page dédiée
+On y trouve une tour de guet, des thermes, l'hippodrome « Circus Maximus », le colisée, un temple, un aqueduc et le sénat. Le colisée a sa propre page.

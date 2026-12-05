@@ -1,52 +1,29 @@
 ---
-titre: Village Beauvallon
-mots: village, beauvallon, constructions, cote, ouest, quartier, ville, remparts, station, super, metro, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, district, construction, capitale, capital, town
-source: wiki village:start
-genere: oui
+titre: Le village Beauvallon
+mots: village, beauvallon, constructions, cote, ouest, quartier, ville, remparts, station, super, metro, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, district, construction, capitale, capital, town, spawn, centrale, ski, ligne 1, line 1
+source: wiki village:start ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Fin de construction : en construction ; Type : Ville
+Beauvallon est le grand village (une ville) construit par amelaye, toujours en construction. Il a pris forme au cours de l'année 2020. On y arrive directement depuis la Station Centrale, qui sert de point d'arrivée (spawn). Le métro dessert le village par la ligne 1.
 
-Vue aérienne Mai 2022 : Vue d'ensemble
+## Le quartier village (côté ouest)
 
-Ce village est accessible directement depuis la Station Centrale qui sert de Spawn point.
+Bâtiments publics : l'académie, l'aéroport, Beauvallon-Plage, le bureau de poste, l'école, l'église, le forum et le zoo du château.
 
-L'animation montre l'évolution de sa construction au cours de l'année 2020.
+Commerces : l'allée centrale, l'animalerie et le pépiniériste.
 
-## Les constructions
+Maisons et châteaux : le château Amelaye et le manoir.
 
-Vous y retrouverez les éléments suivants.
+Usines : la minoterie et la centrale nucléaire Golf-Flèches.
 
-## Côté ouest "Quartier village"
+## Le quartier ville
 
-Bâtiments publiques :
+Le centre commercial (en construction), la gare centrale, les immeubles américains, les immeubles haussmanniens, la marina, la mine publique, la piscine de Luminy, le port autonome, la résidence « Violet Spirit », le stadium « Pasha Memorial », la station-service et les tours.
 
-Académie ; Aéroport ; Beauvallon-Plage ; Bureau de poste ; Ecole ; Eglise ; Forum ; Zoo du château
+## Beauvallon-les-Remparts (côté est)
 
-Commerces :
+Le château royal, le cottage, le phare, le village médiéval, la zone portuaire et la « Dragon Tower ».
 
-Allée centrale ; Animalerie ; Pépiniériste
+## La station de ski Super-Beauvallon
 
-Maisons et chateaux :
-
-Chateau Amelaye ; Manoir
-
-Usines :
-
-La minoterie ; Centrale nucléaire Golf-Flèches
-
-## Côté ouest "Quartier ville"
-
-Centre Commercial (en construction) ; Gare Centrale ; Immeubles américains ; Immeubles haussmanniens ; Marina ; Mine publique ; Piscine de Luminy ; Port autonome ; Résidence "Violet Spirit" ; Stadium "Pasha Memorial" ; Station-service ; Tours
-
-## Côté Est "Beauvallon-les-Remparts"
-
-Chateau Royal ; Cottage ; Phare ; Village Médiéval ; Zone portuaire ; "Dragon Tower"
-
-## Station de Ski "Super-Beauvallon"
-
-En construction 8-)
-
-## Le métro
-
-Le village est desservi par la Ligne 1 du métro.
+Elle est en construction.

@@ -1,46 +1,49 @@
 ---
 titre: Votre arrivée dans le jeu
-mots: votre, arrivee, equipe, choc, responsabilites, privileges, fast, home, jauges, commencer, tutoriel, tuto, tutorial, guide, aide, help, debut, debutant, beginner, start, nouveau, new
-source: wiki commencer:start
-genere: oui
+mots: votre, arrivee, equipe, choc, responsabilites, privileges, fast, home, jauges, commencer, tutoriel, tuto, tutorial, guide, aide, help, commence, commences, debut, debuter, debute, debutant, debutante, premiers pas, premier pas, nouveau, nouvelle, nouveau joueur, arrive, beginner, start, started, getting started, first steps, new, newbie, noob
+source: wiki commencer:start ; reformulé le 2026-12-05
 ---
+
+## Commencer sur le serveur
+
+Pour commencer à jouer sur Minerland : visite le spawn et Beauvallon, récupère des outils, trouve un terrain loin des autres bâtiments et construis ta maison. Cette page explique ton arrivée, l'équipe du serveur, tes responsabilités, les privilèges et les jauges.
 
 ## L'équipe de choc !
 
-Pour vous garantir un confort de jeu, une équipe se met en place progressivement. Cette équipe est sélectionnée selon mon ressenti, donc si vous êtes nouveau, inutile de demander un quelconque privilège ;-) :
+Pour te garantir un bon confort de jeu, une équipe se met en place progressivement. Elle est choisie selon le ressenti de l'administratrice : si tu es nouveau, inutile de demander un privilège.
 
-amelaye (votre serviteur) est l'administratrice du serveur, c'est donc moi-même qui gère les mods, les versions. J'ai le droit de kick et ban les indésirables. Vous pouvez me reconnaître grâce à mon armure violette 8-) (ne cherchez pas, c'est l'armure des admins ;-) !) ; Tanavit, modérateur. Il a le droit de kick/ban les indésirables. ; Turrican, modérateur. Il a le droit de kick/ban les indésirables. ; Luffy0805, modérateur. Il a le droit de kick/ban les indésirables.
+amelaye est l'administratrice du serveur : c'est elle qui gère les mods et les versions, et elle a le droit de kick et de bannir les indésirables. Tu la reconnais à son armure violette, l'armure des admins.
 
-## A votre arrivée
+Tanavit, Turrican et Luffy0805 sont modérateurs. Ils ont eux aussi le droit de kick et de bannir les indésirables.
 
-Vous débarquez sur le serveur avec un équipement minimum : une armure en fer, des outils en fer, quelques pommes, planches et torches, mais sans privilèges supplémentaires. Évitez de mourir avec cet équipement, vous pouvez le perdre. Après avoir gagné quelques sous, vous pouvez si vous le souhaitez acheter des outils ou armures plus perfectionnés.
+## À ton arrivée
 
-Je ne saurai vous conseiller de faire un tour à l'Académie pour comprendre les possibilités du jeu : les blocs que vous pouvez miner, crafter, les machines qu'on peut construire, l'interlocking avec adv_trains.
+Tu arrives sur le serveur avec un équipement minimum : une armure en fer, des outils en fer, quelques pommes, planches et torches, avec déjà les privilèges home, fast et tp. Quand tu auras gagné quelques sous, tu pourras acheter des outils ou des armures plus perfectionnés si tu le souhaites.
 
-La mine publique a été crée pour vous permettre de récupérer rapidement des minerais.
+Un tour à l'Académie est vivement conseillé pour comprendre les possibilités du jeu : les blocs que tu peux miner ou fabriquer, les machines que l'on peut construire, l'interlocking avec advanced trains.
 
-Le jardin public est également très intéressant : on peut récupérer des plantes à cultiver et utiliser des machines pour crafter automatiquement certains objets.
+La mine publique a été créée pour que tu puisses récupérer rapidement des minerais. Le jardin public est aussi très intéressant : on y récupère des plantes à cultiver et on y utilise des machines qui fabriquent automatiquement certains objets.
 
-Ensuite, il vous faudra trouver un terrain pour bâtir votre maison. Vous pouvez partir explorer ce qui prendra du temps car Beauvallon est vaste, ou mieux, appuyer sur le bouton à l'entrée du spawn qui vous téléportera dans une zone déserte.
+## Trouver un terrain
 
-Si vous vous perdez et que vous n'avez pas encore le priv /home ou fixé votre maison, vous pouvez à tout moment revenir au spawn avec la commande /spawn
+Ensuite, il te faudra trouver un terrain pour bâtir ta maison. Tu peux partir explorer, mais cela prend du temps car Beauvallon est vaste. Le mieux est d'appuyer sur le bouton à l'entrée du spawn : il te téléporte dans une zone déserte.
 
-## Vos responsabilités
+Si tu te perds et que tu n'as pas encore fixé ta maison avec /sethome, tu peux à tout moment revenir au spawn avec la commande /spawn.
 
-Votre terrain et vos affaires sont soumis à votre entière responsabilité ! ça veut dire que si vous vous faites voler, ou casser votre maison, les modérateurs et administrateurs ne pourront rien faire. En effet, nous ne pouvons pas surveiller H24 ce qu'il se passe sur le serveur au niveau des flux de blocs. Ce qu'il signifie que je vous conseille plus que jamais de :
+## Tes responsabilités
 
-utiliser des blocs Protect, ou mieux, le mod area sur votre terrain ; utiliser des coffres verrouillés pour ne pas vous faire voler vos affaires
+Ton terrain et tes affaires sont sous ta seule responsabilité. Si on te vole ou si on casse ta maison, les modérateurs et les administrateurs ne pourront rien faire : ils ne peuvent pas surveiller en permanence ce qui se passe sur le serveur. Il est donc très conseillé d'utiliser des blocs de protection, ou mieux, le mod areas sur ton terrain, et des coffres verrouillés pour ne pas te faire voler.
 
-## Privilèges fast et home
+## Les privilèges home, fast et tp
 
-Si votre comportement dans le jeu est ok et que vous respectez les règles, vous vous verrez octroyé des privilèges fast et home. Je ne les accorde pas tout de suite, mais si vous constatez au bout d'un temps que vous ne les avez pas, vous pouvez les demander POLIMENT, c'est mieux ! J'en ai connu qui m'ont réclamé les privs sans même me dire bonjour, de ce fait, ils les attendent toujours.
+Les privilèges home, fast et tp (avec tp_tpc, pour la commande /tpr) sont donnés d'office à tous les joueurs : tu n'as rien à demander. Avec home, tu fixes ta maison avec /sethome et tu y reviens avec /home. Avec fast, tu peux courir. Avec /tpr, tu peux demander à te téléporter vers un autre joueur.
 
-## Jauges
+## Les jauges
 
-Vous ne trouverez que la jauge de santé et de respiration sous l'eau. Si le niveau d'une de ces jauges atteint 0, vous mourrez, et respawnez sans le stuff que vous aviez sur vous. Il vous faudra donc le récupérer.
+Tu n'as que la jauge de santé et la jauge de respiration sous l'eau. Si l'une des deux tombe à 0, tu meurs et tu réapparais. Sur ce serveur, tu gardes ton inventaire à la mort.
 
-La jauge de satiété est désactivée, et je ne la mettrai jamais en place (je trouve ça lourd de chercher à manger en pleine découverte d'un monde inconnu), donc la nourriture ne sert qu'à rétablir votre jauge de santé.
+La jauge de faim (satiété) est désactivée, et l'administratrice ne la mettra jamais en place : elle trouve pénible de chercher à manger en pleine découverte d'un monde inconnu. La nourriture sert donc seulement à rétablir ta santé.
 
-## Commencer
+## Commencer : pour aller plus loin
 
-Un scénario d'arrivée dans le jeu ; Construire sa maison ; L'argent "Minegeld" ; Les trains ; Voir également les tutos d'YYZ
+Pour bien commencer, d'autres pages te guident : un scénario d'arrivée dans le jeu, comment construire ta maison, l'argent « Minegeld », les trains, et les tutos d'YYZ.

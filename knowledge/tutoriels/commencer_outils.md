@@ -1,12 +1,19 @@
 ---
 titre: Les outils
 mots: outils, tutoriel, tuto, tutorial, guide, aide, help, outil, tool, tools, pioche, pickaxe
-source: wiki commencer:outils
-genere: oui
+source: wiki commencer:outils ; reformulé le 2026-12-05
 ---
 
-C'est indispensable de se procurer rapidement des outils, car vous pourrez ainsi commencer à miner, et ainsi créer des items de base (torches, fours, coffres ...). Pour cela, deux moyens :
+Il faut se procurer des outils rapidement : avec eux, tu peux commencer à miner et fabriquer les objets de base (torches, fours, coffres…).
 
-soit vous y allez progressivement, vous créez une pioche en bois et commencer à miner avec (attention, elle va vite s'user, donc faites-vous en plusieurs) ; soit vous avez déjà commencé votre maison, et donc vous avez gagné de l'argent en construisant. Devant le Château Royal, se trouve une boutique où vous pouvez acheter des outils, c'est assez pratique car vous pourrez acheter une pioche en diamant (si vous avez les moyens) sans forcément creuser profond pour en trouver. ; vous pouvez accessoirement en demander à vos copains de jeu, qui pourront l'échanger contre d'autres articles.
+## Comment en avoir
 
-Attention pour les coffres : faites des coffres protégés ou lockés. Si vous faites des coffres basiques, ils peuvent être accessible à tous, y compris des petits malins qui peuvent en profiter pour vous voler. Les admins / modérateurs n'ont pas toujours les yeux rivés sur ce qu'il se passe avant de kicker/bannir, les vols sont à vos risques et périls ...
+Il y a trois moyens :
+
+- Y aller progressivement : fabrique une pioche en bois et mine avec. Elle s'use vite, donc fais-en plusieurs.
+- Si tu as déjà commencé ta maison, tu as gagné de l'argent en construisant. Devant le Château Royal, une boutique vend des outils. C'est pratique : tu peux y acheter une pioche en diamant, si tu en as les moyens, sans creuser profond pour en trouver.
+- Tu peux aussi en demander à tes copains de jeu, qui pourront te les échanger contre d'autres objets.
+
+## Protège tes coffres
+
+Fais des coffres protégés ou verrouillés. Un coffre ordinaire est accessible à tout le monde, y compris aux petits malins qui en profitent pour te voler. Les admins et modérateurs n'ont pas toujours les yeux rivés sur ce qui se passe avant de kicker ou de bannir : les vols sont à tes risques et périls.

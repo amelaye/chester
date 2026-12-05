@@ -1,5 +1,6 @@
--- Question de précision : quand Chester répond par une question (ambiguïté), le message suivant du joueur en est la
--- réponse — recherche sur la question de départ + la précision, échange précédent transmis au modèle.
+-- Conversation et question de précision : les derniers échanges du joueur (3 minutes) accompagnent sa question
+-- suivante ; un message court est cherché avec la question précédente ; après une question de précision de Chester,
+-- il répond sans en reposer une.
 local T = ...
 
 -- Faux Groq scripté : renvoie les réponses dans l'ordre.
@@ -37,7 +38,7 @@ T.describe("question de précision", function()
 		T.contains(msgs[1].content, "Les géodes d'améthyste", "la recherche combine départ + précision")
 	end)
 
-	T.it("une seule précision : la réponse suivante n'est plus traitée comme une suite", function()
+	T.it("une seule précision : après la réponse à une précision, plus de consigne de précision", function()
 		local env = T.env({ groq = scripted({ "De quel mod parles-tu ?", "Tu veux dire lequel ?", "Ok." }) })
 		env:say("alice", "chester amethyste")
 		env:step(3)
@@ -45,21 +46,38 @@ T.describe("question de précision", function()
 		env:step(3)
 		env:say("alice", "chester comment faire une torche")
 		env:step(3)
-		T.eq(#messages_of(env, 3), 2, "nouvelle question indépendante")
-		T.not_contains(messages_of(env, 3)[1].content, "Réponds maintenant à sa question de départ")
+		local msgs = messages_of(env, 3)
+		T.not_contains(msgs[1].content, "Réponds maintenant à sa question de départ")
+		T.contains(msgs[1].content, "Tes derniers échanges avec ce joueur", "simple conversation")
+		T.eq(#msgs, 6, "système, deux échanges gardés, nouvelle question")
 	end)
 
-	T.it("pas de suite si Chester n'a pas posé de question, ni après 3 minutes", function()
+	T.it("conversation : l'échange précédent accompagne la question suivante, oublié après 3 minutes", function()
 		local env = T.env({ groq = scripted({ "Une torche se fait avec du charbon.", "Lequel ?", "Ok." }) })
 		env:say("alice", "chester comment faire une torche")
 		env:step(3)
 		env:say("alice", "chester et une epee")
 		env:step(3)
-		T.eq(#messages_of(env, 2), 2, "réponse normale : pas d'échange précédent")
+		local msgs = messages_of(env, 2)
+		T.eq(#msgs, 4, "système, échange précédent, nouvelle question")
+		T.eq(msgs[3].content, "Une torche se fait avec du charbon.")
+		T.not_contains(msgs[1].content, "Réponds maintenant", "Chester n'avait pas posé de question")
 		env:step(200)
 		env:say("alice", "chester les geodes")
 		env:step(3)
-		T.eq(#messages_of(env, 3), 2, "précision expirée")
+		T.eq(#messages_of(env, 3), 2, "conversation oubliée après 3 minutes")
+	end)
+
+	T.it("message court (« amelaye aussi ») : cherché avec la question précédente", function()
+		local env = T.env({ groq = scripted({ "Les plus actifs sont Eolink, Goops…", "Oui, amelaye aussi." }) })
+		env:say("alice", "chester qui sont les batisseurs les plus actifs")
+		env:step(3)
+		env:say("alice", "chester amelaye aussi")
+		env:step(3)
+		local msgs = messages_of(env, 2)
+		T.contains(msgs[1].content, "Les bâtisseurs de Minerland", "contexte de la question précédente")
+		T.contains(msgs[1].content, "Reine de Minerland", "et celui du message court")
+		T.eq(msgs[#msgs].content, "amelaye aussi", "la question envoyée reste celle du joueur")
 	end)
 
 	T.it("la précision est propre à chaque joueur et oubliée à la déconnexion", function()

@@ -1,12 +1,9 @@
 ---
-titre: Ecole privée Saint-Luigi — construction de YYZ
-mots: ecole, privee, saint, luigi, construction, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, constructions, construit, built, build, qui, who, yyz
-source: wiki utilisateurs:yyz:ecole_privee
-genere: oui
+titre: École privée Saint-Luigi — construction de YYZ
+mots: ecole, privee, saint, luigi, construction, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, constructions, construit, built, build, qui, who, yyz, ecole, school, pensionnat, cloitre, classe, gymnase, dortoirs, boarding
+source: wiki utilisateurs:yyz:ecole_privee ; reformulé le 2026-12-05
 ---
 
-Concepteur : YYZ ; Fin de construction : 2023 ; Nombre d'étages : variable ; Type : Ecole
+L'école privée Saint-Luigi est une école construite par YYZ, terminée en 2023. Le nombre d'étages est variable. C'est un pensionnat dans les airs !
 
-Un pensionnat dans les airs !
-
-Constructions présentées en photo sur le wiki : Cloitre ; Salles de classe ; Gymnase ; Dortoirs.
+Elle comprend un cloître, des salles de classe, un gymnase et des dortoirs.

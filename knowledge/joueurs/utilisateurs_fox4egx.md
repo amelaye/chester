@@ -1,14 +1,11 @@
 ---
 titre: Fox4EGX (joueur du serveur)
 mots: fox4egx, joueur, serveur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, constructions, construit, built, build, qui, who
-source: wiki utilisateurs:fox4egx
-genere: oui
+source: wiki utilisateurs:fox4egx ; reformulé le 2026-12-05
 ---
 
-Arrivée dans le jeu : Octobre 2024 ; Rôle RP : Buildeur
+Fox4EGX est un joueur arrivé sur le serveur en octobre 2024. En jeu, il incarne un bâtisseur (rôle roleplay). Il aime les avions : il les crashe, ou au mieux les gare un peu partout. Il est aussi fan de révolvers.
 
-Ce joueur aime les avions et les crasher, ou au mieux les garer partout ; Fan des révolvers
+Fox est tout un numéro ! Il est plutôt actif sur le serveur et très roleplay : il fait la cour à la reine pour obtenir des privilèges. Il saura t'amuser si tu te prends à ses jeux. Parle-lui de son chat : il est très spécial, car il a un bec et des plumes, mais c'est bien un chat !
 
-Fox est tout un numéro ! Plutôt actif sur le serveur et très roleplay (il courtise la reine pour avoir des privs on le sait ^^), il saura vous amuser si vous vous prenez à ses jeux ! Parlez-lui de son chat, il est très spécial : il a un bec et des plumes, mais c'est un chat, sisi !!!
-
-Constructions présentées en photo sur le wiki : Sa maisonnette et la statue de son chat ; Un relais (de radio-pirate ?) ; Sa patinoire ; Son aéroport.
+Sur le wiki, on peut voir en photo sa maisonnette et la statue de son chat, un relais (de radio pirate ?), sa patinoire et son aéroport.

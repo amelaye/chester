@@ -1,12 +1,9 @@
 ---
-titre: LE NUL BAR AILLEURS — construction de Luffy0805
+titre: Le Nul Bar ailleurs — construction de Luffy0805
 mots: ailleurs, construction, luffy0805, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, constructions, construit, built, build, qui, who, luffy
-source: wiki utilisateurs:luffy0805:nul_bar_ailleurs
-genere: oui
+source: wiki utilisateurs:luffy0805:nul_bar_ailleurs ; reformulé le 2026-12-05
 ---
 
-Concepteur : Luffy0805 ; Fin de construction : 2024 ; Type : Bar
+Le Nul Bar ailleurs est un bar construit par Luffy0805 et terminé en 2024. Il est bâti sur un astéroïde, dans les confins de l'espace, et il a la forme d'une bière. C'est un cadre idyllique pour se ressourcer après une dure journée de build.
 
-Ce bar construit dans les confins de l'espace vous offre un cadre idyllique. Bâti sur un astéroïde et en forme de bière, venez vous ressourcer après une dure journée de build.
-
-Ses sols entièrement en verre vous offrent une atmosphère unique en son genre.
+Ses sols entièrement en verre lui donnent une atmosphère unique.

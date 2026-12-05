@@ -1,12 +1,13 @@
 ---
-titre: Dragon Tower — Le village Beauvallon
-mots: dragon, tower, village, beauvallon, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, spawn
-source: wiki village:dragon
-genere: oui
+titre: La Dragon Tower (Beauvallon)
+mots: dragon, tower, village, beauvallon, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, spawn, tour du dragon, statue, teleportation, teleport, regles, rules, chateau royal, metro
+source: wiki village:dragon ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Début construction : 8 juin 2023 ; Fin construction : 1er octobre 2023 ; Nombre d'étages : variable ; Type : Insolite ; Ligne Métro : 1 ; Station : Château Royal
+La Dragon Tower est une construction insolite du village Beauvallon : un grand dragon avec une tour. Amelaye l'a construite entre le 8 juin 2023 et le 1er octobre 2023. Le nombre d'étages varie. On y accède par la ligne 1 du métro, station Château Royal.
 
-Ce projet est inspiré du dragon construit par Foolish sur le serveur QSMP. J'ai vraiment eu envie de refaire ce dragon sur mon serveur, à ma façon, avec les blocs de Minetest.
+Le projet s'inspire du dragon construit par Foolish sur le serveur QSMP. Amelaye a voulu refaire ce dragon sur son serveur, à sa façon, avec les blocs de Minetest. On y voit le corps du dragon, sa tête et la tour.
 
-A terme ce dragon contiendra le nouveau SPAWN, ainsi que les stations de téléportation, à la place de la station actuelle sur l'ilot (lieu devenu trop exigu). Il contiendra également une grande salle avec les règles en français et en anglais.
+## À terme
+
+Le dragon doit contenir le nouveau spawn et les stations de téléportation. Elles remplaceront la station actuelle sur l'îlot, devenue trop petite. Il contiendra aussi une grande salle avec les règles en français et en anglais.

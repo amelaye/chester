@@ -1,24 +1,19 @@
 ---
-titre: COTTAGE — Le village Beauvallon
-mots: cottage, village, beauvallon, historique, abri, bateaux, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions
-source: wiki village:cottage
-genere: oui
+titre: Le cottage (Beauvallon)
+mots: cottage, village, beauvallon, historique, abri, bateaux, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, maison, house, premiere maison, first house, villa, boats, jungle, donjon, labo, chats, cats, metro
+source: wiki village:cottage ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Fin construction : Mars 2020 ; Nombre d'étages : 2 ; Type : maison ; Ligne Métro : 1 ; Station : Chateau Amelaye
-
-C'est ici la première construction historique de l'admin amelaye (votre serviteur). C'est donc la première maison que j'ai construite à mon arrivée sur le serveur. Cette maison a donc connu plusieurs vies. Attention : son accès est restreint.
+Le cottage est la première construction historique d'amelaye : c'est la première maison qu'elle a bâtie en arrivant sur le serveur. Elle a été terminée en mars 2020 et a 2 étages. Elle a connu plusieurs vies. Son accès est restreint. On y accède par la ligne 1 du métro, station Château Amelaye.
 
 ## Historique
 
-Cette maison me servait en premier lieu d'abri. Il n'y avait donc pas grand-chose d'interessant si ce n'est la pièce principale qui servait d'entrepôt.
+Au début, la maison servait d'abri. Il n'y avait pas grand-chose d'intéressant, à part la pièce principale qui servait d'entrepôt (et qui a même connu une invasion de chats). Les stocks de nourriture étaient entreposés dehors, sous la paillote.
 
-Invasion de chats dans ma pièce principale !
+Petit à petit, amelaye a voulu rendre la maison plus cosy. Elle a rangé toutes ses affaires dans un donjon juste en dessous, qui lui sert de labo expérimental et dont l'accès est restreint.
 
-Tous les stocks de nourriture étaient quand à eux entreposés dehors sous la paillotte. Petit à petit, j'ai voulu rendre à cette maison un aspect plus cosy, j'ai donc remisé tous mes éléments dans un donjon situé juste en-dessous dont l'accès est restreint et qui me sert de labo expérimental.
+Après avoir pris possession du serveur, elle a installé quelques mods et agrandi la maison pour lui donner un aspect de « villa de vacances ».
 
-Ayant pris ensuite possession du serveur, j'ai installé quelques mods et j'ai agrandi la maison pour lui donner un aspect "villa de vacances".
+## L'abri à bateaux
 
-## Abri à bateaux
-
-Sur l'autre rive, un petit abri dans la jungle permet d'accéder à des bateaux pour pouvoir explorer le monde !
+Sur l'autre rive, un petit abri dans la jungle donne accès à des bateaux pour explorer le monde.

@@ -8,10 +8,12 @@ local M = {}
 local PREFIX = core.colorize("#A020F0", "[Chester]")
 local last_question = {}   -- joueur -> horodatage (s) de la dernière question acceptée
 local pending = {}         -- joueur -> true pendant qu'une requête est en vol
--- Question de précision en attente : joueur -> { question, answer, at }. Quand Chester a répondu par une question
--- (ambiguïté : « l'améthyste de quel mod ? »), le message suivant du joueur dans ce délai en est la réponse.
-local followup = {}
-local FOLLOWUP_TTL = 180
+-- Conversation : joueur -> { at, turns = { { question, answer, asked }, … } }. Les derniers échanges (au plus
+-- CONV_TURNS, oubliés CONV_TTL secondes après le dernier) accompagnent la question suivante ; un message court
+-- (« amelaye aussi », « et pour le fer ? », « ben oui ») est aussi cherché avec la question précédente. Quand Chester
+-- vient de poser une question de précision (asked), il doit répondre sans en reposer une (une seule par question).
+local conversation = {}
+local CONV_TTL, CONV_TURNS, SHORT_TERMS = 180, 2, 2
 local minute_start, minute_count = 0, 0
 local storage = core.get_mod_storage()
 
@@ -64,12 +66,16 @@ function M.handle(name, raw)
 	last_question[name] = t
 	minute_count = minute_count + 1
 
-	-- suite d'une question de précision : on cherche avec la question de départ + la précision du joueur
-	local prev = followup[name]
-	followup[name] = nil
-	if prev and t - prev.at > FOLLOWUP_TTL then prev = nil end
-	local search = prev and (prev.question .. " " .. question) or question
-	local history = prev and { { role = "user", content = prev.question }, { role = "assistant", content = prev.answer } }
+	local conv = conversation[name]
+	if conv and t - conv.at > CONV_TTL then conv, conversation[name] = nil, nil end
+	local last = conv and conv.turns[#conv.turns]
+	local search = (last and #text.terms(question) <= SHORT_TERMS) and (last.question .. " " .. question) or question
+	local history = {}
+	for _, turn in ipairs(conv and conv.turns or {}) do
+		history[#history + 1] = { role = "user", content = turn.question }
+		history[#history + 1] = { role = "assistant", content = turn.answer }
+	end
+	local followup = last ~= nil and last.asked
 
 	local language = lang.detect(search, name)
 	local ctx, found = context.build(search)
@@ -77,18 +83,18 @@ function M.handle(name, raw)
 
 	pending[name] = true
 	M.say_all(S("Un instant, je réfléchis..."))
-	llm.ask(context.system_prompt(language, ctx, { followup = prev ~= nil }), question, function(ok, answer)
+	local prompt = context.system_prompt(language, ctx, { followup = followup, conversation = #history > 0 })
+	llm.ask(prompt, question, function(ok, answer)
 		pending[name] = nil
-		if ok then
-			M.say_all(answer)
-			core.log("action", ("[chester] réponse (%s) à %s"):format(language, name))
-			-- une seule précision par question : pas de nouvelle attente après une réponse à une précision
-			if not prev and answer:match("%?%s*$") then
-				followup[name] = { question = question, answer = answer, at = now() }
-			end
-		else
-			fallback(found)
-		end
+		if not ok then return fallback(found) end
+		M.say_all(answer)
+		core.log("action", ("[chester] réponse (%s) à %s"):format(language, name))
+		local c = conversation[name] or { turns = {} }
+		c.turns[#c.turns + 1] = { question = question, answer = answer,
+			asked = not followup and answer:match("%?%s*$") ~= nil }
+		if #c.turns > CONV_TURNS then table.remove(c.turns, 1) end
+		c.at = now()
+		conversation[name] = c
 	end, history)
 end
 
@@ -134,7 +140,7 @@ end)
 
 core.register_on_leaveplayer(function(player)
 	local name = player:get_player_name()
-	last_question[name], pending[name], followup[name] = nil, nil, nil
+	last_question[name], pending[name], conversation[name] = nil, nil, nil
 end)
 
 return M

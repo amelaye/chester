@@ -1,22 +1,17 @@
 ---
 titre: YYZ (joueur du serveur)
-mots: joueur, serveur, constructions, trains, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, construit, built, build, qui, who, yyz
-source: wiki utilisateurs:yyz:start
-genere: oui
+mots: joueur, serveur, constructions, trains, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, construit, built, build, qui, who, yyz, moderateur, mentor, machiniste, comte, ile volante, ecole, zoo, vaisseau, jardin suspendu, parc d'attractions, riche, rich, bus, bateaux, boats, airs
+source: wiki utilisateurs:yyz:start ; reformulé le 2026-12-05
 ---
 
-Rôle IRL : Modérateur ; Rôle RP : Builder hors-pair, mentor émérite des nouveaux arrivants, machiniste curieux ; Faction : builders / machinistes ; Ce joueur habite à Comté YYZ ; Ce joueur habite à Beauvallon
+YYZ est un joueur du serveur, modérateur. Dans le roleplay, c'est un builder hors pair, un mentor émérite des nouveaux arrivants et un machiniste curieux, de la faction des bâtisseurs et machinistes. Il habite au Comté YYZ et à Beauvallon.
 
-Ce joueur aime construire dans les airs ; Constructeur de lignes de trains, bus et bateaux
-
-Ce joueur est horriblement riche ; Ce joueur n'a pas besoin d'argent ; Ce joueur ne sait pas quoi faire de son argent
-
-Constructions présentées en photo sur le wiki : Images.
+Il aime construire dans les airs. Il construit des lignes de trains, de bus et de bateaux. Côté argent, il est très riche : il n'en a pas besoin et ne sait pas quoi en faire.
 
 ## Constructions
 
-Le Jardin Suspendu ; Le parc d'attractions ; La Tour dans le comté Beauvallon ; Comté YYZ ; La petite ville ; Village médiéval ; Académie ; Vaisseau spatial ; Maison dans le village moderne d'Onyx ; Ile volante ; Arboretum ; Ecole Privée Saint-Luigi ; Zoo et ferme
+Le Jardin Suspendu ; le parc d'attractions ; la tour dans le comté Beauvallon ; le Comté YYZ ; la petite ville ; le village médiéval ; l'Académie ; le vaisseau spatial ; une maison dans le village moderne d'Onyx ; l'île volante ; l'Arboretum ; l'école privée Saint-Luigi ; le zoo et la ferme.
 
 ## Trains
 
-Train du comté YYZ ; Train du parc archéologique
+Le train du comté YYZ ; le train du parc archéologique.

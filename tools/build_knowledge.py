@@ -83,8 +83,12 @@ PAGES = {
                                       "area, areas, terrain, land", "areas, protector"),
     "regles:trains": ("regles", "train, trains, rail, rails, railway, voie", "advtrains"),
     "spawn_station": ("tutoriels", "spawn, station, gare, cabine, cabines, teleportation, teleport", ""),
-    "commencer:start": ("tutoriels", "commencer, debut, debutant, beginner, start, nouveau, new", ""),
-    "commencer:tuto_arrivee": ("tutoriels", "arrivee, arrival, debut, debutant, beginner, construire, build, maison, "
+    "commencer:start": ("tutoriels", "commencer, commence, commences, commencé, debut, debuter, debute, debutant, "
+                                     "debutante, premiers pas, premier pas, nouveau, nouvelle, nouveau joueur, "
+                                     "arrive, arrivée, beginner, start, started, getting started, first steps, new, "
+                                     "newbie, noob", ""),
+    "commencer:tuto_arrivee": ("tutoriels", "arrivee, arrival, commence, commencer, debut, debute, debutant, "
+                                          "beginner, construire, build, maison, "
                                           "house, home, ou, where, spawn, voyager, travel, loin, far, distance", ""),
     "commencer:maison": ("tutoriels", "maison, house, home, construire, build", ""),
     "commencer:outils": ("tutoriels", "outil, outils, tool, tools, pioche, pickaxe", ""),
@@ -482,9 +486,12 @@ def main():
             cat, name, text = r
             outputs[os.path.join(ROOT, "knowledge", cat, name)] = text
 
-    stale = []
+    stale, manual = [], 0
     for path, text in outputs.items():
         old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+        if old is not None and "genere: oui" not in old:
+            manual += 1                      # fiche reformulée à la main : on n'y touche plus
+            continue
         if old != text:
             stale.append(path)
             if not a.check:
@@ -504,7 +511,7 @@ def main():
             if p not in expected and "genere: oui" in open(p, encoding="utf-8").read():
                 stale.append(p + " (orpheline)")
 
-    print(f"{len(outputs)} fiche(s) générée(s), {len(stale)} modifiée(s)"
+    print(f"{len(outputs)} fiche(s) générée(s), {len(stale)} modifiée(s), {manual} reformulée(s) laissée(s) telle(s)"
           + (f", pages absentes : {', '.join(missing)} (--fetch)" if missing else ""))
     if a.check and stale:
         for s in stale:

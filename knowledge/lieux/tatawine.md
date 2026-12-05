@@ -1,18 +1,17 @@
 ---
-titre: Tatawine (village Oriental)
-mots: tatawine, village, oriental, constructions, gares, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, orient, desert
-source: wiki tatawine:start
-genere: oui
+titre: Tatawine (village oriental)
+mots: tatawine, village, oriental, constructions, gares, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, orient, desert, oasis, pyramide, pyramid, palais, calife, palace, mosquee, mosque, maisons, houses, train, station, c quoi, what is
+source: wiki tatawine:start ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye et turrican ; Fin de construction : en construction depuis 2024 ; Type : Village
+Tatawine est un village oriental, une oasis dans le désert, construit par amelaye et turrican. Il est en construction depuis 2024.
 
-Bienvenue dans cette oasis dans le désert. Tout a commencé par l'odée d'une pyramide fidèle à celles de Minecraft, puis l'idée a germé d'en faire une ville ...
+Tout a commencé par l'idée d'une pyramide fidèle à celles de Minecraft. Puis l'idée est venue d'en faire une ville.
 
-## Constructions
+## À visiter
 
-Palais du calife ; Mosquée ; Maisons
+On y trouve le palais du calife, une mosquée et des maisons.
 
-## Gares
+## Y aller
 
-Gare de Tatawine
+Tatawine a sa propre gare : la gare de Tatawine.

@@ -1,10 +1,7 @@
 ---
 titre: Guide du débutant
 mots: guide, debutant, tutoriel, tuto, tutorial, aide, help
-source: wiki tutoriels:start
-genere: oui
+source: wiki tutoriels:start ; reformulé le 2026-12-05
 ---
 
-Ces tutos écrits par YYZ vous permettront de comprendre un peu mieux comment fonctionne le jeu.
-
-Les armes et outils ; Les fruits et légumes ; Les animaux : la capture ; Mod Pipeworks
+Les tutos écrits par YYZ t'aident à mieux comprendre comment fonctionne le jeu. Ils portent sur les armes et outils, les fruits et légumes, les animaux (la capture) et le mod Pipeworks.

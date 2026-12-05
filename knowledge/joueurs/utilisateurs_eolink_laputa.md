@@ -1,12 +1,9 @@
 ---
-titre: LAPUTA — construction de Eolink
+titre: Laputa — construction de Eolink
 mots: laputa, construction, eolink, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, constructions, construit, built, build, qui, who
-source: wiki utilisateurs:eolink:laputa
-genere: oui
+source: wiki utilisateurs:eolink:laputa ; reformulé le 2026-12-05
 ---
 
-Concepteur : Eolink avec l'aide de turrican ; Fin de construction : en construction
+Laputa est une construction d'Eolink, réalisée avec l'aide de turrican. Elle est encore en construction. Ce nom n'a rien d'une insulte : Laputa est à l'origine une île volante imaginaire du livre « Les Voyages de Gulliver ». Le résultat est vraiment réussi, voire super.
 
-Rien à voir avec une quelconque insulte, originellement, Laputa c'est "une île volante imaginaire dans Les Voyages de Gulliver". Et c'est vraiment pas mal, voire, super.
-
-Constructions présentées en photo sur le wiki : Jardins luxuriants dans le dôme.
+Sur le wiki, on peut voir en photo les jardins luxuriants sous le dôme.

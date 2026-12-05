@@ -1,20 +1,17 @@
 ---
-titre: TANAVIT (joueur du serveur)
-mots: tanavit, joueur, serveur, constructions, trains, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, construit, built, build, qui, who
-source: wiki utilisateurs:tanavit:start
-genere: oui
+titre: Tanavit (joueur du serveur)
+mots: tanavit, joueur, serveur, constructions, trains, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, construit, built, build, qui, who, moderateur, train, trains, cheminot, president, republique tanavitienne, daisamy, lua, programmer, safari, aeroport, academie, riche, rich
+source: wiki utilisateurs:tanavit:start ; reformulé le 2026-12-05
 ---
 
-Rôle IRL : Modérateur. ; Rôle RP : Génie ferroviaire et Président de la République Tanavitienne élu démocratiquement par lui-même à vie. ; Ce joueur habite à Daisamy
+Tanavit est un joueur du serveur, modérateur. Dans le roleplay, c'est un génie ferroviaire et le Président de la République Tanavitienne, élu démocratiquement par lui-même à vie. Il habite à Daisamy.
 
-Ce joueur aime les plaines ; Cheminot en chef de lignes de trains. ; Ce joueur sait programmer en LUA
-
-Ce joueur est horriblement riche ; Ce joueur n'a pas besoin d'argent ; Ce joueur ne sait pas quoi faire de son argent
+Il aime les plaines. Cheminot en chef, il construit des lignes de trains. Il sait programmer en Lua. Côté argent, il est très riche : il n'en a pas besoin et ne sait pas quoi en faire.
 
 ## Constructions
 
-Maison de Tanavit ; Aéroport ; Démo trains dans l'académie
+La maison de Tanavit ; l'aéroport ; la démo de trains dans l'Académie.
 
 ## Trains
 
-Train Safari
+Le train Safari.

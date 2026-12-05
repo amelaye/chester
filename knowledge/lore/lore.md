@@ -1,33 +1,28 @@
 ---
 titre: Un peu d'Histoire
 mots: histoire, 2020, putsch, punition, divine, lore, story, history, legende, legend, reine, queen, princesse, princess, roi, king, royaume, kingdom, minerland, beauvallon, amelaye, fiction, dieux, gods, armure violette, purple armor, chats, cats
-source: wiki lore
+source: wiki lore ; reformulé le 2026-12-05
 fiction: oui
-genere: oui
 ---
 
-Ce lore est une fiction : les personnes citées sont des personnages, pas les vraies personnes.
+Ce lore est une fiction : les personnes citées sont des personnages, pas les vraies personnes devant leur ordinateur.
 
-Ceci est un Lore, donc n'est que pure FICTION. Les personnes citées dans cette page sont des PERSONNAGES, pas les vraies personnes devant leur ordinateur.
+## 2020 : le Putsch
 
-## 2020 : Le Putsch
+En 2020, à Beauvallon, la capitale du Minerland, vivait un Roi. Il aimait son pays et avait commencé à bâtir des terres et un château, avec l'aide aimante de sa famille. Mais un jour, tout bascula : Amelaye, une navigatrice perdue sur un radeau, mit le pied sur cette Terre Sacrée.
 
-En l'an 2020, au sein d'un territoire appelé Beauvallon, capitale du Minerland, il était un Roi. Ce Roi aimait son pays, avait commencé à bâtir des terres, un château, avec l'aide aimante de sa famille. Mais un jour tout bascula, lorsqu'Amelaye, une navigatrice perdue sur un radeau, a mis le pied sur cette Terre Sacrée.
+Elle construisit une maison de fortune en pierre et en bois, puis un petit château tout miteux. Elle travaillait dur dans les champs pour survivre, durant des jours qui n'étaient pas roses : la pluie et la neige étaient ses pires cauchemars. Elle cultivait, élevait des animaux, et minait, minait, minait.
 
-Elle commença à construire une maison de fortune, faite de pierre et de bois, puis un petit château tout miteux. Elle travaillait dur dans les champs pour survivre durant des jours qui n'étaient pas roses, la pluie, la neige, étaient ses pires cauchemars. Elle passait ses jours à cultiver, élever des animaux, et miner, miner, miner ...
+Elle creusait avec ardeur, en haillons, en espérant trouver des diamants. Amelaye avait de l'ambition : conquérir plein de territoires, faire de la déforestation, du béton, du vin et beaucoup d'argent. À l'époque, l'argent n'avait pas cours, car le Roi était bon. Mais Amelaye était opiniâtre et sans vergogne : elle voulait prendre sa revanche sur sa vie. Née de parents inconnus, elle avait vendu dans sa jeunesse des journaux people à des gens qui, eux, avaient des diamants et du Minegeld !
 
-Tout en minant avec ardeur, dans ses haillons, suant corps et âme dans l'espoir de trouver des diamants, Amelaye avait des ambitions, conquérir plein de territoires, faire de la déforestation, du béton, du vin, et de l'argent. Tout plein d'argent, qui n'avait à l'époque pas cours, car le Roi était bon. Amelaye était cependant opiniâtre et sans vergogne, et voulait sa revanche sur sa vie, née de parents inconnus, vendant durant sa jeunesse des journaux people à des gens qui eux, en avaient des diamants, et du Minegeld !
+Des sabotages eurent lieu de chaque côté, et une guerre sans répit dura quelques mois. Le Roi abdiqua et partit conquérir un nouveau monde. Il laissa Beauvallon à la nouvelle Princesse Amelaye, qui commença à y bâtir une principauté. Elle rêvait de chemins de fer, de tours, de stades et de centrales nucléaires.
 
-Des opérations de sabotage ont eu lieu, de chaque côté. Une guerre sans répit a duré quelques mois, ce qui occasionna l'abdication du Roi, qui partit alors conquérir un nouveau monde, laissant Beauvallon à disposition de la nouvelle Princesse Amelaye, qui commença à y bâtir une principauté. Elle rêvait de chemins de fer, de tours, de stades, de centrales nucléaires.
+## 2020 : la Punition Divine
 
-## 2020 : La Punition Divine
+La nouvelle Princesse se mit à construire sans répit, et sans même avoir à miner ! Elle reçut aussi la célèbre Armure Violette, offerte par les Dieux aux nouveaux Maîtres.
 
-La Nouvelle Princesse commença alors à construire sans répit, et sans même avoir à Miner ! Elle pût même bénéficier de la célèbre Armure Violette, octroyée aux nouveaux Maîtres, offerte par les Dieux.
+Mais les Dieux étaient furieux de la manière dont elle avait conquis son territoire. Ils commencèrent par envoyer une invasion de chats.
 
-Cependant, ces dieux ont été furieux de la manière dont elle a eu de conquérir son Territoire.
+Elle ignora ces provocations et poursuivit ses travaux. Une nuit, elle fut réveillée par des cris venus de l'extérieur. Quelle surprise : des monstres, des zombies et des fantômes avaient envahi son futur jardin !
 
-Ils commencèrent alors par une invasion de chats.
-
-Ignorant ces provocations, elle poursuivit ses travaux. Mais une nuit, elle fut réveillée par des cris, provenant de l'extérieur. Sa surprise fût de taille : des monstres, des zombies, des fantômes, avaient envahi son futur jardin !!!
-
-Ces inconvénients posaient de gros problèmes et faisaient peur aux futurs investisseurs qui voulaient construire au sein de Minerland. Elle décida alors de prier avec ferveur ces Dieux pour leur clémence, faisant preuve de repentir pour ses actes passés. Les monstres se sont alors éclipsés.
+Ces ennuis posaient de gros problèmes et faisaient peur aux futurs investisseurs qui voulaient construire à Minerland. Elle décida alors de prier avec ferveur les Dieux pour demander leur clémence, en montrant son repentir pour ses actes passés. Les monstres s'éclipsèrent alors.

@@ -1,38 +1,23 @@
 ---
-titre: Mine publique — Le village Beauvallon
-mots: mine, publique, village, beauvallon, centre, corons, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, mine publique, public mine, miner, mining
-source: wiki village:mine_publique
-genere: oui
+titre: La mine publique (Beauvallon)
+mots: mine, publique, village, beauvallon, centre, corons, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, mine publique, public mine, miner, mining, minerais, ore, ores, debutant, beginner, digger, cart, wagonnet, caverealms, carriere, quarry, centre de tri, pipeworks, grue, zone industrielle, metro
+source: wiki village:mine_publique ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Fin de construction : Mai 2022 ; Nombre d'étages : 1 ; Type : Usine ; Ligne Métro : 1 ; Station : Zone industrielle
+La mine publique est une usine du village Beauvallon, construite par amelaye et terminée en mai 2022. Elle a 1 étage. On y accède par la ligne 1 du métro, station Zone industrielle. C'est un vrai Graal pour le débutant qui ne sait pas où miner !
 
-Ce site est un Graal pour le débutant qui ne saurait pas où miner ! Il est composé de plusieurs bâtiments :
-
-Mine publique ; Centre de tri ; Corons
-
-L’architecture est largement inspirée des fosses minières que l'on peut trouver dans le Nord de la France, avec son immense grue.
+Le site comprend trois ensembles : la mine publique, le centre de tri et les corons. Son architecture s'inspire largement des fosses minières du nord de la France, avec son immense grue.
 
 ## La mine
 
-Ce bâtiment est accessible à tous. Il a de multiples fonctions, il est composé notamment d'un digger qui creuse petit à petit la fosse. Compte tenu de sa profondeur, il n'est pas conseillé d'y aller à pied, toute chute dans le trou est inévitablement mortelle! En revanche, un système de cart est disponible pour monter et descendre dans les niveaux. Plusieurs mines y sont accessibles, avec les minerais qui correspondent à leur profondeur.
+Ce bâtiment est ouvert à tous. Il contient notamment un digger, une machine qui creuse petit à petit la fosse. La fosse est très profonde : mieux vaut ne pas y aller à pied, car toute chute dans le trou est inévitablement mortelle. Un système de cart permet de monter et de descendre dans les niveaux. Plusieurs mines sont accessibles, avec les minerais qui correspondent à leur profondeur.
 
-Un système pipeworks (merci aux tuyaux téléporteurs, d'une grande utilité) envoie dans le bâtiment voisin tout ce que le digger extrait petit à petit.
-
-Les mines ne sont pas zonées, ça permet à tout le monde de pouvoir explorer et miner les sous-sols en toute liberté.
-
-Pour vous donner envie, une magnifique carrière accessible à -350 mètres de profondeur.
-
-Puis une superbe "caverealms" à -1400 mètres de profondeur.
+Les mines ne sont pas zonées : tout le monde peut explorer et miner les sous-sols en toute liberté. Pour te donner envie, il y a une magnifique carrière à -350 mètres de profondeur, puis une superbe « caverealms » à -1400 mètres.
 
 ## Le centre de tri
 
-Tout ce qui est récupéré par le digger est trié, et le minerai est placé dans le coffre qui correspond à sa nature.
+Un système de tuyaux téléporteurs (pipeworks) envoie dans ce bâtiment voisin tout ce que le digger extrait. Il est trié, et chaque minerai est placé dans le coffre qui correspond à sa nature.
 
-## Corons
+## Les corons
 
-Reconstitution d'un village de mineurs autour des usines.
-
-Entrée du village.
-
-Ensemble des maisons.
+C'est la reconstitution d'un village de mineurs autour des usines, avec une entrée du village et un ensemble de maisons.

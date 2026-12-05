@@ -1,10 +1,7 @@
 ---
-titre: LE MANOIR — Le village Beauvallon
-mots: manoir, village, beauvallon, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions
-source: wiki village:manoir
-genere: oui
+titre: Le manoir (Beauvallon)
+mots: manoir, manor, mansion, village, beauvallon, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, maison, house, residence, prive, private, mansion hill, metro
+source: wiki village:manoir ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Type : Maison ; Nombre d'étages : 3 ; Ligne Métro : 1 ; Station : Mansion Hill
-
-D’accès privé, le manoir est une des résidences de l'administrateur.
+Le manoir est une maison de 3 étages du village Beauvallon, construite par amelaye. C'est l'une des résidences de l'administratrice et son accès est privé. On y accède par la ligne 1 du métro, station Mansion Hill.

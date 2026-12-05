@@ -1,18 +1,19 @@
 ---
 titre: Règles du jeu
 mots: regles, sommaire, punitions, regle, reglement, rules, rule, interdit, forbidden, autorise, allowed, sanction, ban, kick
-source: wiki regles:start
-genere: oui
+source: wiki regles:start ; reformulé le 2026-12-05
 ---
 
-:!: Comme tout jeu, il y a quelques règles à respecter pour que votre aventure se passe le mieux possible. Ce serveur a été crée pour la détente et la rencontre amicale entre joueurs qui veulent partager leur créativité.
+Comme dans tout jeu, quelques règles sont à respecter pour que votre aventure se passe au mieux. Ce serveur a été créé pour la détente et la rencontre amicale entre joueurs qui veulent partager leur créativité.
 
-## Sommaire des règles
+## Les règles
 
-Règles de comportement ; Règles de construction ; Trains ; Conseils de construction
+Il y a quatre fiches de règles : le comportement, la construction, les trains et les conseils de construction.
 
 ## Les punitions
 
-Si les infractions sont constatées en direct ou sur les logs, l'administratrice ainsi que d'autres joueurs ayant le rôle de modérateur sont habilités à sévir ! Voici ce qu'il peut se passer :
+Quand une infraction est constatée en direct ou dans les journaux du serveur, l'administratrice et les joueurs qui ont le rôle de modérateur peuvent sanctionner. Les sanctions possibles sont :
 
-Un rappel à l'ordre (par chat, message ou panneau), voire quelques minutes en prison ; Le kick, simple, qui vous éjecte du jeu, mais vous pouvez revenir et faire attention ; Le ban, votre IP (ou votre pseudo) sera bloquée et vous ne pourrez plus accéder au jeu, dernier recours si les rappels ne sont toujours pas compris. En général, il faut avoir commis une grosse faute pour être banni (casses volontaires à répétition, par exemple).
+- un rappel à l'ordre (par le chat, un message ou un panneau), voire quelques minutes en prison ;
+- le kick : vous êtes éjecté du jeu, mais vous pouvez revenir en faisant plus attention ;
+- le ban : votre adresse IP (ou votre pseudo) est bloquée et vous ne pouvez plus accéder au jeu. C'est le dernier recours quand les rappels ne sont toujours pas compris. En général, il faut avoir commis une grosse faute pour être banni, par exemple des destructions volontaires répétées.

@@ -2,9 +2,9 @@
 titre: Protéger son terrain par commandes (areas)
 mots: areas, area, aire, aires, zone, zones, terrain, parcelle, land, plot, region, proteger, protege, protect, protection, protecion, commande, commandes, command, commands, area_pos, area_pos1, area_pos2, protect, list_areas, add_owner, select_area, area_open, rename_area, change_owner, remove_area, area_info, coin, coins, corner, corners, position, privilege, privileges, priv, privs, fast, partager, share, ami, copain, friend, proprietaire, owner, sous-zone, subarea, ouvrir, open
 mods: areas
-source: ../Awards/.audit_src/areas (README.md, chatcommands.lua, pos.lua, hud.lua, internal.lua, settingtypes.txt) ; ../Awards/docs/audit/ch01_ch05.md (areas) ; wiki regles:construction, commencer:start
+source: ../Awards/.audit_src/areas (README.md, chatcommands.lua, pos.lua, hud.lua, internal.lua, settingtypes.txt) ; ../Awards/docs/audit/ch01_ch05.md (areas) ; wiki regles:construction, commencer:start ; administratrice, 2026-12-05 (privilèges home, fast et tp donnés à tous)
 ---
-Le mod areas protège un terrain entier avec des commandes de chat : personne d'autre ne peut y casser ou y poser de blocs. D'après le wiki du serveur, il devient utilisable quand l'administratrice t'accorde le privilège fast (donné aux joueurs qui respectent les règles). La commande /area_info te dit si tu peux protéger, jusqu'à quelle taille et combien de zones. Les blocs de protection restent une autre solution.
+Le mod areas protège un terrain entier avec des commandes de chat : personne d'autre ne peut y casser ou y poser de blocs. Le wiki du serveur le lie au privilège fast, qui est donné à tous les joueurs. La commande /area_info te dit si tu peux protéger, jusqu'à quelle taille et combien de zones. Les blocs de protection restent une autre solution.
 
 ## Créer sa zone
 

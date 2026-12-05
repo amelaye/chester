@@ -1,64 +1,33 @@
 ---
 titre: amelaye, la Reine de Minerland (administratrice du serveur)
 mots: amelaye, reine, minerland, administratrice, serveur, cote, ouest, quartier, village, ville, beauvallon, remparts, station, super, autres, constructions, remarquables, cours, construction, envisagees, trains, metro, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construit, built, build, qui, who, queen, souveraine, royaume, kingdom, administrateur, admin, administrator, hebergeuse, host, fondatrice, founder, chef, boss, proprietaire, owner
-source: wiki utilisateurs:amelaye:start ; administratrice, 2026-12-05
-genere: oui
+source: wiki utilisateurs:amelaye:start ; administratrice, 2026-12-05 ; reformulé le 2026-12-05
 ---
 
 amelaye est la Reine de Minerland et l'administratrice du serveur Amelaye in Minerland : c'est elle qui l'héberge, met à jour le serveur et les mods et attribue les privilèges.
 
-Rôle IRL : Administratrice et hébergeuse du serveur. ; Rôle RP : Princesse Sérénissime et Sublime du Royaume de Beauvallon. Buildeuse émérite. ; Faction : builders ; Cette joueuse habite à Beauvallon
+Sur le wiki, son rôle roleplay est « Princesse Sérénissime et Sublime du Royaume de Beauvallon » et bâtisseuse émérite, dans la faction des builders. Elle habite à Beauvallon. Elle aime les plaines, les géodes violettes et les véhicules d'APercy. Elle construit des lignes de trains, de bus et de bateaux. Elle sait programmer en Lua, mais n'a pas le temps.
 
-Cette joueuse aime les plaines ; Fan des Geodes violettes et des véhicules d'APercy ; Constructrice de lignes de trains, bus et bateaux ; Cette joueuse peut programmer en LUA (mais n'a pas le temps)
+Côté argent, le wiki dit qu'elle est horriblement riche, n'en a pas besoin et ne sait pas quoi en faire.
 
-Cette joueuse est horriblement riche ; Cette joueuse n'a pas besoin d'argent ; Cette joueuse ne sait pas quoi faire de son argent
+## Beauvallon, côté ouest : le « quartier village »
 
-## Côté ouest "Quartier village"
+Les bâtiments publics sont l'aéroport, le bureau de poste, l'école, l'église, le forum, la station Cygne et le zoo du château.
 
-Bâtiments publiques :
+Les commerces sont l'allée centrale, l'animalerie et le pépiniériste. Les maisons et châteaux sont le château Amelaye et le manoir. Les usines sont la minoterie et la centrale nucléaire Golf-Flèches.
 
-Aéroport ; Bureau de poste ; Ecole ; Eglise ; Forum ; Station Cygne ; Zoo du château
+## Beauvallon, côté ouest : le « quartier ville »
 
-Commerces :
+On y trouve le centre commercial (en construction), la gare centrale, les immeubles américains, les immeubles haussmanniens, la marina, la mine publique, la piscine de Luminy, le port autonome, la résidence « Violet Spirit », le stade « Pasha Memorial », la station-service et des tours.
 
-Allée centrale ; Animalerie ; Pépiniériste
+## Beauvallon, côté est : « Beauvallon-les-Remparts »
 
-Maisons et chateaux :
+On y trouve le cottage, le phare, le village médiéval, la zone portuaire et la Dragon Tower. La station de ski « Super-Beauvallon » est en construction.
 
-Chateau Amelaye ; Manoir
+## Autres constructions
 
-Usines :
+Parmi ses autres constructions remarquables, il y a Mini-Toulouse. Sont en cours de construction l'hôtel-resort Banoï, l'autoroute du Resort et la station de ski « Super-Beauvallon ». Elle envisage aussi un caviste, un château médiéval, un village japonais, un village du désert et un Mini-Amsterdam.
 
-La minoterie ; Centrale nucléaire Golf-Flèches
+## Trains et métro
 
-## Côté ouest "Quartier ville"
-
-Centre Commercial (en construction) ; Gare Centrale ; Immeubles américains ; Immeubles haussmanniens ; Marina ; Mine publique ; Piscine de Luminy ; Port autonome ; Résidence "Violet Spirit" ; Stadium "Pasha Memorial" ; Station-service ; Tours
-
-## Côté Est "Beauvallon-les-Remparts"
-
-Cottage ; Phare ; Village Médiéval ; Zone portuaire ; Dragon Tower
-
-## Station de Ski "Super-Beauvallon"
-
-En construction 8-)
-
-## Autres constructions remarquables
-
-Mini-Toulouse
-
-## En cours de construction
-
-Hôtel-Resort Banoï ; Autoroute du Resort ; Station de ski "Super-Beauvallon"
-
-## Constructions envisagées
-
-Caviste ; Château médiéval ; Village Japonais ; Village du Désert ; Mini-Amsterdam
-
-## Trains
-
-Train du Ch'Nord ; Train du Parc de jeux ; Train de la neige
-
-## Metro
-
-Ligne 1
+Elle a construit le train du Ch'Nord, le train du Parc de jeux et le train de la neige, ainsi que la ligne 1 du métro.

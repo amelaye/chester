@@ -1,14 +1,19 @@
 ---
 titre: Voilà, c'est votre première fois ...
-mots: voila, votre, premiere, fois, tutoriel, tuto, tutorial, guide, aide, help, arrivee, arrival, debut, debutant, beginner, construire, build, maison, house, home, ou, where, spawn, voyager, travel, loin, far, distance
-source: wiki commencer:tuto_arrivee
-genere: oui
+mots: voila, votre, premiere, fois, tutoriel, tuto, tutorial, guide, aide, help, arrivee, arrival, commence, commencer, debut, debute, debutant, beginner, construire, build, maison, house, home, ou, where, spawn, voyager, travel, loin, far, distance
+source: wiki commencer:tuto_arrivee ; reformulé le 2026-12-05
 ---
 
-Vous arrivez au spawn. Lisez bien les règles du jeu. C'est plus simple pour vous que vous ayez déjà joué à Minetest avant, c'est mieux avant de venir sur un serveur.
+Voici comment commencer ta première partie. Tu arrives au spawn. Lis bien les règles du jeu. Ce sera plus simple si tu as déjà joué à Minetest (Luanti) avant de venir sur un serveur.
 
-Je vous propose une visite de Beauvallon, rien n'est pressé, il n'y a aucun monstre qui va vous surprendre la nuit. Et même, la ville est très jolie de nuit. Il y aura certainement d'autres joueurs connectés, dites-leur bonjour, et n'hésitez pas à papoter avec eux, ils sont gentils.
+## Visiter Beauvallon
 
-Une fois que vous aurez pris en main l'univers, allez voyager, loin, loin du spawn, pour construire votre maison. L'idéal c'est de ne pas coller les autres bâtiments à moins de 500 mètres au moins. Il y a des trains, des bateaux, et des cabines de téléportation qui vous y aideront.
+Prends le temps de visiter Beauvallon : rien ne presse, et aucun monstre ne viendra te surprendre la nuit. La ville est même très jolie de nuit. D'autres joueurs sont sûrement connectés : dis-leur bonjour et papote avec eux, ils sont gentils.
 
-Assez tôt, je vous donnerai le privilège home et fast. Ce sera nickel pour faire des allers-retours vers Beauvallon, vous pourrez y faire des emplettes, et réserver votre boite aux lettres.
+## Partir construire loin
+
+Quand tu auras pris tes marques, pars voyager loin, très loin du spawn, pour construire ta maison. L'idéal est de ne pas la coller aux autres bâtiments : garde au moins 500 mètres de distance. Des trains, des bateaux et des cabines de téléportation t'aideront à t'y rendre.
+
+## Les privilèges home et fast
+
+Les privilèges home et fast sont donnés d'office à tous les joueurs. Ils sont bien pratiques pour faire des allers-retours vers Beauvallon : tu pourras y faire des emplettes et réserver ta boîte aux lettres.

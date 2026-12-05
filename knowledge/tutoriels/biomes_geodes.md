@@ -1,22 +1,13 @@
 ---
-titre: Geodes d'Améthyste
+titre: Géodes d'améthyste
 mots: geodes, amethyste, caverealms, tutoriel, tuto, tutorial, guide, aide, help, biome, geode, cristal, crystal
-source: wiki biomes:geodes
-genere: oui
+source: wiki biomes:geodes ; reformulé le 2026-12-05
 ---
 
-## Les geodes
+Les géodes d'améthyste sont des géodes toutes violettes, comme celles de Minecraft. Un mod a été créé pour les reproduire dans Luanti, et il est installé sur le serveur.
 
-Je joue de temps en temps à Minecraft, et qu'est-ce que je les aime ces géodes toutes violettes, puis vous me connaissez, le violet et moi c'est une histoire d'amour !!!
+Elles sont assez profondes et rares, mais pas aussi profondes que le Nether, qui commence à -5000 blocs : elles sont donc dans l'overworld. Cherche-les bien ! Un petit regret : elles ne sont pas assez lumineuses, ce qui pourrait changer dans de prochaines mises à jour.
 
-Et puis est venu ce jour où un mod a été crée pour les reproduire sur Minetest, et j'ai été tellement heureuse 8-) !!!
+## Géodes dans les caverealms
 
-Je ne me suis pas privée pour l'installer.
-
-Je regrette juste qu'elles ne soient pas assez lumineuses, à voir donc pour les prochaines mises à jour 8-)
-
-Elles sont assez profondes et rares (mais situées à plus de -5000 blocs, donc dans l'overworld), cherchez-les bien :-)
-
-## Geodes dans les caverealms
-
-Si c'est pas juste magnifique.
+On trouve aussi de magnifiques géodes dans les caves du mod caverealms.

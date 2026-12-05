@@ -2,14 +2,9 @@
 titre: Caverealms
 mots: caverealms, tutoriel, tuto, tutorial, guide, aide, help, biome, grotte, grottes, cave, caves, caverne
 mods: caverealms
-source: wiki biomes:caverealms
-genere: oui
+source: wiki biomes:caverealms ; reformulé le 2026-12-05
 ---
 
-Ce biome permet de décorer allégrement les caves que vous visitez, avec la possibilité d'admirer les magnifiques paysages qu'il propose !
+Le mod caverealms décore les caves que tu visites avec des paysages magnifiques à admirer. Ce sont des biomes réservés à ce mod, avec des stalactites et des stalagmites de cristaux que tu peux miner.
 
-Ce sont des biomes dédiés au mod, avec des stalactites et stalagmites de cristaux que vous pouvez éventuellement miner.
-
-Par-ci par là, vous trouvez des champignons géants !
-
-Ce mod offre la génération de fortifications entourées de lave, dans lesquelles vous pouvez récupérer des statuettes (ou faire une base secrète !)
+Çà et là, tu croiseras des champignons géants. Le mod génère aussi des fortifications entourées de lave : tu peux y récupérer des statuettes, ou en faire une base secrète !

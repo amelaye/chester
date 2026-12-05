@@ -1,10 +1,9 @@
 ---
-titre: PHARE — Le village Beauvallon
-mots: phare, village, beauvallon, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions
-source: wiki village:phare
-genere: oui
+titre: Le phare (Beauvallon)
+mots: phare, lighthouse, village, beauvallon, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, donjon, dungeon, echelle, ladder, village medieval, appartement, metro
+source: wiki village:phare ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Nombre d'étages : 3 ; Type : Phare ; Ligne Métro : 1 ; Station : Phare
+Le phare est un bâtiment de 3 étages du village Beauvallon, construit par amelaye. Il se trouve en bas à l'est du village médiéval. Il est bâti sur un ancien donjon, d'où sa structure. On y accède par la ligne 1 du métro, station Phare, et on peut aussi rejoindre le métro depuis l'extérieur du phare.
 
-Situé en bas à l'est du village médiéval, il est bâti sur un ancien donjon, d'où sa structure. Le sommet est directement accessible via une échelle et des escaliers. Il est accessible via la ligne 1 du métro.
+On monte directement au sommet par une échelle et des escaliers. Le phare contient aussi un appartement privé.

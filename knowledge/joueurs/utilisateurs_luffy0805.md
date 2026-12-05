@@ -1,18 +1,15 @@
 ---
 titre: Luffy0805 (joueur du serveur)
 mots: luffy0805, joueur, serveur, constructions, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, construit, built, build, qui, who, luffy
-source: wiki utilisateurs:luffy0805:start
-genere: oui
+source: wiki utilisateurs:luffy0805:start ; reformulé le 2026-12-05
 ---
 
-Rôle IRL : Modérateur apprenti. ; Arrivée dans le jeu : Novembre 2023 ; Rôle RP : Buildeur actif et Ministre de l'Aviation. ; Faction : aviateurs
+Luffy0805 est un joueur arrivé sur le serveur en novembre 2023. Sur le serveur, il est modérateur apprenti. En jeu, il incarne un bâtisseur actif et le Ministre de l'Aviation (rôle roleplay), dans la faction des aviateurs. Il aime les avions et les véhicules d'APercy, et il est fan de révolvers. Il construit des lignes de trains et sait programmer en Lua. Il fait passer des brevets d'aviation en roleplay (facultatifs).
 
-Ce joueur aime les avions ; Fan des véhicules d'APercy et des révolvers ; Constructeur de lignes de trains ; Ce joueur peut programmer en LUA ; Ce joueur vous fait passer des BREVETS D'AVIATION RP
-
-Luffy est un jeune joueur qui s'est rapidement pris au jeu RP de Minerland. Son dada à lui, ce sont les avions, il en rêve la nuit ! Très avenant et sympathique, il vous aidera volontiers et vous proposera volontiers une promenade en avion. Mais attention, il dégaine son pistolet si vous daignez le contrarier ^_^ !
+Luffy est un jeune joueur qui s'est vite pris au jeu roleplay de Minerland. Son dada, ce sont les avions : il en rêve la nuit ! Très avenant et sympathique, il t'aidera volontiers et te proposera une promenade en avion. Mais attention : il dégaine son pistolet si tu le contraries !
 
 ## Constructions
 
-Village de Luffy0805 ; Le centre Aeronautique ; Nul Bar ailleurs ; La Prison ; Abattoir des Dauphins ; Autres builds
+Il a construit le village de Luffy0805, le centre aéronautique, le Nul Bar ailleurs, la prison, l'abattoir des dauphins et d'autres constructions.
 
-Un petit moment où Luffy se déchaine en PVP.
+Sur le wiki, on peut aussi voir en photo un moment de PVP où il se déchaîne.

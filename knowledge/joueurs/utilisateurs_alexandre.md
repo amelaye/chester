@@ -1,18 +1,11 @@
 ---
-titre: ALEXANDRE (joueur du serveur)
+titre: Alexandre (joueur du serveur)
 mots: alexandre, joueur, serveur, constructions, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, construit, built, build, qui, who
-source: wiki utilisateurs:alexandre:start
-genere: oui
+source: wiki utilisateurs:alexandre:start ; reformulé le 2026-12-05
 ---
 
-Peu d'infos sur ce joueur qui se connecte épisodiquement. A été régulier début 2022.
-
-Ce joueur aime les caves
-
-Pas de déclaration de fortune
-
-Constructions présentées en photo sur le wiki : Images.
+Alexandre est un joueur du serveur qui se connecte de temps en temps. On sait peu de choses sur lui : il a joué régulièrement au début de 2022. Il aime les caves et n'a pas déclaré de fortune.
 
 ## Constructions
 
-Base souterraine
+Il a construit une base souterraine, qu'on peut voir en photo sur le wiki.

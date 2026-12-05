@@ -376,6 +376,8 @@ en | - | Eolink | chester who built laputa?
 fr | - | cactus | chester c qui monsieur cactu
 fr | - | Maître des cieux | chester c'est qui turrican
 fr | - | Reine de Minerland, administratrice | chester qui est amelaye
+fr | - | Votre arrivée dans le jeu | chester comment on commence
+fr | - | Votre arrivée dans le jeu | chester par ou je commence
 en | - | Reine de Minerland | chester who is amelaye?
 fr | - | Reine de Minerland | chester c ki la reine
 en | - | administratrice | chester who is the admin of the server
@@ -480,3 +482,8 @@ fr | - | Tape Measure | chester comment mesurer une distance
 fr | - | /tpy | chester comment me teleporter vers un ami
 fr | - | 500 blocs | chester mes outils gagnent des niveaux
 fr | - | Axis for mounting windmills | chester comment faire un moulin a vent
+fr | - | La mine publique | chester ou miner quand on debute
+fr | - | Le bureau de poste | chester comment reserver une boite aux lettres
+fr | - | centrale nucléaire Golf-Flèches | chester il y a une centrale nucleaire ?
+fr | - | piscine de Luminy | chester c quoi la piscine de luminy
+fr | - | Pasha Memorial | chester c koi le pasha memorial

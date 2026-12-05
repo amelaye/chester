@@ -1,12 +1,9 @@
 ---
 titre: Ozmodiar (joueur du serveur)
-mots: ozmodiar, joueur, serveur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, constructions, construit, built, build, qui, who
-source: wiki utilisateurs:ozmodiar
-genere: oui
+mots: ozmodiar, joueur, serveur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, constructions, construit, built, build, qui, who, chateau, castle, jardin, garden
+source: wiki utilisateurs:ozmodiar ; reformulé le 2026-12-05
 ---
 
-Encore une belle surprise, qui a valu beaucoup de temps à ce joueur ...
+Ozmodiar est un joueur du serveur. Il a construit un château, une belle surprise qui lui a pris beaucoup de temps. Le château est un peu vide, mais son architecture reste intéressante.
 
-Dommage, le château est un peu vide mais l'architecture reste interessante ...
-
-Et un jardin, qui semble inachevé, on attend son retour !
+Il a aussi commencé un jardin, qui semble inachevé : on attend son retour !

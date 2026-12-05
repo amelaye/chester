@@ -1,20 +1,22 @@
 ---
 titre: Administrateurs et modérateurs
 mots: administrateurs, moderateurs, administratrice, regles, regle, reglement, rules, rule, interdit, forbidden, autorise, allowed, sanction, ban, kick, moderateur, moderator, moderators, staff, equipe, team
-source: wiki moderateurs
-genere: oui
+source: wiki moderateurs ; reformulé le 2026-12-05
 ---
 
-Cette équipe est choisie par l'administratrice en fonction des capacités et du niveau de confiance accordé dans le jeu. Son choix ne dépend d'elle, donc merci de ne pas demander une quelconque faveur à ce sujet, surtout si vous êtes nouveau dans le jeu.
+L'équipe d'administration et de modération est choisie par l'administratrice, selon les capacités et le niveau de confiance accordé dans le jeu. Le choix ne dépend que d'elle : merci de ne demander aucune faveur à ce sujet, surtout si vous êtes nouveau.
 
-Cette équipe de choc est disposée à vous aider à naviguer, construire, élaborer des usines. Mais également, elle surveille de près le comportement des joueurs et veille au grain aux propos tenus et au respect des règles. Tout pour vous aider à passer un bon séjour à Minerland, dans la joie et la bonne humeur !
-
-Voici la liste des joueurs émérites, avec leurs points forts.
+Cette équipe est là pour vous aider à vous repérer, à construire et à monter des usines. Elle surveille aussi de près le comportement des joueurs, les propos tenus et le respect des règles, pour que vous passiez un bon séjour à Minerland dans la joie et la bonne humeur.
 
 ## Administratrice
 
-amelaye : mise à jour du serveur et des mods, ajout de mods, attribution des privilèges, maintenance technique du serveur.
+amelaye, la Reine de Minerland, est l'administratrice du serveur. Elle s'occupe de la mise à jour du serveur et des mods, de l'ajout de mods, de l'attribution des privilèges et de la maintenance technique.
 
 ## Modérateurs
 
-YYZ : mentor, aide aux machines (parti du jeu depuis novembre 2024) ; tanavit : mentor, aide aux chemins de fer ; turrican : mentor, aide aux builds ; Luffy0805 : mentor, passage de brevets d'aviation
+Ce sont des mentors, chacun avec ses points forts :
+
+- YYZ : aide aux machines (il a quitté le jeu en novembre 2024).
+- tanavit : aide aux chemins de fer.
+- turrican : aide aux constructions.
+- Luffy0805 : passage des brevets d'aviation (le brevet de pilote est facultatif sur le serveur).

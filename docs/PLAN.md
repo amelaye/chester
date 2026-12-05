@@ -70,6 +70,10 @@ Plus d'API PHP ni de PostgreSQL. Groq reste le rédacteur des réponses (un seul
   atteindre 60 % du meilleur score ; la fiche en tête fournit 4 paragraphes. Bonus de fiche des paragraphes porté de
   0,5 à 1,0. (« profondeur des dimants » ramenait le Nautilus et la mine publique ; un critère par écart de score
   écartait à tort l'agriculture ou l'établi X-Decor.)
+- 2026-12-05 — Retours du premier essai réel : (1) Chester suit la conversation : deux derniers échanges du joueur
+  transmis au modèle (3 min), message court (≤ 2 mots porteurs de sens) cherché avec la question précédente ;
+  (2) « comment on commence » partait sur Techage : `text.normalize` retire le « r » des infinitifs en -er des mots
+  de 6 lettres et plus (« commencer » = « commence » = « commencé »), mots-clés débutant ajoutés aux tutoriels.
 - 2026-12-05 — Groq : premier essai réel de la v16 par l'administratrice, chaque question échoue (code 400) avec
   `chester_groq_model = groq/compound-mini`, modèle retiré par Groq le 21/09/2026 (llama-3.3-70b-versatile, l'ancien
   défaut, l'est depuis le 16/08/2026). Défaut : `openai/gpt-oss-120b` (remplaçant recommandé par Groq) ; corps de la
@@ -173,6 +177,8 @@ Cocher quand le test correspondant est passé de `known_bug` à `it`. Les lignes
 - 2026-11-27 — Météo (mod weather) désactivée : ni pluie ni neige.
 - 2026-11-27 — TNT désactivée : elle n'explose pas.
 - 2026-11-29 — Privilèges `tp` et `tp_tpc` accordés par défaut aux joueurs (/tpr).
+- 2026-12-05 — Privilèges `home` et `fast` aussi accordés par défaut (le wiki dit qu'ils se méritent).
+- 2026-12-05 — Faim (satiété) désactivée : la nourriture sert seulement à regagner de la santé.
 - 2026-11-29 — Poudre à canon disponible malgré la TNT désactivée (munitions de rangedweapons).
 - 2026-11-29 — church et everness : tous les sous-mods activés ; plantlife : sans importance pour Chester.
 - 2026-11-29 — Boussole de la mort : l'administratrice ne la connaît pas ; ses os viennent de la terre (bonemeal).

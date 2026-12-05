@@ -1,8 +1,7 @@
 ---
-titre: ANTARES (joueur du serveur)
+titre: Antares (joueur du serveur)
 mots: antares, joueur, serveur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, constructions, construit, built, build, qui, who
-source: wiki utilisateurs:antares
-genere: oui
+source: wiki utilisateurs:antares ; reformulé le 2026-12-05
 ---
 
-Constructions présentées en photo sur le wiki : Villa.
+Antares est un joueur du serveur. Sur le wiki, on peut voir en photo sa villa.

@@ -1,42 +1,29 @@
 ---
-titre: CHATEAU AMELAYE — Le village Beauvallon
-mots: chateau, amelaye, village, beauvallon, visite, cave, prison, ferme, batiment, principal, ecuries, champs, lieu, lieux, place, places, endroit, visiter, visit, building, quartier, district, construction, constructions
-source: wiki village:chateau_amelaye
-genere: oui
+titre: Le château Amelaye (Beauvallon)
+mots: chateau, amelaye, village, beauvallon, visite, cave, prison, ferme, batiment, principal, ecuries, champs, lieu, lieux, place, places, endroit, visiter, visit, building, quartier, district, construction, constructions, castle, vin, wine, donjon, dungeon, nether, portail, hante, fantome, ghost, animaux, animals, fruits, legumes, farm, tourelles, canons, metro
+source: wiki village:chateau_amelaye ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Type : Château ; Nombre d'étages : 2 à 4 ; Ligne Métro : 1 ; Station : Chateau amelaye
+Le château Amelaye est un petit château médiéval du village Beauvallon : un hall avec des chambres au-dessus. C'est la deuxième construction historique du village créée par amelaye. Il a de 2 à 4 étages. On y accède par la ligne 1 du métro, station Château Amelaye. Son état peut laisser penser qu'il est abandonné depuis quelques années. Les tourelles sont accessibles et offrent une vue imprenable sur les alentours.
 
-La deuxième construction historique du village crée par amelaye. Il s'agit d'un petit château médiéval avec un hall et des chambres au-dessus. Les tourelles sont accessibles et offrent une vue imprenable sur les alentours. Son état peut laisser penser qu'il est abandonné depuis quelques années.
+## La visite
 
-## Visite
+Le hall d'entrée est accueillant, avec un feu de cheminée. Des escaliers de chaque côté mènent à deux chambres. L'une est réputée hantée par son ancien propriétaire. Il aurait fini tourmenté après un confinement dû à une épidémie d'un virus peu connu à l'époque, la Minetestine.
 
-Un hall d'entrée accueillant avec feu de cheminée.
+Autrefois, les tourelles avaient des canons. Comme le mod qui les faisait fonctionner pouvait causer des dégâts, ils ont été supprimés.
 
-Des escaliers de part et d'autres vous permettent d'accéder à deux chambres, dont l'une est réputée être hantée par son ancien propriétaire, qui a fini tourmenté à la suite d'un confinement lié à une épidémie d'un virus peu connu de l'époque, la Minetestine.
+## La cave
 
-Il y a eu une époque où les tourelles étaient pourvues de canons, mais comme ce mod pouvait occasionner des dégâts, ils ont été supprimés.
+En sous-sol, le château a une cave à vins et spiritueux : la meilleure cuvée de la région. Son accès est restreint. Cette cave a servi de test pour le mod wine.
 
-## Cave
+## La prison
 
-Il est douté en sous-sol d'une cave à vins et spiritueux, la meilleure cuvée de la région. Son accès est restreint. Cette cave a servi de test pour le mod wine.
-
-## Prison
-
-Le château mène à un donjon souterrain, qui inclut une prison. C'est ici qu'on enferme parfois les détracteurs pris sur le fait de cassage volontaires. Un passage vers un portail Nether est également indiqué.
+Le château mène à un donjon souterrain qui contient une prison. On y enferme parfois les joueurs pris sur le fait en train de casser volontairement. Un passage vers un portail du Nether y est aussi indiqué.
 
 ## La ferme
 
-Le château est entouré de champs et de fermes qui lui appartiennent, ainsi qu'une écurie construite plus tard. Ce sont principalement des élevages de vaches, moutons, poulets et lapins.
+Le château est entouré de champs et de fermes qui lui appartiennent, ainsi que d'une écurie construite plus tard. On y élève surtout des vaches, des moutons, des poulets et des lapins.
 
-## Le bâtiment principal
+Le bâtiment principal abrite les animaux du mod mob animals : ils peuvent se reproduire et les poules peuvent pondre des œufs. Son accès est limité, parce que certains joueurs oubliaient de fermer les portes. Les écuries ont elles aussi été fermées au public à la suite d'abus.
 
-Ici y sont élevés les animaux qu'on trouve dans le mod mob animals, ils peuvent se reproduire, et les poules peuvent pondre des œufs. Cependant, le bâtiment est à accès limité, compte tenu de certains utilisateurs qui omettaient de fermer les portes.
-
-## Les écuries
-
-Ici également, suite à certains abus, le bâtiment a été fermé au public.
-
-## Les champs
-
-Ici y sont cultivées tous les fruits et légumes que l'on retrouve dans le jeu.
+Dans les champs, on cultive tous les fruits et légumes du jeu.

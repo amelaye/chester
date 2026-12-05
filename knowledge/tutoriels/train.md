@@ -2,22 +2,19 @@
 titre: Lignes de train
 mots: lignes, train, metro, grandes, mini, circuits, tutoriel, tuto, tutorial, guide, aide, help, trains, gare, station, ligne, line, railway
 mods: advtrains
-source: wiki train:start
-genere: oui
+source: wiki train:start ; reformulé le 2026-12-05
 ---
 
-La construction des lignes de trains est permise via privilèges, n'hésitez pas à m'en tenir informée si vous souhaitez étendre le réseau !
-
-A terme j'ai vraiment envie de mettre une bonne quinzaine de lignes : trains, métros ainsi que des petits circuits pour explorer les sites sympas !
+La construction de lignes de trains est permise grâce à des privilèges. Si tu veux étendre le réseau, préviens l'administratrice. À terme, elle souhaite avoir une bonne quinzaine de lignes : des trains, des métros et de petits circuits pour explorer les sites sympas.
 
 ## Métro
 
-Ligne 1
+Le métro compte la ligne 1.
 
-## Grandes Lignes
+## Grandes lignes
 
-Train du Ch'Nord ; Train du Comté YYZ ; Train du Parc de jeux ; Train Safari ; Train d'Eolink
+Les grandes lignes sont le Train du Ch'Nord, le Train du Comté YYZ, le Train du Parc de jeux, le Train Safari et le Train d'Eolink.
 
 ## Mini-circuits
 
-Train du zoo ; Train du site archéologique ; Zugspitzbahn panoramique
+Les petits circuits sont le Train du zoo, le Train du site archéologique et la Zugspitzbahn panoramique.

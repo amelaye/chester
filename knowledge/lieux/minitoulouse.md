@@ -1,26 +1,21 @@
 ---
 titre: Mini-Toulouse
-mots: mini, toulouse, pourquoi, projet, decouvertes, batiments, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, mini toulouse, capitole
-source: wiki minitoulouse:start
-genere: oui
+mots: mini, toulouse, pourquoi, projet, decouvertes, batiments, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, mini toulouse, capitole, ville rose, pink city, opera, cour henri iv, salle des illustres, y-prisme, web-agency, arcades, c quoi, what is
+source: wiki minitoulouse:start ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Début de construction : Mars 2022 ; Fin de construction : Août 2022 ; Type : Ville
-
-Ce projet est très ambitieux, j'en ai eu l'idée après avoir découvert qu'un joueur de Minecraft avait proposé sa version de la place du Capitole. Il n'est pas question d'en faire une reproduction 100% fidèle (le joueur en question en a fait une version simplifiée, suivant sa sensibilité), car ce serait juste titanesque et je n'en ai pas l'habileté. Donc à mon tour, je présenterai ma version minimaliste, basée sur des photos et des souvenirs (d'autant plus que la cour Henri IV est fermée au public depuis 10 ans).
+Mini-Toulouse est une ville construite par amelaye : sa version minimaliste de la place du Capitole de Toulouse, avec les bâtiments qui l'entourent. La construction a commencé en mars 2022 et s'est terminée en août 2022.
 
 ## Pourquoi ce projet ?
 
-J'ai vécu 8 ans à Toulouse, de 2000 à 2008, pour y faire mes études et commencer dans le monde du travail, avant de vouloir faire un grand reset de ma vie dans une autre ville. Mais je continue à aimer Toulouse, et j'ai envie de me replonger dans cette partie de ma vie. J'y ai vécu des moments très forts. Quoi de mieux que de restituer ce monument emblématique, pour rendre hommage à la ville rose.
+L'idée est née quand amelaye a découvert qu'un joueur de Minecraft avait proposé sa propre version de la place du Capitole. Ce n'est pas une copie exacte : ce serait titanesque, et elle ne se sent pas assez habile pour cela. Sa version est donc volontairement simple, basée sur des photos et des souvenirs. La cour Henri IV, par exemple, est fermée au public depuis 10 ans.
 
-Qu'il est loin mon pays, qu'il est loin Parfois au fond de moi se ranime L'eau verte du canal du Midi Et la brique rouge des Minimes Ô moun paîs, ô Toulouse, ô Toulouuuuuuuuuuse
+Amelaye a vécu 8 ans à Toulouse, de 2000 à 2008, pour y faire ses études et débuter dans le monde du travail, avant de changer de ville. Elle aime toujours Toulouse et a vécu là des moments très forts. Restituer ce monument emblématique est sa façon de rendre hommage à la ville rose.
 
-Pardon, j'en avais envie. Je ne recommencerai plus 8-).
+## À découvrir
 
-## Découvertes
+Il y a le Capitole, la place et les arcades qui l'entourent. Amelaye propose aussi une visite de l'Opéra, de la cour Henri IV et de la salle des Illustres. Elle a ajouté une web-agency, l'agence Y-Prisme (un clin d'œil pour ceux qui connaissent), et un café de luxe. Si les joueurs sont sages, elle promet aussi un fast-food très connu des étudiants, leur point de ralliement.
 
-En plus du Capitole, de la place, des arcades environnantes, je proposerai également une visite de l'Opéra, de la cour Henri IV, de la salle des Illustres, et j'ajouterai une web-agency "Y-Prisme" (les vrais sachent), un café de luxe, et si vous êtes sages, un fast-food très connu des étudiants pour être leur point de ralliement.
+## Les bâtiments
 
-## Bâtiments
-
-Vue d'ensemble du Capitole ; Agence Y-Prisme ; Commerces de la Place
+Mini-Toulouse comprend la vue d'ensemble du Capitole, l'agence Y-Prisme et les commerces de la place.

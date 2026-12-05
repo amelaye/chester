@@ -1,14 +1,13 @@
 ---
-titre: Centre commercial — Le village Beauvallon
-mots: centre, commercial, village, beauvallon, boutique, deco, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions
-source: wiki village:centre_commercial
-genere: oui
+titre: Le centre commercial (Beauvallon)
+mots: centre, commercial, village, beauvallon, boutique, deco, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, mall, shopping, art deco, velos, bikes, mobilier, furniture, informatique, electromenager, cafeteria, coiffure, zone industrielle, metro
+source: wiki village:centre_commercial ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Début de construction : Août 2021 ; Nombre d'étages : 2 ; Type : Commerce ; Ligne Métro : 1 ; Station : Zone industrielle
+Le centre commercial est un bâtiment du village Beauvallon, encore en construction. Amelaye l'a commencé en août 2021. Il a 2 étages. On y accède par la ligne 1 du métro, station Zone industrielle.
 
-Ce centre commercial vous permet d'acheter des fournitures diverses non indispensables. Vous trouverez ci-dessous la liste des différentes boutiques.
+Tu peux y acheter des fournitures diverses, qui ne sont pas indispensables.
 
-## Boutique "Art Deco"
+## Les boutiques
 
-Les éléments de ce mode, ne sont pas pour la plupart, craftables.
+Il y a une boutique d'électroménager, une d'informatique, une de mobilier, une de vélos et la boutique « Art Deco ». La plupart des éléments de ce mod ne se fabriquent pas (ils ne sont pas craftables). On y trouve aussi des éléments de décor, avec un accueil, une cafétéria et un salon de coiffure.

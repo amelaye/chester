@@ -1,8 +1,7 @@
 ---
-titre: Le Phare du Creach — construction de turrican
-mots: phare, creach, construction, turrican, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, constructions, construit, built, build, qui, who
-source: wiki utilisateurs:turrican:phare
-genere: oui
+titre: Le phare du Creach — construction de Turrican
+mots: phare, creach, construction, turrican, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, constructions, construit, built, build, qui, who, lighthouse
+source: wiki utilisateurs:turrican:phare ; reformulé le 2026-12-05
 ---
 
-En bon Breton qui se respecte, Turrican nous offre ce charmant phare (en arrière-plan, la gâteau offert par la communauté pour son demi-siècle).
+Le phare du Creach est un charmant phare construit par Turrican.

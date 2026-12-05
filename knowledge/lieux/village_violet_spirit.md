@@ -1,10 +1,7 @@
 ---
-titre: Résidence Violet Spirit — Le village Beauvallon
-mots: residence, violet, spirit, village, beauvallon, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions
-source: wiki village:violet_spirit
-genere: oui
+titre: La résidence Violet Spirit (Beauvallon)
+mots: residence, violet, spirit, village, beauvallon, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, immeuble, apartment building, meuble, furnished, forum, metro
+source: wiki village:violet_spirit ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Fin de construction : Mars 2022 ; Nombre d'étages : 6 ; Type : Immeuble ; Ligne Métro : 1 ; Station : Forum
-
-Petite résidence meublée.
+La résidence Violet Spirit est une petite résidence meublée du village Beauvallon : un immeuble de 6 étages, construit par amelaye et terminé en mars 2022. On y accède par la ligne 1 du métro, station Forum.

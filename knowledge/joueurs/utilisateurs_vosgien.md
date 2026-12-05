@@ -1,24 +1,17 @@
 ---
 titre: Vosgien (joueur du serveur)
-mots: vosgien, joueur, serveur, constructions, usines, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, construit, built, build, qui, who
-source: wiki utilisateurs:vosgien
-genere: oui
+mots: vosgien, joueur, serveur, constructions, usines, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, construit, built, build, qui, who, ingenieur, engineer, machines, geek, mods techniques, usine, entrepot, farm, diamant
+source: wiki utilisateurs:vosgien ; reformulé le 2026-12-05
 ---
 
-Arrivée dans le jeu : 2025 ; Rôle RP : Ingénieur
+Vosgien est un joueur arrivé dans le jeu en 2025. Dans le roleplay, il est ingénieur. Il aime proposer des mods techniques et il est fan des machines.
 
-Ce joueur aime proposer des mods techniques ; Fan des machines
-
-Avec son pseudo qui sent bon la tartiflette, Vosgien est le geek ultime de Minerland. Le build, c'est pas trop son truc mais dès qu'il s'agit de farmer et crafter, il a les solutions ultimes ! Comptez sur lui pour une immersion RP, il fait tout sans se prendre au sérieux (à part pour ses machines)
+Avec son pseudo qui sent bon la tartiflette, Vosgien est le geek ultime de Minerland. Le build, ce n'est pas trop son truc, mais pour farmer et crafter, il a les solutions ultimes ! Compte sur lui pour une immersion roleplay : il fait tout sans se prendre au sérieux (sauf pour ses machines).
 
 ## Constructions
 
-Sa base (avec sa statue en arrière-plan).
-
-Ses plantations.
+Le wiki montre sa base (avec sa statue en arrière-plan) et ses plantations.
 
 ## Usines
 
-Son site secret où il farme en douce du diamant.
-
-Son entrepôt.
+Il a un site secret où il farme discrètement du diamant, et un entrepôt.

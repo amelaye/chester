@@ -1,18 +1,15 @@
 ---
-titre: Zoo du Château — Le village Beauvallon
-mots: chateau, village, beauvallon, animaux, petit, train, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions
-source: wiki village:zoo
-genere: oui
+titre: Le zoo du château (Beauvallon)
+mots: chateau, village, beauvallon, animaux, petit, train, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, zoo, animals, parc, park, pingouins, penguins, pandas, singes, monkeys, loups, wolves, ours, bears, renards, foxes, sangliers, cochons, chevres, goats, castors, beavers, dromadaires, voliere, aviary, perroquets, toucans, papillons, fauves, metro
+source: wiki village:zoo ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Ligne Métro : 1 ; Station : Chateau Amelaye / Forum
-
-Cette partie du village est dépendante du château, elle permet une promenade dans un joli parc aménagé, voir la plupart des animaux disponibles dans le jeu.
+Le zoo du château est une partie du village Beauvallon qui dépend du château Amelaye. Amelaye l'a construit. C'est une promenade dans un joli parc aménagé, où l'on voit la plupart des animaux disponibles dans le jeu. On y accède par la ligne 1 du métro, station Château Amelaye ou station Forum.
 
 ## Les animaux
 
-Renards (mod. petz) ; Bassin des pingouins (mod. mobs_animal) ; Sangliers et cochons (mod. mobs_animal & petz) ; Pandas (mod. mobs_animal) ; Singes (mod. petz) ; Loups (mod. petz) ; Volière (perroquets, toucans, papillons - mod.petz) ; Ours bruns et polaires (mod.petz) ; Dromadaires (mod. petz) ; Fauves (mod. petz) ; Chèvres (mod. petz) ; Castors (mod. petz)
+On y voit des renards, un bassin des pingouins, des sangliers et des cochons, des pandas, des singes, des loups, une volière (perroquets, toucans, papillons), des ours bruns et polaires, des dromadaires, des fauves, des chèvres et des castors. Cette liste vient du wiki et date de 2021.
 
 ## Le petit train
 
-Voir cette page
+Le zoo a un petit train, qui a sa propre page.

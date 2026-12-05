@@ -1,12 +1,9 @@
 ---
 titre: Village médiéval — construction de Goops
 mots: village, medieval, construction, goops, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, constructions, construit, built, build, qui, who
-source: wiki utilisateurs:goops:village_medieval
-genere: oui
+source: wiki utilisateurs:goops:village_medieval ; reformulé le 2026-12-05
 ---
 
-Concepteur : goops ; Fin de construction : 2021 ; Type : Village
+Le village médiéval est un village construit par goops et terminé en 2021. On y trouve deux ou trois petites maisons et un moulin, mais surtout quelques curiosités.
 
-On y retrouve deux trois petites maisons et un moulin, mais surtout, quelques curiosités.
-
-Constructions présentées en photo sur le wiki : La Statue ; Hotel de ville ; Eglise ; Tour.
+Sur le wiki, on peut voir en photo la statue, l'hôtel de ville, l'église et la tour.

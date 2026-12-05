@@ -2,10 +2,14 @@
 titre: Les trains
 mots: trains, regles, regle, reglement, rules, rule, interdit, forbidden, autorise, allowed, sanction, ban, kick, train, rail, rails, railway, voie
 mods: advtrains
-source: wiki regles:trains
-genere: oui
+source: wiki regles:trains ; reformulé le 2026-12-05
 ---
 
-Tout circuit de train doit être convenu avec l'administratrice, qui allouera les droits pour la construction.
+Tout circuit de train doit être convenu avec l'administratrice : c'est elle qui donne les droits pour construire.
 
-Ne pas déroger sur le circuit qui a été convenu. ; Le chemin de fer doit être construit de façon harmonieuse, pas juste des rails ; Toute portion située au-dessus de l'eau doit suivre un écart d'au-mois deux blocs au-dessus du niveau afin de pouvoir laisser passer les bateaux. ; Ne pas construire avec Digtron (sauf pour les tunnels)
+## Les règles pour les trains
+
+- Ne vous écartez pas du circuit qui a été convenu.
+- Le chemin de fer doit être construit de façon harmonieuse, pas seulement avec des rails.
+- Toute portion au-dessus de l'eau doit se trouver au moins deux blocs au-dessus du niveau de l'eau, pour laisser passer les bateaux.
+- Ne construisez pas avec Digtron, sauf pour les tunnels.

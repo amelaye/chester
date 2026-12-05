@@ -1,14 +1,13 @@
 ---
-titre: Serrot74 & Irresponsable (joueur du serveur)
-mots: serrot74, irresponsable, joueur, serveur, constructions, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, construit, built, build, qui, who, serrot
-source: wiki utilisateurs:serrot74_irresponsable:start
-genere: oui
+titre: Serrot74 & Irresponsable (joueurs du serveur)
+mots: serrot74, irresponsable, joueur, serveur, constructions, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, construction, construit, built, build, qui, who, serrot, architectes, architects, ville, city
+source: wiki utilisateurs:serrot74_irresponsable:start ; reformulé le 2026-12-05
 ---
 
-Rôle RP : Architectes ; Faction : builders
+Serrot74 et Irresponsable forment un duo de joueurs bâtisseurs. Dans le roleplay, ils sont architectes et font partie de la faction des bâtisseurs (builders).
 
-Ce duo de builders a entamé une grosse phase de construction vers les années 2022-2023. Hélas, ils ne se sont plus reconnectés depuis quelques années. Mais laissez-moi vous montrer cette jolie ville qu'ils ont bâtie.
+Ils ont lancé une grosse phase de construction vers 2022-2023. Hélas, ils ne se sont plus reconnectés depuis quelques années. Mais ils ont laissé une jolie ville.
 
 ## Constructions
 
-Le DoMac ; L'hotel Noir ; Le port ; L'hotel 4 étoiles ; L'aeroport
+Le DoMac ; l'hôtel Noir ; le port ; l'hôtel 4 étoiles ; l'aéroport.

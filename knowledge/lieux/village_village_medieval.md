@@ -1,18 +1,17 @@
 ---
-titre: Quartier Médiéval — Le village Beauvallon
-mots: quartier, medieval, village, beauvallon, moulin, maisons, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, district, construction, constructions
-source: wiki village:village_medieval
-genere: oui
+titre: Le quartier médiéval (Beauvallon)
+mots: quartier, medieval, village, beauvallon, moulin, maisons, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, district, construction, constructions, village medieval, medieval village, mill, farine, flour, grains, temple, protestant, eglise reformee, chateau royal, goops, yyz, metro
+source: wiki village:village_medieval ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Nombre d'étages : variable ; Type : quartier de maisons ; Ligne Métro : 1 ; Station : Château Royal
+Le quartier médiéval est un quartier de maisons du village Beauvallon, construit par amelaye autour du château royal. Le nombre d'étages varie. On y accède par la ligne 1 du métro, station Château Royal.
 
-Après les ouvrages de Goops et YYZ, j'ai voulu aussi m'y mettre ! Quoi de mieux que les alentours du Château Royal pour le bâtir. On y trouve un moulin, des maisons, et une église réformée Protestante.
+Après les villages médiévaux de Goops et de YYZ, amelaye a voulu s'y mettre aussi. Les alentours du château royal étaient l'endroit idéal pour le bâtir. On y trouve un moulin, des maisons et une église réformée protestante.
 
 ## Le moulin
 
-Ici, vous pouvez y ajouter des grains pour créer vos farines.
+Tu peux y déposer des grains pour fabriquer de la farine.
 
 ## Les maisons
 
-Elles sont toutes conçues suivant la même architecture.
+Elles sont toutes construites sur la même architecture.

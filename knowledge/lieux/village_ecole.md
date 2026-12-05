@@ -1,10 +1,7 @@
 ---
-titre: Ecole — Le village Beauvallon
-mots: ecole, village, beauvallon, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions
-source: wiki village:ecole
-genere: oui
+titre: L'école (Beauvallon)
+mots: ecole, school, village, beauvallon, lieu, lieux, place, places, endroit, visiter, visit, batiment, building, quartier, district, construction, constructions, classe, classroom, cantine, canteen, petits, grands, place de la mairie, metro
+source: wiki village:ecole ; reformulé le 2026-12-05
 ---
 
-Concepteur : amelaye ; Fin construction : Janvier 2022 ; Nombre d'étages : 1 ; Ligne Métro : 1 ; Station : Place de la Mairie
-
-Il s'agit là d'une réplique d'une école de village traditionnelle, munie de deux classes.
+L'école est une réplique d'une école de village traditionnelle, avec deux classes : la classe des petits et la classe des grands. Il y a aussi une cantine. Amelaye l'a construite et terminée en janvier 2022 dans le village Beauvallon. Elle a 1 étage. On y accède par la ligne 1 du métro, station Place de la Mairie.

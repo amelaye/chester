@@ -1,72 +1,34 @@
 ---
 titre: Les armes et outils
 mots: armes, outils, usage, principal, bois, pierre, bronze, mese, argent, mithril, diamant, cristal, arol, alatro, ciment, maudit, astuces, tutoriel, tuto, tutorial, guide, aide, help, arme, weapon, weapons, outil, tool, tools
-source: wiki tutoriels:armes_et_outils
-genere: oui
+source: wiki tutoriels:armes_et_outils ; reformulé le 2026-12-05
 ---
 
-Voici une liste des armes et outils par type de matériaux de construction.
+Les armes et outils existent dans plusieurs matériaux : bois, pierre, fer, bronze, mese, argent, mithril, diamant, cristal, arol, alatro, ciment, et une catégorie « maudit » qui ne dépend pas d'un matériau.
 
-## Usage principal
+## À quoi sert chaque outil
 
-Epée (sword) : pour attaquer et se défendre ; Faux (scythe) : pour moissonner les fruits et légumes ; Hache (axe) : pour couper le bois ; Houe (hoe) : pour préparer la terre à l'ensemencement ; Marteau (hammer) : Pour miner des matières vives ou réparer des objets cassés (pipeworks...) ; Pelle (shovel) : Pour miner les matières molles comme la terre, le sable, le gravier ... ; Pioche (pickaxe) : Pour miner les matières dures comme la pierre, le marbre, le basalte ... ; Scie à main (handsaw) : Pour miner des matières molles comme les feuilles, les herbes...
+- L'épée (sword) sert à attaquer et à se défendre.
+- La faux (scythe) sert à moissonner les fruits et légumes.
+- La hache (axe) sert à couper le bois.
+- La houe (hoe) prépare la terre pour l'ensemencement.
+- Le marteau (hammer) sert à miner les matières vives ou à réparer des objets cassés (pipeworks…).
+- La pelle (shovel) sert à miner les matières molles : terre, sable, gravier…
+- La pioche (pickaxe) sert à miner les matières dures : pierre, marbre, basalte…
+- La scie à main (handsaw) sert à miner des matières molles comme les feuilles et les herbes.
 
-## En bois
+## Quels outils existent dans quel matériau
 
-Epée : Hache : Houe : Marteau : Pelle : Pioche : Scie à main ; N/A : N/A : N/A
-
-## En pierre
-
-Epée : Hache : Houe : Marteau : Pelle : Pioche : Scie à main ; N/A : N/A : N/A : N/A : N/A : N/A
-
-## En fer
-
-Epée : Hache : Houe : Marteau* : Pelle : Pioche : Scie à main
-
-Deux sortes de marteau : classique et celui pour réparer les objets sur une enclume.
-
-## En bronze
-
-Epée : Hache : Marteau : Pelle : Pioche : Scie à main
-
-## En mese
-
-Epée : Hache : Houe : Marteau : Pelle : Pioche : Scie à main
-
-## En argent
-
-Epée : Hache : Houe : Pelle : Pioche
-
-## En mithril
-
-Epée : Faux : Hache : Houe : Pelle : Pioche
-
-## En diamant
-
-Epée : Hache : Marteau : Pelle : Pioche : Scie à main
-
-## En cristal
-
-Epée : Hache : Pelle : Pioche
-
-## En arol
-
-Epée : Hache : Marteau : Pelle : Pioche : Scie à main
-
-## En alatro
-
-Epée : Hache : Marteau : Pelle : Pioche : Scie à main
-
-## En ciment
-
-Epée : Hache : Pelle : Pioche
-
-## Maudit
-
-Cette catégorie n'est pas en fonction d'un matériau.
-
-Epée : Hache : Pelle : Pioche
+- En fer : épée, hache, houe, marteau, pelle, pioche et scie à main. Il y a deux sortes de marteau : le classique et celui qui répare les objets sur une enclume.
+- En bronze, en diamant, en arol et en alatro : épée, hache, marteau, pelle, pioche et scie à main.
+- En mese : épée, hache, houe, marteau, pelle, pioche et scie à main.
+- En argent : épée, hache, houe, pelle et pioche.
+- En mithril : épée, faux, hache, houe, pelle et pioche.
+- En cristal et en ciment : épée, hache, pelle et pioche.
+- Maudit : épée, hache, pelle et pioche.
 
 ## Astuces
 
-La pelle en cristal : Elle permet de miner les différents types de terre (avec de l'herbe, avec de la neige...) sans les changer en terre simple. La terre avec de l'herbe restera de la terre avec de l'herbe ; La faux en mithril : Elle permet de moissonner les fruits et légumes et de replanter automatiquement. Mais il faut ramasser votre récolte.
+La pelle en cristal mine les différentes terres (avec de l'herbe, avec de la neige…) sans les changer en terre simple : la terre avec de l'herbe reste de la terre avec de l'herbe.
+
+La faux en mithril moissonne les fruits et légumes et replante automatiquement. Il faut quand même ramasser ta récolte.

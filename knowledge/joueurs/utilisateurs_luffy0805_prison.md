@@ -1,14 +1,9 @@
 ---
 titre: La prison — construction de Luffy0805
 mots: prison, construction, luffy0805, salle, torture, joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, constructions, construit, built, build, qui, who, luffy
-source: wiki utilisateurs:luffy0805:prison
-genere: oui
+source: wiki utilisateurs:luffy0805:prison ; reformulé le 2026-12-05
 ---
 
-Tenez-vous à carreaux ! car si vous ne marchez pas droit, sa sentence est irrévocable ! Passez par la case prison, et ne touchez pas les 20000 Minegeld !
+La prison est une construction de Luffy0805. Tiens-toi à carreaux : si tu ne marches pas droit, sa sentence est irrévocable ! Comme au Monopoly, passe par la case prison et ne touche pas les 20 000 Minegeld.
 
-Constructions présentées en photo sur le wiki : Entrée ; Cellule.
-
-## Salle de torture
-
-Avec des commandes pour faire avouer les mécréants !
+Sur le wiki, on peut voir en photo l'entrée, une cellule et la salle de torture, avec ses commandes pour faire avouer les mécréants.
