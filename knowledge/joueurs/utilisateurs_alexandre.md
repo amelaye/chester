@@ -8,4 +8,4 @@ Alexandre est un joueur du serveur qui se connecte de temps en temps. On sait pe
 
 ## Constructions
 
-Il a construit une base souterraine, qu'on peut voir en photo sur le wiki.
+Il a construit une base souterraine, terminée en 2022 : il a bâti son habitation en toute discrétion, à une très grande profondeur. On peut la voir en photo sur le wiki.

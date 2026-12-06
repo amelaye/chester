@@ -10,6 +10,6 @@ Goops a fait du beau travail sur ce serveur. Il contribue aussi aux mods : le wi
 
 ## Constructions
 
-Il a construit le village de Goops, des usines, un village médiéval, des constructions à l'Oppidum et un château hanté.
+Il a construit le village de Goops (terminé en 2021, puis reconstruit, avec son église), un port avec usines (et son générateur électrique entouré d'un champ de force en forme de sphère), un village médiéval (un moulin, une statue, un hôtel de ville, une église et une tour), des constructions à l'Oppidum et un château hanté.
 
 Sur le wiki, on peut voir en photo quelques-unes de ses réalisations.

@@ -8,7 +8,7 @@ Papang est un joueur du serveur. Dans le roleplay, il fait partie des factions d
 
 ## Constructions
 
-Le château originel ; le château français ; le Dinos Park.
+Le château originel (un petit mélange d'architectures, avec un couloir mystérieux) ; le château français ; le Dinos Park (un parc à dinosaures tout en bois dans la jungle, terminé en 2023).
 
 ## Transports
 

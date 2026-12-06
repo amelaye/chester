@@ -8,4 +8,4 @@ Dwalin est un joueur du serveur. En jeu, il incarne un architecte à l'imaginati
 
 ## Constructions
 
-Il a construit un aérodrome, une abbaye, l'aéroport Estdwalin et des fortifications.
+Il a construit un aérodrome, une abbaye (à l'origine une simple usine assez stylisée, agrandie au fur et à mesure avec de nouveaux bâtiments), l'aéroport Estdwalin et des fortifications.

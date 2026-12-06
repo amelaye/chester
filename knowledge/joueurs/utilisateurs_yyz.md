@@ -10,7 +10,7 @@ Il aime construire dans les airs. Il construit des lignes de trains, de bus et d
 
 ## Constructions
 
-Le Jardin Suspendu ; le parc d'attractions ; la tour dans le comté Beauvallon ; le Comté YYZ ; la petite ville ; le village médiéval ; l'Académie ; le vaisseau spatial ; une maison dans le village moderne d'Onyx ; l'île volante ; l'Arboretum ; l'école privée Saint-Luigi ; le zoo et la ferme.
+Le Jardin Suspendu (un jardin public aux cultures gratuites pour les nouveaux joueurs, à replanter après cueillette) ; le parc d'attractions (un grand huit sous-marin, un tic-tac-toe grandeur nature, un grand labyrinthe) ; la tour dans le comté Beauvallon (au départ sa résidence principale) ; le Comté YYZ (une ville du nord de la carte, avec la Maison Loin de Tout, un site archéologique et un garage) ; la petite ville (avec la cathédrale Saint-Mario) ; le village médiéval ; l'Académie ; le vaisseau spatial (un faux engin volant) ; une maison dans le village moderne d'Onyx ; l'île volante (tous les biomes, terraformée à la main) ; l'Arboretum ; l'école privée Saint-Luigi (un pensionnat dans les airs) ; le zoo et la ferme.
 
 ## Trains
 

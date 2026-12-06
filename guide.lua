@@ -16,6 +16,7 @@ local TABS = {
 	{ cat = "", key = "all", label = S("Tout") },
 	{ cat = "mods", key = "mods", label = S("Mods") },
 	{ cat = "lieux", key = "lieux", label = S("Lieux") },
+	{ cat = "constructions", key = "constructions", label = S("Bâtiments") },
 	{ cat = "joueurs", key = "joueurs", label = S("Joueurs") },
 	{ cat = "lore", key = "lore", label = S("Lore") },
 	{ cat = "regles", key = "regles", label = S("Règles") },

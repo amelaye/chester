@@ -227,6 +227,21 @@ T.describe("base de connaissances (fiches du dépôt)", function()
 		end
 	end)
 
+	T.it("constructions : un bâtiment n'est pas un joueur ; la fiche du joueur résume ses bâtiments", function()
+		T.env()
+		for _, f in ipairs(chester.knowledge.fiches) do
+			if f.category == "joueurs" then
+				T.not_contains(f.title, "construction de", "bâtiment rangé dans joueurs : " .. f.path)
+			end
+		end
+		local c = ctx("c'est quoi la prison de luffy")
+		T.contains(c, "[Construction — La prison — construction de Luffy0805]")
+		T.not_contains(c, "[Joueur — La prison")
+		T.contains(ctx("qui est luffy0805"), "[Joueur — Luffy0805 (joueur du serveur) › Constructions] Il a construit "
+			.. "le village de Luffy0805 (avec une réplique du pont de Millau)", "résumé des bâtiments sur sa fiche")
+		T.eq(chester.knowledge.player("luffy0805_prison"), nil, "un bâtiment n'est pas un pseudo")
+	end)
+
 	T.it("lieux : Mini-Toulouse, le village japonais, la gare centrale de Beauvallon", function()
 		T.env()
 		T.contains(ctx("c quoi mini toulouse"), "[Lieu — Mini-Toulouse")

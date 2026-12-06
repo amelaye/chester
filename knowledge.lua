@@ -4,11 +4,11 @@
 -- par ses mots-clés bilingues.
 local search = chester.search
 
-local M = { fiches = {}, paragraphs = {} }
+local M = { fiches = {}, paragraphs = {}, players = {} }
 
 local CATEGORY_LABEL = {
 	lore = "Lore (fiction)", regles = "Règles", tutoriels = "Tutoriel", mods = "Mod", joueurs = "Joueur",
-	lieux = "Lieu",
+	lieux = "Lieu", constructions = "Construction",
 }
 
 local function parse(path, category)
@@ -54,7 +54,7 @@ end
 
 --- Charge toutes les fiches de `dir` (une sous-dossier par catégorie) et construit les index.
 function M.load(dir)
-	M.fiches, M.paragraphs = {}, {}
+	M.fiches, M.paragraphs, M.players = {}, {}, {}
 	local keep = chester.text.CRAFT_WORDS
 	M.fiche_index, M.par_index = search.new({ keep = keep }), search.new({ keep = keep })
 	local categories = core.get_dir_list(dir, true) or {}
@@ -72,6 +72,7 @@ function M.load(dir)
 				if fiche and #fiche.paragraphs > 0 and not secret then
 					table.insert(M.fiches, fiche)
 					fiche.id = #M.fiches
+					if cat == "joueurs" then M.players[name:match("^utilisateurs_(.+)%.md$") or ""] = fiche end
 					M.fiche_index:add(fiche, { { fiche.title, 2 }, { fiche.words, 1 }, { fiche.headings, 0.5 } })
 					for i, p in ipairs(fiche.paragraphs) do
 						p.rank = i
@@ -197,7 +198,8 @@ function M.others(question, found, max)
 	for _, r in ipairs(M.fiche_index:search(fq)) do
 		if #out >= (max or 3) then break end
 		local f = r.doc.payload
-		if not shown[f] and r.matched >= #fq and f.category ~= "joueurs" then
+		if not shown[f] and r.matched >= #fq and f.category ~= "joueurs"
+			and f.category ~= "constructions" then
 			local sentence = sentence_with(f, terms)
 			if sentence then
 				out[#out + 1] = { fiche = f, text = sentence }
@@ -206,6 +208,11 @@ function M.others(question, found, max)
 		end
 	end
 	return out
+end
+
+--- Fiche principale d'un joueur d'après son pseudo (knowledge/joueurs/utilisateurs_<pseudo>.md), ou nil.
+function M.player(name)
+	return M.players[name:lower()]
 end
 
 --- Libellé d'une catégorie (« Lore (fiction) », « Mod », « Lieu »…).

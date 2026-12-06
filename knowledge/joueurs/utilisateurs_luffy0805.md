@@ -10,6 +10,6 @@ Luffy est un jeune joueur qui s'est vite pris au jeu roleplay de Minerland. Son 
 
 ## Constructions
 
-Il a construit le village de Luffy0805, le centre aéronautique, le Nul Bar ailleurs, la prison, l'abattoir des dauphins et d'autres constructions.
+Il a construit le village de Luffy0805 (avec une réplique du pont de Millau), le centre aéronautique (où passer son brevet de pilote, en roleplay), le Nul Bar ailleurs (un bar en forme de bière, sur un astéroïde), la prison, l'abattoir des dauphins (avec Turrican) et d'autres constructions, comme un péage et un cube trampoline.
 
 Sur le wiki, on peut aussi voir en photo un moment de PVP où il se déchaîne.

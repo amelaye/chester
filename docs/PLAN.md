@@ -94,6 +94,16 @@ Plus d'API PHP ni de PostgreSQL. Groq reste le rédacteur des réponses (un seul
   63 → 85 fiches de joueurs.
 - 2026-11-26 — Outillage : tests simulés (mock LuaJIT) + intégration dans un vrai serveur headless avec faux Groq ;
   serveur de dev headless piloté sans client (`tools/server.sh ask`). Moteur de référence : 5.15.1 (production).
+- 2026-12-06 — Identité du joueur : le contexte commence par « QUI TE PARLE : le joueur « pseudo » » et le premier
+  paragraphe de sa fiche Joueur (ou « aucun titre ni rôle connu »). Le prompt demande de recadrer par une question
+  courte un joueur qui s'invente un titre ou un fait (« je suis le roi » → « Tu n'es pas plutôt Ministre de
+  l'Aviation ? ») ; pas de roi à Minerland, seule la Reine a un titre royal (administratrice). Joueurs souvent
+  mineurs : aucune allusion romantique ou sexuelle, jamais d'invitation à partager un lit ou une chambre (vu avec
+  Luffy0805 : « profite du grand lit royal »).
+- 2026-12-06 — Constructions des joueurs : les sous-pages utilisateurs:<joueur>:<page> du wiki sont des bâtiments,
+  pas des joueurs. Elles passent de knowledge/joueurs/ à knowledge/constructions/ (étiquette « Construction »,
+  onglet « Bâtiments » du Guide, sans les mots-clés joueur/player/qui/who) ; la fiche du joueur garde un court
+  résumé de chaque bâtiment. Comme les joueurs, elles restent hors de la liste « AUSSI DANS D'AUTRES FICHES ».
 
 ## Mesure (`make eval`, `tests/questions.txt`)
 99 questions inventées comme les joueurs les tapent (fautes, franglais, anglais), identifiants vérifiés dans le
@@ -108,6 +118,7 @@ registre du vrai serveur ou l'audit Awards, textes attendus tirés du wiki.
 | 2026-11-27 | v16 + 87 fiches de mods dont jeu de base (316 questions) | **311/316 (98 %)** — jeu de base 61/61 ; langue 316/316 | 1,0 | 3 579 car. |
 | 2026-11-29 | v16 + règles en bref, `poids:`, « get on », seuil registre 0,40 | **316/316 (100 %)** ; langue 316/316 | 1,0 | 3 602 car. |
 | 2026-11-29 | + fiches metrosigns, farebox, tsm_railcorridors (325 questions) | **325/325 (100 %)** ; langue 325/325 | 1,0 | 3 611 car. |
+| 2026-12-06 | + identité du joueur, catégorie constructions/ (444 questions) | **444/444 (100 %)** ; langue 444/444 | 1,0 | 4 840 car. |
 
 Échecs restants : aucun au 2026-11-29 (les 5 derniers — seau vide, règles FR/EN, monter dans un train, virement
 d'argent — corrigés par les décisions du 2026-11-29).

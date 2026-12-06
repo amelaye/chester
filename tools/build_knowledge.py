@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Génère knowledge/{lore,regles,tutoriels,joueurs,lieux}/*.md à partir des pages DokuWiki du wiki Minerland.
+"""Génère knowledge/{lore,regles,tutoriels,joueurs,constructions,lieux}/*.md à partir des pages DokuWiki du wiki
+Minerland.
 
 Joueurs : la liste vient de la page utilisateurs:start (joueurs marqués « (banni) » exclus, décision de
-l'administratrice du 2026-11-29), puis chaque page de joueur et les sous-pages de ses constructions
-(utilisateurs:<joueur>:<page>). Lieux : rubrique « Constructions à thèmes » de la barre latérale (sidebar),
-puis les sous-pages de chaque lieu. Pages inexistantes ou sans texte (image seule) : pas de fiche.
+l'administratrice du 2026-11-29), puis chaque page de joueur ; les sous-pages de ses constructions
+(utilisateurs:<joueur>:<page>) vont dans constructions/ (un bâtiment n'est pas un joueur).
+Lieux : rubrique « Constructions à thèmes » de la barre latérale (sidebar), puis les sous-pages de chaque lieu.
+Pages inexistantes ou sans texte (image seule) : pas de fiche.
 
 Sources (première trouvée pour chaque page) : .cache/wiki/ (rempli par --fetch), puis ../Awards/.wiki_cache/.
   --fetch   télécharge d'abord les pages de PAGES dans .cache/wiki/ (export brut, lecture seule du wiki)
@@ -37,6 +39,7 @@ CATEGORY_WORDS = {
              "construction, constructions",
     "joueurs": "joueur, joueuse, joueurs, player, players, membre, member, batisseur, builder, constructeur, "
                "construction, constructions, construit, built, build, qui, who",
+    "constructions": "construction, constructions, construit, built, build, batiment, building",
 }
 
 # Lieux : rubrique « Constructions à thèmes » de la barre latérale du wiki, puis les sous-pages de chaque lieu
@@ -183,7 +186,7 @@ def player_pages():
             link = link.strip().lower()
             if link.startswith(ns) and link not in seen and link not in root and link not in PAGES:
                 seen.add(link)
-                out[link] = ("joueurs", name_variants(name), "", name)
+                out[link] = ("constructions", name_variants(name), "", name)
                 queue.append((link, name))
     return out
 
@@ -419,7 +422,7 @@ def render(page, src, pages):
     intro = sections[0][1]
     if confirmed:
         intro.insert(0, confirmed[1])
-    if cat == "joueurs" and photos:       # constructions montrées en photo, sans texte : leurs noms restent utiles
+    if cat in ("joueurs", "constructions") and photos:   # montrées en photo, sans texte : leurs noms restent utiles
         intro.append("Constructions présentées en photo sur le wiki : " + " ; ".join(photos) + ".")
     sections = [(s, p) for s, p in sections if p]
     if not sections:
@@ -427,13 +430,17 @@ def render(page, src, pages):
     title = title or page.split(":")[-1].replace("_", " ").capitalize()
     if confirmed:
         title = confirmed[0]
+    elif cat == "constructions":
+        title = f"{title} — construction de {owner}"
     elif cat == "joueurs" and page != PLAYERS_INDEX:
-        title = f"{title} — construction de {owner}" if owner else f"{title} (joueur du serveur)"
+        title = f"{title} (joueur du serveur)"
     elif cat == "lieux" and owner:
         title = f"{title} — {owner}"
     head = ["---", f"titre: {title}", f"mots: {keywords(page, title, sections, pages)}"]
     if mods:
         head.append(f"mods: {mods}")
+    if cat == "constructions":
+        head.append("poids: 0.8")     # la fiche du joueur, qui résume ses bâtiments, passe devant
     head.append(f"source: wiki {page}" + (f" ; {confirmed[2]}" if confirmed else ""))
     if cat == "lore":
         head.append("fiction: oui")
@@ -447,7 +454,8 @@ def render(page, src, pages):
         for p in pars:
             body += [p, ""]
     text = "\n".join(head + body).rstrip() + "\n"
-    if len(re.sub(r"\s+", "", "".join(p for _, ps in sections for p in ps))) < (40 if cat == "joueurs" else 80):
+    minimum = 40 if cat in ("joueurs", "constructions") else 80
+    if len(re.sub(r"\s+", "", "".join(p for _, ps in sections for p in ps))) < minimum:
         return None  # page d'index sans contenu utile
     return cat, page.replace(":start", "").replace(":", "_") + ".md", text
 
@@ -478,7 +486,7 @@ def main():
         if a.check and src and not src.startswith(CACHE):
             src = None  # --check ne compare qu'avec le cache de référence (.cache/wiki)
         if not src:
-            if pages[page][0] != "joueurs":  # page de joueur inexistante sur le wiki : normal
+            if pages[page][0] not in ("joueurs", "constructions"):  # page de joueur absente du wiki : normal
                 missing.append(page)
             continue
         r = render(page, src, pages)
@@ -504,7 +512,7 @@ def main():
     def path_of(pg):
         return os.path.join(ROOT, "knowledge", pages[pg][0], pg.replace(":start", "").replace(":", "_") + ".md")
     expected = set(outputs) | {path_of(pg) for pg in missing}
-    for cat in ("lore", "regles", "tutoriels", "joueurs", "lieux"):
+    for cat in ("lore", "regles", "tutoriels", "joueurs", "constructions", "lieux"):
         d = os.path.join(ROOT, "knowledge", cat)
         for name in (os.listdir(d) if os.path.isdir(d) else []):
             p = os.path.join(d, name)

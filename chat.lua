@@ -78,11 +78,10 @@ function M.handle(name, raw)
 	local followup = last ~= nil and last.asked
 
 	local language = lang.detect(search, name)
-	local ctx, found = context.build(search)
+	local ctx, found = context.build(search, name)
 	if not llm.available() then return fallback(found) end
 
 	pending[name] = true
-	M.say_all(S("Un instant, je réfléchis..."))
 	local prompt = context.system_prompt(language, ctx, { followup = followup, conversation = #history > 0 })
 	llm.ask(prompt, question, function(ok, answer)
 		pending[name] = nil

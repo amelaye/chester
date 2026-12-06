@@ -8,4 +8,4 @@ Kattttt est un joueur arrivé sur le serveur en 2025. En jeu, il incarne un arch
 
 ## Constructions
 
-Il a construit une maison et un château français.
+Il a construit sa propriété (commencée en septembre 2025, avec un petit garage personnel et un futur métro) et un château français de 3 étages (octobre 2025, avec l'aide de Luffy0805).

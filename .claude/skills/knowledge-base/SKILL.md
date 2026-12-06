@@ -16,7 +16,8 @@ knowledge/
   mods/<nom_mod_conf>.md      une fiche par mod (nom = name de mod.conf)
   lore/<sujet>.md             histoire du Minerland (FICTION)
   regles/<sujet>.md           règles du serveur
-  joueurs/<page>.md           joueurs du serveur et leurs constructions (générées, bannis exclus)
+  joueurs/<page>.md           joueurs du serveur, avec un court résumé de leurs constructions (bannis exclus)
+  constructions/<page>.md     bâtiments des joueurs (sous-pages utilisateurs:<joueur>:<page> du wiki)
   lieux/<page>.md             lieux emblématiques et leurs bâtiments (générées, « Constructions à thèmes »)
   tutoriels/<sujet>.md        tutoriels du wiki
 ```

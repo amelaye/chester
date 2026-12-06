@@ -10,4 +10,4 @@ Ils ont lancé une grosse phase de construction vers 2022-2023. Hélas, ils ne s
 
 ## Constructions
 
-Le DoMac ; l'hôtel Noir ; le port ; l'hôtel 4 étoiles ; l'aéroport.
+Le DoMac (un fast-food avec un gros M dessus) ; l'hôtel Noir (7 suites colorées et un spa, bâti pour un concours « Tours fantastiques ») ; le port (avec un restaurant et une marina) ; l'hôtel 4 étoiles (recouvert de verres sans tain) ; l'aéroport (avec une tour de contrôle et une salle d'embarquement).

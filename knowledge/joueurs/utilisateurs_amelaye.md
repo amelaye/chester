@@ -12,7 +12,7 @@ Côté argent, le wiki dit qu'elle est horriblement riche, n'en a pas besoin et 
 
 ## Beauvallon, côté ouest : le « quartier village »
 
-Les bâtiments publics sont l'aéroport, le bureau de poste, l'école, l'église, le forum, la station Cygne et le zoo du château.
+Les bâtiments publics sont l'aéroport, le bureau de poste, l'école, l'église, le forum, la station Cygne (un bunker souterrain inspiré de la série « Lost, les disparus ») et le zoo du château.
 
 Les commerces sont l'allée centrale, l'animalerie et le pépiniériste. Les maisons et châteaux sont le château Amelaye et le manoir. Les usines sont la minoterie et la centrale nucléaire Golf-Flèches.
 
@@ -26,7 +26,7 @@ On y trouve le cottage, le phare, le village médiéval, la zone portuaire et la
 
 ## Autres constructions
 
-Parmi ses autres constructions remarquables, il y a Mini-Toulouse. Sont en cours de construction l'hôtel-resort Banoï, l'autoroute du Resort et la station de ski « Super-Beauvallon ». Elle envisage aussi un caviste, un château médiéval, un village japonais, un village du désert et un Mini-Amsterdam.
+Parmi ses autres constructions remarquables, il y a Mini-Toulouse. Sont en cours de construction l'hôtel-resort Banoï (commencé en janvier 2023, on s'y rend par la ligne de bateau F3), l'autoroute du Resort et la station de ski « Super-Beauvallon ». Elle envisage aussi un caviste, un château médiéval, un village japonais, un village du désert et un Mini-Amsterdam.
 
 ## Trains et métro
 

@@ -10,7 +10,7 @@ Il peut aussi te faire passer ton brevet d'aviation. Ce brevet est facultatif : 
 
 ## Ses constructions
 
-Il a construit le premier royaume, le deuxième royaume et Laputa.
+Il a construit le premier royaume (un charmant village féodal avec la Tour de Sauron, terminé en 2023), le deuxième royaume (une cité avec deux châteaux, dont Elenimh, terminée en 2024) et Laputa (des jardins luxuriants sous un dôme, réalisés avec l'aide de Turrican, encore en construction).
 
 ## Transports
 

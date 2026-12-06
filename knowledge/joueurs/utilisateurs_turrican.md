@@ -12,7 +12,7 @@ Quand il ne construit pas ses merveilles, il est toujours à l'écoute et d'une 
 
 ## Ses constructions
 
-Le jardin public ; l'usine publique ; la tour Taipei ; le Taipei World Trade Center ; la Chic'tower ; la Défense ; la tour Starfleet Communications ; le phare du Creach ; le monument Guardian (sans les guardians).
+Le jardin public (où les nouveaux joueurs cueillent de quoi commencer, en replantant ensuite) ; l'usine publique ; la tour Taipei (le monument de Taiwan à échelle réduite) ; le Taipei World Trade Center (avec un musée des couleurs et un musée des briques) ; la Chic'tower ; la Grande Arche de la Défense (avec un hub de travelnets au sous-sol) ; la tour Starfleet Communications ; le phare du Creach ; le monument Guardian (sans les guardians).
 
 ## Collaborations
 

@@ -8,4 +8,4 @@ Alain-01 est un joueur du serveur qui se connecte de temps en temps. On sait peu
 
 ## Constructions
 
-Sa construction connue est la maison d'Alain-01. Sur le wiki, on peut la voir en photo.
+Sa construction connue est la maison d'Alain-01, terminée en 2021, avec un nombre d'étages variable. Sur le wiki, on peut la voir en photo.
