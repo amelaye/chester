@@ -97,7 +97,8 @@ Plus d'API PHP ni de PostgreSQL. Groq reste le rédacteur des réponses (un seul
 - 2026-12-06 — Identité du joueur : le contexte commence par « QUI TE PARLE : le joueur « pseudo » » et le premier
   paragraphe de sa fiche Joueur (ou « aucun titre ni rôle connu »). Le prompt demande de recadrer par une question
   courte un joueur qui s'invente un titre ou un fait (« je suis le roi » → « Tu n'es pas plutôt Ministre de
-  l'Aviation ? ») ; pas de roi à Minerland, seule la Reine a un titre royal (administratrice). Joueurs souvent
+  l'Aviation ? ») ; pas de roi à Minerland, seule Amelaye a un titre royal, à la fois Reine et Princesse
+  (administratrice). Joueurs souvent
   mineurs : aucune allusion romantique ou sexuelle, jamais d'invitation à partager un lit ou une chambre (vu avec
   Luffy0805 : « profite du grand lit royal »).
 - 2026-12-06 — Constructions des joueurs : les sous-pages utilisateurs:<joueur>:<page> du wiki sont des bâtiments,
