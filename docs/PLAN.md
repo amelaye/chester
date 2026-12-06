@@ -31,6 +31,8 @@ Plus d'API PHP ni de PostgreSQL. Groq reste le rédacteur des réponses (un seul
 - 2026-12-06 — Langue du client : `lang.client()` (guide et égalité de détection). Le moteur n'a pas de traduction
   anglaise, donc un client anglais envoie un `lang_code` **vide** (ou `LANG_CODE`), jamais `en` : vide = anglais.
   Avant, le guide s'affichait en français pour les anglophones (les messages traduits par le client, eux, étaient bons).
+  `lang.for_client()` : français pour un client français (ou joueur inconnu), anglais pour tous les autres
+  (allemand, espagnol…) — guide, et réponse quand la question ne trahit pas sa langue.
 - 2026-11-26 — Limite globale de questions (30/min par défaut, `chester_max_questions_per_minute`) pour protéger le
   quota Groq ; une seule requête en vol par joueur.
 - 2026-11-29 — Fiches de synthèse : champ `poids:` (0,5 à 2) qui multiplie le score des paragraphes d'une fiche ;

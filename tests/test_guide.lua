@@ -52,7 +52,7 @@ T.describe("guide", function()
 
 	T.it("le guide s'ouvre sur la couverture (anglaise pour un client anglais) et liste toutes les fiches", function()
 		-- Client anglais : lang_code vide, comme le vrai moteur (il n'a pas de traduction « en »).
-		local env = T.env({ player_lang = { erin = "" },
+		local env = T.env({ player_lang = { erin = "", dora = "de" },
 			translations = { en = { ["Tout"] = "All", ["Le Guide de Chester"] = "Chester's Guide" } } })
 		env:join("alice")
 		env:join("erin")
@@ -68,6 +68,11 @@ T.describe("guide", function()
 		T.contains(s, "chester_guide_cover_en.png", "couverture anglaise")
 		T.contains(s, "tab_all;All]", "onglets en anglais")
 		T.contains(s, "Chester's Guide", "titre en anglais")
+		env:join("dora")
+		chester.guide.open(env.players.dora)
+		s = spec(env, "dora")
+		T.contains(s, "chester_guide_cover_en.png", "client allemand : couverture anglaise")
+		T.contains(s, "tab_all;All]", "client allemand : guide en anglais")
 	end)
 
 	T.it("recherche tolérante aux fautes, onglets, clic sur une fiche, retour à la couverture", function()

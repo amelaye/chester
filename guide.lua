@@ -32,8 +32,9 @@ local INK, PURPLE, SEPIA, GOLD = "#3b2410", "#6a2391", "#8a6a3a", "#b98a25"
 
 local state = {}   -- joueur -> { cat, query, results = { index de fiche }, sel }
 
+-- Langue du guide : français pour un client français, anglais pour tous les autres (allemand, espagnol…).
 local function lang_of(name)
-	return chester.lang.client(name) or "fr"
+	return chester.lang.for_client(name)
 end
 
 -- Texte traduit côté serveur dans la langue du client (le texte entre ensuite dans de l'hypertexte).

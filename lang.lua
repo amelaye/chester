@@ -48,12 +48,19 @@ function M.client(player_name)
 	return code
 end
 
+--- "fr" ou "en" selon la langue du client : français pour un client français (ou un joueur inconnu), anglais pour
+--- tous les autres (Chester ne parle que ces deux langues).
+function M.for_client(player_name)
+	local code = M.client(player_name)
+	if not code or code:sub(1, 2) == "fr" then return "fr" end
+	return "en"
+end
+
 --- "fr" ou "en". `player_name` (facultatif) : langue du client en cas d'égalité.
 function M.detect(question, player_name)
 	local fr, en = M.scores(question)
 	if fr > en then return "fr" elseif en > fr then return "en" end
-	if (M.client(player_name) or ""):sub(1, 2) == "en" then return "en" end
-	return "fr"
+	return M.for_client(player_name)
 end
 
 return M
