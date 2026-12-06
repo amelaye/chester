@@ -183,10 +183,11 @@ function Mock.new(opts)
 		local t = env.translations[lang]
 		return (t and t[src]) or src
 	end
+	-- Langue du client : "fr" par défaut ; un client en anglais envoie "" comme le vrai moteur (pas de "en").
 	env.player_lang = opts.player_lang or {}
 	function core.get_player_information(name)
 		if not env.players[name] then return nil end
-		return { lang_code = env.player_lang[name] or "" }
+		return { lang_code = env.player_lang[name] or "fr" }
 	end
 	function core.formspec_escape(s) return (s:gsub("[%[%];,\\]", "\\%0")) end
 	function core.hypertext_escape(s) return (s:gsub("[\\<>]", { ["\\"] = "\\\\", ["<"] = "\\<", [">"] = "\\>" })) end

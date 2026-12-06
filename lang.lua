@@ -37,15 +37,22 @@ function M.scores(question)
 	return fr, en
 end
 
+--- Langue du client d'un joueur connecté ("fr", "en", "de"…), nil s'il n'est pas connecté.
+--- Le moteur n'a pas de traduction anglaise (l'anglais est sa langue source) : un client en anglais envoie un
+--- `lang_code` vide (ou "LANG_CODE"), jamais "en".
+function M.client(player_name)
+	local info = player_name and core.get_player_information and core.get_player_information(player_name)
+	if not info then return nil end
+	local code = info.lang_code or ""
+	if code == "" or code == "LANG_CODE" then return "en" end
+	return code
+end
+
 --- "fr" ou "en". `player_name` (facultatif) : langue du client en cas d'égalité.
 function M.detect(question, player_name)
 	local fr, en = M.scores(question)
 	if fr > en then return "fr" elseif en > fr then return "en" end
-	if player_name and core.get_player_information then
-		local info = core.get_player_information(player_name)
-		local code = info and info.lang_code or ""
-		if code:sub(1, 2) == "en" then return "en" end
-	end
+	if (M.client(player_name) or ""):sub(1, 2) == "en" then return "en" end
 	return "fr"
 end
 

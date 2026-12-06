@@ -33,14 +33,12 @@ local INK, PURPLE, SEPIA, GOLD = "#3b2410", "#6a2391", "#8a6a3a", "#b98a25"
 local state = {}   -- joueur -> { cat, query, results = { index de fiche }, sel }
 
 local function lang_of(name)
-	local info = core.get_player_information and core.get_player_information(name)
-	return info and info.lang_code or ""
+	return chester.lang.client(name) or "fr"
 end
 
 -- Texte traduit côté serveur dans la langue du client (le texte entre ensuite dans de l'hypertexte).
 local function tr(name, s)
-	local lang = lang_of(name)
-	if core.get_translated_string then return core.get_translated_string(lang ~= "" and lang or "fr", s) end
+	if core.get_translated_string then return core.get_translated_string(lang_of(name), s) end
 	return s
 end
 
