@@ -312,6 +312,15 @@ en | - | asseoir | how do i sit on a sofa
 fr | - | -1024 | chester ou on trouve du diamand
 en | - | -128 | at what depth is iron
 fr | - | pioche en pierre | quelle pioche pour miner le diamant
+fr | - | -1024 | à quelle couche se trouve le diamant
+fr | - | -250 | ou trouver de la talinite
+en | - | 4 torches en kalite | what is kalite
+fr | - | -3000 | ou trouver des rubis
+fr | - | -128 | ou trouver du plomb technic
+fr | - | -340 | ou on trouve le baborium
+en | - | -500 | where is bauxite
+fr | - | enclume | a quoi sert un marteau
+en | - | gravier | what does the hammer do
 fr | - | quatre torches | comment faire une torche
 fr | - | faim est desactivee | jai faim
 fr | - | durabilites | ma pioche c casser comment la reparer

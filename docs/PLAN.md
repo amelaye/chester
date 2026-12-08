@@ -201,6 +201,8 @@ Cocher quand le test correspondant est passé de `known_bug` à `it`. Les lignes
 - 2026-11-29 — church et everness : tous les sous-mods activés ; plantlife : sans importance pour Chester.
 - 2026-11-29 — Boussole de la mort : l'administratrice ne la connaît pas ; ses os viennent de la terre (bonemeal).
 - 2026-11-29 — Carte en mapgen v7 : les profondeurs des minerais de minetest_game (tous mapgens sauf v6) valent.
+  Revérifié le 2026-12-08 dans `map_meta.txt` du monde : `mg_name = v7`, `mapgen_limit = 10000`.
+- 2026-12-08 — Le sous-sol s'arrête à -5000 (administratrice) : aucun minerai plus bas.
 - 2026-12-05 — amelaye est la Reine de Minerland et l'administratrice du serveur (fiche joueurs/utilisateurs_amelaye).
 - 2026-12-05 — animalworld : version de l'administratrice (`../animalworld`, branche for-aim) avec
   `animalworld.dangerous_animals = animal` : les animaux dangereux s'apprivoisent (4 repas selon leur régime) ;

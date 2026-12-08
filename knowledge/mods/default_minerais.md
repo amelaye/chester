@@ -2,9 +2,9 @@
 titre: Minerais et profondeurs (default)
 mots: minerai, minerais, mineral, ore, ores, miner, mine, mining, creuser, dig, profondeur, profond, profondeurs, depth, deep, hauteur, niveau, level, y, ou trouver, where, find, charbon, coal, coal lump, fer, iron, iron lump, acier, steel, steel ingot, cuivre, copper, etain, tin, bronze, or, gold, gold lump, mese, mese crystal, cristal de mese, bloc de mese, mese block, diamant, diamand, diament, diamond, diamonds, lingot, lingots, ingot, ingots, morceau, lump, fondre, fonte, smelt, smelting, pioche, pickaxe, pick, mine publique, quelle pioche, which pickaxe
 mods: default
-source: .deps/games/minetest/mods/default/mapgen.lua (default.register_ores, tous mapgens sauf v6) ; default/tools.lua et nodes.lua (dureté, pioches) ; default/crafting.lua et craftitems.lua (cuisson, bronze) ; ../Awards/docs/audit/ch01_ch05.md ; quêtes ../Awards/minerland_quests/quests/fundamentals/ch04_mining.lua ; wiki commencer:start (mine publique)
+source: administratrice, 2026-12-08 (sous-sol jusqu'à -5000) ; .deps/games/minetest/mods/default/mapgen.lua (default.register_ores, tous mapgens sauf v6) ; default/tools.lua et nodes.lua (dureté, pioches) ; default/crafting.lua et craftitems.lua (cuisson, bronze) ; ../Awards/docs/audit/ch01_ch05.md ; quêtes ../Awards/minerland_quests/quests/fundamentals/ch04_mining.lua ; wiki commencer:start (mine publique)
 ---
-Les minerais se trouvent dans la pierre, de plus en plus précieux en descendant. Ta hauteur est le chiffre Y de ta position ; 0 correspond à peu près au niveau de la mer. Le charbon se trouve dès la hauteur 64 et partout en dessous. Le cuivre et l'étain apparaissent sous -64, plus abondants sous -128. Le fer apparaît sous -128 ; il est très abondant entre -128 et -255. La mine publique permet aussi de récupérer rapidement des minerais.
+Les minerais se trouvent dans la pierre, de plus en plus précieux en descendant. Ta hauteur est le chiffre Y de ta position ; 0 correspond à peu près au niveau de la mer. Sur Minerland, le sous-sol s'arrête à -5000 : rien n'existe plus bas. Le charbon se trouve dès la hauteur 64 et partout en dessous. Le cuivre et l'étain apparaissent sous -64, plus abondants sous -128. Le fer apparaît sous -128 ; il est très abondant entre -128 et -255. La mine publique permet aussi de récupérer rapidement des minerais.
 
 ## Or, Mese et diamant
 
