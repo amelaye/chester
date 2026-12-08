@@ -192,6 +192,7 @@ Cocher quand le test correspondant est passé de `known_bug` à `it`. Les lignes
 - 2026-11-27 — Brevet de pilote non obligatoire (roleplay, Luffy0805).
 - 2026-11-27 — Pas d'os à la mort : le joueur garde son inventaire.
 - 2026-11-27 — Météo (mod weather) désactivée : ni pluie ni neige.
+- 2026-12-08 — Wyvernes de la jungle (draconis) désactivées : la fiche le dit, sans les décrire.
 - 2026-11-27 — TNT désactivée : elle n'explose pas.
 - 2026-11-29 — Privilèges `tp` et `tp_tpc` accordés par défaut aux joueurs (/tpr).
 - 2026-12-05 — Privilèges `home` et `fast` aussi accordés par défaut (le wiki dit qu'ils se méritent).

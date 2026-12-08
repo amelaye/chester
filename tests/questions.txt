@@ -237,8 +237,10 @@ en | - | Minegeld | how do i craft the cash register
 
 # ── Fiches de mods : dragons, dinosaures, anneaux, animaux, nether, grottes, armures ───────────────────────────
 fr | - | nid | chester comment fair eclore un euf de dragon
-en | - | wyverne | how to tame a wyvern
+en | - | wyvernes de la jungle sont desactivees | how to tame a wyvern
 fr | - | main vide | comment monter sur mon dragon
+fr | - | acier draconique | chester les armures des dragons
+en | - | acier draconique | dragon armor
 fr | - | torche | coment on fai eclore un oeuf de dino
 en | - | fouet | how do i ride a dinosaur
 fr | - | pioche | ou trouver des fossils
