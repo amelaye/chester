@@ -135,9 +135,125 @@ local function drop_names(drop)
 	return out
 end
 
+local function list_of(v)
+	if type(v) == "string" then return { v } end
+	return type(v) == "table" and v or {}
+end
+
+--- Altitudes en clair : les limites de la carte (±31000, valeur par défaut des mods) se disent « sans limite ».
+local function y_range(lo, hi)
+	lo, hi = tonumber(lo) or -31000, tonumber(hi) or 31000
+	if lo <= -30000 and hi >= 30000 then return "à toutes les altitudes" end
+	if lo <= -30000 then return ("de Y = %d jusqu'au fond, sans limite vers le bas"):format(hi) end
+	if hi >= 30000 then return ("de Y = %d jusqu'en haut, sans limite"):format(lo) end
+	return ("entre Y = %d et Y = %d seulement"):format(lo, hi)
+end
+
+-- Forme du gisement selon ore_type (lua_api : register_ore).
+local ORE_FORM = { scatter = "en petits amas", sheet = "en nappes", puff = "en nappes", blob = "en poches",
+	vein = "en veines", stratum = "en strates" }
+
+-- Biome lisible : « forsaken desert under (everness) ».
+local function biome_label(name)
+	local mod, b = tostring(name):match("^([^:]+):(.+)$")
+	local words = (b or tostring(name)):gsub("_", " ")
+	return mod and (words .. " (" .. mod .. ")") or words
+end
+
+local function labels(list, max)
+	local out = {}
+	for i = 1, math.min(max, #list) do out[i] = ingredient_label(list[i]) end
+	if #list > max then out[#out + 1] = "…" end
+	return table.concat(out, ", ")
+end
+
+--- Génération naturelle des blocs (core.registered_ores) : M.spawns[bloc] = { "en nappes, entre Y = … dans …", … }.
+--- Les déclarations identiques sauf l'altitude (même forme, même roche, mêmes biomes) sont regroupées.
+local function index_ores()
+	M.spawns = {}
+	local groups = {}
+	for _, def in pairs(core.registered_ores or {}) do
+		local ore = type(def.ore) == "string" and resolve(def.ore)
+		if ore and core.registered_items[ore] and not M.is_secret(ore) then
+			local wherein, biomes = list_of(def.wherein), {}
+			for _, b in ipairs(list_of(def.biomes)) do biomes[#biomes + 1] = biome_label(b) end
+			table.sort(biomes)
+			local form = ORE_FORM[def.ore_type or "scatter"] or "en amas"
+			local tail = (#wherein > 0 and (", dans : " .. labels(wherein, 4)) or "")
+				.. (#biomes > 0 and (" ; seulement dans les biomes : " .. table.concat(biomes, ", ", 1,
+					math.min(4, #biomes)) .. (#biomes > 4 and ", …" or "")) or "")
+			local key = form .. "|" .. tail
+			groups[ore] = groups[ore] or {}
+			local g = groups[ore][key]
+			if not g then
+				g = { form = form, tail = tail, ranges = {} }
+				groups[ore][key] = g
+			end
+			g.ranges[#g.ranges + 1] = { tonumber(def.y_min) or -31000, tonumber(def.y_max) or 31000 }
+		end
+	end
+	for ore, by_head in pairs(groups) do
+		local list = {}
+		for _, g in pairs(by_head) do
+			table.sort(g.ranges, function(a, b) return a[2] > b[2] end)
+			local merged = {}   -- tranches contiguës (diamant : -2047..-1024 puis -31000..-2048) fusionnées
+			for _, range in ipairs(g.ranges) do
+				local last = merged[#merged]
+				if last and range[2] >= last[1] - 1 then
+					last[1] = math.min(last[1], range[1])
+				else
+					merged[#merged + 1] = { range[1], range[2] }
+				end
+			end
+			local r = {}
+			for i, range in ipairs(merged) do r[i] = y_range(range[1], range[2]) end
+			list[#list + 1] = { top = g.ranges[1][2], text = g.form .. ", " .. table.concat(r, " et ") .. g.tail }
+		end
+		table.sort(list, function(a, b)
+			if a.top ~= b.top then return a.top > b.top end
+			return a.text < b.text
+		end)
+		M.spawns[ore] = {}
+		for i = 1, math.min(3, #list) do M.spawns[ore][i] = list[i].text end
+	end
+end
+
+--- Biomes du serveur (core.registered_biomes) : altitudes, sol et roche, index de recherche par nom.
+local function index_biomes()
+	M.biomes, M.biome_index = {}, search.new()
+	local names = {}
+	for key, def in pairs(core.registered_biomes or {}) do
+		local name = tostring(def.name or key)
+		local nodes = { def.node_top, def.node_filler, def.node_stone }
+		local secret = M.is_secret(name)
+		for _, n in ipairs(nodes) do
+			if type(n) == "string" and M.is_secret(resolve(n)) then secret = true end
+		end
+		if not secret then names[#names + 1] = name end
+		M.biomes[name] = def
+	end
+	table.sort(names)
+	for _, name in ipairs(names) do
+		local mod, b = name:match("^([^:]+):(.+)$")
+		M.biome_index:add(name, { { (b or name):gsub("_", " "), 2 }, { mod or "", 0.5 } })
+	end
+	M.biome_index:finalize()
+end
+
 --- Construit l'index du registre (à appeler dans register_on_mods_loaded).
 function M.build()
-	M.index, M.items, M.drops_from = search.new(), {}, {}
+	M.index, M.items, M.drops_from, M.old_names = search.new(), {}, {}, {}
+	-- anciens noms (alias) : « darkage:ors_cobble » -> brique de grès rouge ; cherchables et cités
+	local aliases = {}
+	for alias in pairs(core.registered_aliases or {}) do aliases[#aliases + 1] = alias end
+	table.sort(aliases)
+	for _, alias in ipairs(aliases) do
+		local target, item = resolve(alias), alias:match(":(.+)$")
+		if item and target ~= alias then
+			M.old_names[target] = M.old_names[target] or {}
+			table.insert(M.old_names[target], (item:gsub("_", " ")))
+		end
+	end
 	local names = {}
 	for name, def in pairs(core.registered_items) do
 		if name ~= "" and name:find(":", 1, true) and name ~= "air" and name ~= "ignore" then
@@ -152,7 +268,8 @@ function M.build()
 		local def = core.registered_items[name]
 		local en, fr = M.names(name)
 		local mod, item = name:match("^([^:]+):(.+)$")
-		M.index:add(name, { { en, 2 }, { fr or "", 2 }, { item:gsub("_", " "), 1 }, { mod, 0.3 } })
+		local old = table.concat(M.old_names[name] or {}, " ", 1, math.min(2, #(M.old_names[name] or {})))
+		M.index:add(name, { { en, 2 }, { fr or "", 2 }, { item:gsub("_", " "), 1 }, { old, 1 }, { mod, 0.3 } })
 		M.items[#M.items + 1] = name
 		for _, d in ipairs(drop_names(def.drop)) do
 			d = resolve(d)
@@ -163,6 +280,8 @@ function M.build()
 		end
 	end
 	M.index:finalize()
+	index_ores()
+	index_biomes()
 	core.log("action", ("[chester] registre indexé : %d objets"):format(#M.items))
 	return #M.items
 end
@@ -208,18 +327,77 @@ function M.find(question, opts)
 	return out
 end
 
---- Ligne de contexte d'un objet : libellé, identifiant, recettes, origine.
+--- Ligne de contexte d'un objet : libellé, identifiant, ancien nom, recettes, origine (bloc miné, génération).
 function M.describe_item(name)
 	local line = "- " .. M.label(name) .. " (" .. name .. ")"
+	local old = M.old_names[name]
+	if old then line = line .. " [ancien nom : " .. table.concat(old, ", ", 1, math.min(2, #old)) .. "]" end
 	local parts = M.recipes(name, 2)
+	local spawns = M.spawns and M.spawns[name]
+	if spawns then parts[#parts + 1] = "généré naturellement " .. table.concat(spawns, " ; ") end
 	local from = M.drops_from[name]
 	if from then
-		local labels = {}
-		for i = 1, math.min(2, #from) do labels[i] = M.label(from[i]) end
-		parts[#parts + 1] = "s'obtient en minant : " .. table.concat(labels, ", ")
+		local list = {}
+		for i = 1, math.min(2, #from) do
+			local where = M.spawns and M.spawns[from[i]]
+			list[i] = M.label(from[i]) .. (where and (" (généré " .. where[1] .. ")") or "")
+		end
+		parts[#parts + 1] = "s'obtient en minant : " .. table.concat(list, ", ")
 	end
 	if #parts > 0 then line = line .. " : " .. table.concat(parts, " | ") end
 	return line
+end
+
+-- Mots qui annoncent une question de lieu ou de profondeur : seuls ceux-là font citer des biomes.
+local PLACE_WORDS = {}
+for w in ("biome biomes couche couches strate strates profondeur profondeurs profond profonde niveau niveaux "
+		.. "souterrain souterraine caverne cavernes grotte grottes altitude layer layers depth deep underground "
+		.. "cave caves cavern caverns level"):gmatch("%S+") do
+	PLACE_WORDS[w] = true
+end
+
+--- Altitudes citées dans la question (« -4000 », « - 3000 », « 10 000 ») : liste de nombres.
+local function altitudes(question)
+	local out = {}
+	for sign, num in question:gsub("(%d) (%d%d%d)", "%1%2"):gmatch("(%-?)%s*(%d+)") do
+		local n = tonumber(num)
+		if n and n >= 10 and n <= 31000 then out[#out + 1] = sign == "-" and -n or n end
+	end
+	return out
+end
+
+--- Biomes pertinents pour une question de lieu ou de profondeur : { "- forsaken desert under (everness) : …", … }.
+--- Un biome dont les altitudes contiennent celle de la question passe devant.
+function M.find_biomes(question, max)
+	if not M.biome_index then return {} end
+	local asks_place = false
+	for _, w in ipairs(text.tokens(question)) do
+		if PLACE_WORDS[w] then asks_place = true end
+	end
+	local ys = altitudes(question)
+	if not asks_place and #ys == 0 then return {} end
+	local results = M.biome_index:search(M.biome_index:query(question), {
+		min_ratio = 0.5,
+		boost = function(doc)
+			local def = M.biomes[doc.payload]
+			for _, y in ipairs(ys) do
+				if y >= (tonumber(def.y_min) or -31000) and y <= (tonumber(def.y_max) or 31000) then return 1.5 end
+			end
+			return 1
+		end,
+	})
+	local out = {}
+	for i = 1, math.min(max or 4, #results) do
+		local name = results[i].doc.payload
+		local def = M.biomes[name]
+		local soil = type(def.node_top) == "string" and core.registered_items[resolve(def.node_top)]
+			and ("sol : " .. M.label(resolve(def.node_top)) .. " ; ") or ""
+		local stone = resolve(def.node_stone or "mapgen_stone")
+		stone = core.registered_items[stone] and M.label(stone) or "Stone"
+		out[i] = "- " .. biome_label(name) .. " : " .. y_range(def.y_min, def.y_max) .. " ; " .. soil
+			.. "roche : " .. stone
+	end
+	return out
 end
 
 return M

@@ -498,3 +498,12 @@ fr | - | Le bureau de poste | chester comment reserver une boite aux lettres
 fr | - | centrale nucléaire Golf-Flèches | chester il y a une centrale nucleaire ?
 fr | - | piscine de Luminy | chester c quoi la piscine de luminy
 fr | - | Pasha Memorial | chester c koi le pasha memorial
+
+# ── Profondeurs et biomes (registered_ores, registered_biomes, fiche darkage) ─────────────────────────────────────
+fr | darkage | darkage:ors_brick, Desert Stone, Y = -200 et Y = 500 | chester où on trouve de la old red sandstone cobble ?
+fr | darkage | darkage:ors, Y = -200 et Y = 500 | chester -8000 il y en a de la old red sandstone ?
+fr | darkage | Y = -200 et Y = 500 | chester est-ce que la vieille pierre de sable rouge est rare
+fr | darkage | serpentine dès -350, marbre dès -75 | chester a quelle profondeur on trouve le marbre et la serpentine
+en | darkage | darkage:ors, Y = -200 et Y = 500 | chester at what depth can i find old red sandstone
+fr | default | desert under | chester je suis a -4000 dans un biome du desert c quel biome
+fr | default | default:stone_with_diamond, Y = -1024 | chester a quelle profondeur on trouve du diamant

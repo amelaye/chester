@@ -110,6 +110,14 @@ Plus d'API PHP ni de PostgreSQL. Groq reste le rédacteur des réponses (un seul
   pas des joueurs. Elles passent de knowledge/joueurs/ à knowledge/constructions/ (étiquette « Construction »,
   onglet « Bâtiments » du Guide, sans les mots-clés joueur/player/qui/who) ; la fiche du joueur garde un court
   résumé de chaque bâtiment. Comme les joueurs, elles restent hors de la liste « AUSSI DANS D'AUTRES FICHES ».
+- 2026-12-09 — Profondeurs et biomes : Chester inventait des altitudes (grès rouge de darkage « entre -2000 et
+  -3000 », vrai : -200 à 500). Le registre réel fait foi : `core.registered_ores` donne, pour chaque bloc généré
+  (et pour ce qu'il donne quand on le mine), forme, plage Y (±31000 = « sans limite », tranches contiguës
+  fusionnées), roche remplacée et biomes imposés ; `core.registered_biomes` donne altitudes, sol et roche des
+  biomes, cités seulement si la question parle de lieu (biome, couche, profondeur…) ou contient une altitude (le
+  biome qui la contient passe devant). Les anciens noms (alias, ex. ors_cobble → brique) sont cherchables et cités.
+  Les couches générées par `on_generated` (darkage : ardoise, schiste, marbre…) n'apparaissent pas dans le
+  registre : leurs profondeurs sont dans la fiche. Prompt : ne jamais inventer d'altitude, Y négatif = sous terre.
 
 ## Mesure (`make eval`, `tests/questions.txt`)
 99 questions inventées comme les joueurs les tapent (fautes, franglais, anglais), identifiants vérifiés dans le
