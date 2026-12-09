@@ -507,3 +507,5 @@ fr | darkage | serpentine dès -350, marbre dès -75 | chester a quelle profonde
 en | darkage | darkage:ors, Y = -200 et Y = 500 | chester at what depth can i find old red sandstone
 fr | default | desert under | chester je suis a -4000 dans un biome du desert c quel biome
 fr | default | default:stone_with_diamond, Y = -1024 | chester a quelle profondeur on trouve du diamant
+fr | - | jamais générés avec la carte | chester ou trouver de la pierre ponce
+fr | - | lave qui coule | chester je suis a cote de basalt et pumice ca vient d'ou
